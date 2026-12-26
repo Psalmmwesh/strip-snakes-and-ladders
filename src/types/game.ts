@@ -4,6 +4,7 @@ export type ClothingCategory = 'male' | 'female'
 
 export interface Player {
   id: string
+  userId?: string
   name: string
   color: string
   category?: ClothingCategory
