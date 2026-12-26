@@ -32,7 +32,13 @@ export default function GameBoard({ roomId, players, isHost }: Props) {
     if (data?.game_state) setGame(data.game_state as MoveState)
     if (data?.status === 'finished') setMessage('The game has finished!')
   }
-  useEffect(() => {\n    if (!supabase) return\n    void supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null))\n  }, [])\n\n  useEffect(() => {\n    if (!online || !supabase || !roomId) return
+  useEffect(() => {
+    if (!supabase) return
+    void supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null))
+  }, [])
+
+  useEffect(() => {
+    if (!online || !supabase || !roomId) return
     void loadState()
     const channel = supabase.channel(`game-state-${roomId}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'game_rooms', filter: `id=eq.${roomId}` }, payload => {
