@@ -15,10 +15,13 @@ Build a browser-based, adult-only Snakes and Ladders party game for consenting a
 - First implementation milestone committed: branded responsive landing page, create/join room UI, six-character room codes, anonymous Supabase sessions, database-backed room creation/joining RPCs, and realtime room/player subscriptions.
 - Group mode is open-ended (3 or more players); Couples Mode is exactly 2 players. Do not impose an arbitrary group maximum.
 - Supabase setup SQL is in `supabase/online_rooms.sql`; setup steps are in `supabase/README.md`. The app uses only a browser-safe publishable/anon key; never put a service-role key in frontend env.
-- Current implementation is not yet the complete game: the synchronized 100-square board, server-authoritative dice/turn processing, snakes/ladders transitions, truth/dare/punishment draw-and-skip workflow, clothing-order/penalty tracking, admin card manager, and import of the full reviewed card library remain to be built.
-- `src/data/cards.ts` currently contains interface sample cards only. Do not treat those as the full deck. The complete available card wording is in this file under Organized card library, with earlier source-batch deduplication still pending.
-- Supabase project credentials and SQL have not yet been configured/applied by the user; until that is done, the UI runs in preview mode rather than creating rooms visible across devices.
-- No build or runtime test has been run yet. Do not claim the current code builds until it has been tested locally.
+- The synchronized 100-square board and server-authoritative dice/turn processing are implemented, including snakes/ladders, exact-roll finish, and an extra turn on six.
+- The card engine and admin manager have now been added: Truth/Dare draws, automatic non-six punishments, skip/complete actions, no-repeat-until-exhaustion deck tracking, shuffled Couples clothing orders, and Group-mode Dare punishments.
+- `src/data/cards.ts` now contains the 318 currently organized Truth and Dare prompts extracted from this file. This is not a claim that every older source batch has been fully deduplicated; that review remains pending.
+- Male and Female punishment decks are still empty because their source card batches have not been supplied in the organized library. The Admin Card Manager allows the owner to add them.
+- The first admin is authorized by inserting their verified Auth user ID into `private.game_admins`; instructions are in `supabase/README.md`.
+- Supabase online setup requires all three SQL scripts in order: `online_rooms.sql`, `gameplay_engine.sql`, and `card_game_system.sql`. The user previously ran `online_rooms.sql`; confirm whether the gameplay and card migrations have been applied before expecting the new online features to work.
+- The user asked to complete the game before doing a dedicated bug-fixing/testing pass. No build or runtime test has been run yet; do not claim the current code compiles until it has been tested locally.
 
 ## Repository
 
@@ -510,15 +513,16 @@ Do not silently decide these items in code; ask the user or propose a clearly la
 - Do not push unrelated changes or claim tests/builds have run unless they actually have.
 
 
-## Gameplay rules confirmed and board milestone (2026-12-26)
+## Gameplay rules and implementation milestone (2026-12-26)
 
 Confirmed by the user:
 - Reaching square 100 requires an exact roll. If a roll would pass 100, the player stays on their current square.
 - Rolling a six grants the same player another turn.
 
 Implemented on GitHub:
-- `src/components/GameBoard.tsx`: responsive 10×10 board, player tokens, dice action, turn display, snake/ladder transitions, exact-roll finish, and local preview play.
-- `supabase/gameplay_engine.sql`: database migration adding `game_rooms.game_state`, host-only `start_game(uuid)`, and server-authoritative `roll_game_turn(uuid)`. The roll function checks turn ownership, generates the die result on the server, updates player position, applies snakes/ladders, grants an extra turn on six, and marks a winner at square 100.
+- `src/components/GameBoard.tsx`: responsive 10×10 board, player tokens, dice action, turn display, snake/ladder transitions, exact-roll finish, Truth/Dare draws, automatic punishments, card pass/complete, and local preview play.
+- `supabase/gameplay_engine.sql`: database migration adding `game_rooms.game_state`, host-only `start_game(uuid)`, and server-authoritative `roll_game_turn(uuid)`.
+- `supabase/card_game_system.sql`: seeds 318 organized Truth/Dare cards; creates private admin allowlisting and `game_cards`; adds card draw/resolve RPCs, deck exhaustion/reshuffling, automatic punishment cards, per-player shuffled clothing order, and Couples clothing penalties.
 - `src/App.tsx`: Start Game now calls the start RPC and switches the room to the board; completed games keep the board visible.
 - `src/styles.css`: responsive board and game sidebar styling.
 - README and Supabase setup instructions updated.
@@ -534,3 +538,14 @@ Still not implemented:
 - Clothing-removal order and Couples Mode non-six streak penalties.
 - Admin card manager and importing the reviewed full card library.
 - Further end-to-end testing and UI polish.
+
+
+## Card engine and admin milestone (2026-12-26)
+
+- `src/data/cards.ts` imports 318 currently organized prompts: Truths (Flirty 31, Sexy 105, Funny 19, Group 21 = 176); Dares (Flirty 27, Sexy 75, Funny 20, Group 20 = 142).
+- Earlier source batches still need a final duplicate/content review; the current seed is the exact organized library presently recorded in this file, not a claim of complete historical import.
+- Male and Female punishment decks are empty until the user provides those card prompts. Admin can add/edit/delete/enable/disable punishment cards.
+- Admin login uses Supabase email magic links. The first admin must add their Auth user ID to `private.game_admins` using the SQL displayed by the Admin page. Admin access is enforced by Postgres RLS, not a frontend-only flag.
+- Manual Truth and Dare draws do not consume the player's turn. A non-six roll pauses the turn for an automatic punishment draw; resolving or passing that card advances to the next player. In Group Mode the punishment uses that player's selected Dare category. In Couples Mode it uses the player's Male/Female punishment deck.
+- Couples clothing penalties are triggered after six consecutive non-six rolls for that player. The counter resets after the penalty; the clothing order is randomized per player at game start. A six resets the counter and grants an extra turn.
+- No build/runtime verification has been performed yet. The user explicitly prefers completing the feature set before a separate bug-fixing pass.
