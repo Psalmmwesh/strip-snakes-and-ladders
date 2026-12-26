@@ -97,3 +97,10 @@ User selected:
 - Player profiles: **Social profiles** including the detailed profile information (username, avatar, level, XP, wins, losses, games played, achievements, and favourite dice/avatar cosmetics), plus friends, online status, player activity, and the ability to inspect other players' profiles.
 
 This is an approved design direction, not a completed feature. Respect player privacy and provide appropriate controls for visibility and social interactions. Keep the no-currency decision: cosmetics unlock through levels and achievements, not purchases.
+
+### Confirmed community and social system choice (2026-12-27)
+
+User selected:
+- **Full community system**: friend requests and friend management, private messaging, game invitations, online notifications, groups, clans, private game rooms, and tournaments.
+
+This is an approved product direction, not a completed feature. Design appropriate privacy, blocking/reporting, invitation permissions, moderation, and safe messaging controls. Preserve existing Couples Mode and Group Mode room rules. Tournament formats, clan structure, and messaging scope remain to be designed.
