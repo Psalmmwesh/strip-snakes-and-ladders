@@ -51,7 +51,7 @@ alter table public.game_players enable row level security;
 drop policy if exists "waiting rooms can be found by code" on public.game_rooms;
 create policy "waiting rooms can be found by code"
 on public.game_rooms for select to authenticated
-using (status = 'waiting' or host_id = (select auth.uid()) or public.is_game_room_member(id));
+using (host_id = (select auth.uid()) or public.is_game_room_member(id));
 
 drop policy if exists "members can view room players" on public.game_players;
 create policy "members can view room players"
