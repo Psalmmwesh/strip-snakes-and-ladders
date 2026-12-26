@@ -168,3 +168,20 @@ User completed the eight-question friends and private social groups design.
 - Preserve previously confirmed rules: groups are private and invitation-only, with no public discovery, open joining, or join-request/approval queue. Group chat and the ability to play games with group members remain.
 - Exact player-code format, friend limits, blocking/reporting controls, messaging retention/privacy controls, group size limits, and owner-transfer/deletion rules remain undecided.
 - These are approved product requirements, not implemented features.
+
+
+### Confirmed player profiles and personal statistics design (2026-12-27)
+
+User completed the eight-question player profiles and statistics design.
+- Profile overview includes username, avatar, level, XP, total wins, total losses, and games played.
+- Only accepted friends may view another player's profile by default.
+- Players can set profile visibility to Friends or Private. Private hides the profile from other players.
+- Players choose which unlocked achievements are displayed on their profile.
+- Profiles display favourite dice; they do not display the player's avatar cosmetics collection.
+- Players choose whether recent matches and results are visible.
+- Do not add custom or preset profile status messages.
+- Players can view their own detailed personal statistics, including win rate, games played, snakes escaped, and ladders climbed.
+- Preserve the distinction between lobby display and profile visibility: lobby continues to show player names and avatars only, without levels or stats.
+- No leaderboards or public rankings. Statistics are personal/profile information, not competitive ranking features.
+- Exact additional stat definitions, history retention, and privacy enforcement details remain to be designed.
+- These are approved product requirements, not implemented features.
