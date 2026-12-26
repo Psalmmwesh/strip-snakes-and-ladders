@@ -152,3 +152,19 @@ User completed the eight-question XP, levels, and achievements design.
 - No daily challenges. Progression is based on completed games, wins, and gameplay achievements.
 - Exact XP amounts, level thresholds, reward contents, achievement names/criteria, and anti-abuse rules remain undecided.
 - These are approved design requirements, not implemented features.
+
+
+### Confirmed friends and private social groups design (2026-12-27)
+
+User completed the eight-question friends and private social groups design.
+- Players find/add friends using a unique player code. Username search is not part of the chosen friend-discovery flow.
+- Friend requests must be explicitly accepted or declined by the recipient.
+- Only accepted friends can see a player's online status.
+- Any player can create a private social group, regardless of level or achievements.
+- Only the group owner can invite new members.
+- Private groups have two roles only: Owner and Member. The owner controls group settings and invitations; members participate in group chat and games.
+- Friends can send one-to-one private messages, including when the recipient is offline.
+- Friends join games using the existing six-character room code shared manually. Do not add direct game invitations as an alternative joining method based on this choice.
+- Preserve previously confirmed rules: groups are private and invitation-only, with no public discovery, open joining, or join-request/approval queue. Group chat and the ability to play games with group members remain.
+- Exact player-code format, friend limits, blocking/reporting controls, messaging retention/privacy controls, group size limits, and owner-transfer/deletion rules remain undecided.
+- These are approved product requirements, not implemented features.
