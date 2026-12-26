@@ -104,3 +104,10 @@ User selected:
 - **Full community system**: friend requests and friend management, private messaging, game invitations, online notifications, groups, clans, private game rooms, and tournaments.
 
 This is an approved product direction, not a completed feature. Design appropriate privacy, blocking/reporting, invitation permissions, moderation, and safe messaging controls. Preserve existing Couples Mode and Group Mode room rules. Tournament formats, clan structure, and messaging scope remain to be designed.
+
+### Confirmed tournament format choice (2026-12-27)
+
+User selected:
+- Tournament format: **League competitions**. Players/teams should play multiple matches and accumulate points across the competition, with standings determining the final ranking.
+
+This is the selected tournament format, replacing the previously discussed alternatives for the initial tournament design. Points allocation, tie-breakers, match scheduling, and whether team/clan leagues are supported remain to be designed.
