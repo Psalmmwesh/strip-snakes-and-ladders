@@ -111,3 +111,10 @@ User selected:
 - Tournament format: **League competitions**. Players/teams should play multiple matches and accumulate points across the competition, with standings determining the final ranking.
 
 This is the selected tournament format, replacing the previously discussed alternatives for the initial tournament design. Points allocation, tie-breakers, match scheduling, and whether team/clan leagues are supported remain to be designed.
+
+### Confirmed clan competition choice (2026-12-27)
+
+User selected:
+- Clan competitions: **Both clan leaderboards and clan-versus-clan matches**. Clans compete through members' accumulated points and can also organize direct competitions against other clans.
+
+This is an approved design direction, not a completed feature. Scoring rules, eligible match types, roster requirements, scheduling, and fair-play protections remain to be designed.
