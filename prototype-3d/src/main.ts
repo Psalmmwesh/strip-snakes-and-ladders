@@ -159,6 +159,78 @@ for (const [fromText, to] of Object.entries(ladders)) {
   }
 }
 
+// A physical-looking 3D die. The displayed result remains the local game result;
+// the animation is presentation only and does not calculate the roll.
+const die = MeshBuilder.CreateBox('rolling-die', { size: 0.92 }, scene)
+die.position = new Vector3(8.1, 0.95, 0.2)
+const dieMat = new PBRMaterial('ivory-die-material', scene)
+dieMat.albedoColor = new Color3(0.91, 0.87, 0.75)
+dieMat.roughness = 0.34
+die.material = dieMat
+const pipMat = new StandardMaterial('die-pip-material', scene)
+pipMat.diffuseColor = new Color3(0.12, 0.12, 0.1)
+const pipFaces: Record<number, [number, number, number][]> = {
+  1: [[0, 0.47, 0]],
+  2: [[-0.27, 0.47, -0.27], [0.27, 0.47, 0.27]],
+  3: [[-0.27, 0.47, -0.27], [0, 0.47, 0], [0.27, 0.47, 0.27]],
+  4: [[-0.27, 0.47, -0.27], [0.27, 0.47, -0.27], [-0.27, 0.47, 0.27], [0.27, 0.47, 0.27]],
+  5: [[-0.27, 0.47, -0.27], [0.27, 0.47, -0.27], [0, 0.47, 0], [-0.27, 0.47, 0.27], [0.27, 0.47, 0.27]],
+  6: [[-0.27, 0.47, -0.27], [0.27, 0.47, -0.27], [-0.27, 0.47, 0], [0.27, 0.47, 0], [-0.27, 0.47, 0.27], [0.27, 0.47, 0.27]],
+}
+for (const [face, points] of Object.entries(pipFaces)) {
+  for (const [index, point] of points.entries()) {
+    const pip = MeshBuilder.CreateSphere(`die-pip-${face}-${index}`, { diameter: 0.12, segments: 10 }, scene)
+    pip.parent = die
+    pip.position = new Vector3(point[0], point[1], point[2])
+    pip.material = pipMat
+  }
+}
+// Matching opposite-face values on the remaining five sides.
+const sidePips: [number, [number, number, number][]][] = [
+  [6, [[-0.27,-0.47,-0.27],[0.27,-0.47,-0.27],[-0.27,-0.47,0],[0.27,-0.47,0],[-0.27,-0.47,0.27],[0.27,-0.47,0.27]]],
+  [2, [[-0.27,-0.27,0.47],[0.27,0.27,0.47]]],
+  [5, [[-0.27,-0.27,-0.47],[0.27,-0.27,-0.47],[0,0,-0.47],[-0.27,0.27,-0.47],[0.27,0.27,-0.47]]],
+  [3, [[0.47,-0.27,-0.27],[0.47,0,0],[0.47,0.27,0.27]]],
+  [4, [[-0.47,-0.27,-0.27],[-0.47,0.27,-0.27],[-0.47,-0.27,0.27],[-0.47,0.27,0.27]]],
+]
+for (const [face, points] of sidePips) {
+  for (const [index, point] of points.entries()) {
+    const pip = MeshBuilder.CreateSphere(`die-side-pip-${face}-${index}`, { diameter: 0.12, segments: 10 }, scene)
+    pip.parent = die
+    pip.position = new Vector3(point[0], point[1], point[2])
+    pip.material = pipMat
+  }
+}
+
+async function animateDie(result: number) {
+  const targetRotations: Record<number, Vector3> = {
+    1: new Vector3(0, 0, 0),
+    2: new Vector3(-Math.PI / 2, 0, 0),
+    3: new Vector3(0, 0, Math.PI / 2),
+    4: new Vector3(0, 0, -Math.PI / 2),
+    5: new Vector3(Math.PI / 2, 0, 0),
+    6: new Vector3(Math.PI, 0, 0),
+  }
+  const start = die.rotation.clone()
+  const end = targetRotations[result].add(new Vector3(Math.PI * 4, Math.PI * 4, Math.PI * 4))
+  const began = performance.now()
+  await new Promise<void>(resolve => {
+    const tick = () => {
+      const t = Math.min(1, (performance.now() - began) / 760)
+      const eased = 1 - Math.pow(1 - t, 3)
+      die.rotation.copyFrom(Vector3.Lerp(start, end, eased))
+      die.position.y = 0.95 + Math.sin(t * Math.PI) * 0.6
+      if (t < 1) requestAnimationFrame(tick)
+      else {
+        die.rotation.copyFrom(targetRotations[result])
+        die.position.y = 0.95
+        resolve()
+      }
+    }
+    requestAnimationFrame(tick)
+  })
+}
+
 // Ancient ruin pillars and simple environmental framing.
 for (const x of [-7.5, 7.5]) for (const z of [-7.5, 7.5]) {
   const pillar = MeshBuilder.CreateCylinder('ruin-pillar', { height: 3.8, diameter: 0.75, tessellation: 8 }, scene)
@@ -302,7 +374,7 @@ async function rollDice() {
   const roll = Math.floor(Math.random() * 6) + 1
   diceFace.textContent = '🎲'
   message.textContent = 'The dice is rolling…'
-  await new Promise(resolve => setTimeout(resolve, 650))
+  await animateDie(roll)
   diceFace.textContent = String(roll)
   const player = players[activePlayer]
   const from = player.position
