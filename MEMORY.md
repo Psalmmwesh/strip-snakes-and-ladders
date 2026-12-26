@@ -42,7 +42,6 @@ User chose **virtual joystick on mobile and WASD plus mouse/keyboard on PC** for
 
 
 ### Confirmed expressive character animation direction (2026-12-27)
-
 User chose **highly expressive character animations** for After Hours 3D.
 - Include core movement and board-event animations: walking, running, jumping, climbing ladders, sliding down snakes, and celebrating wins.
 - Add emotional reactions such as funny falls, frustration, excitement, and interactions with other players.
@@ -87,3 +86,37 @@ User chose **a big cinematic victory scene** when a player reaches square 100.
 - The winning character receives a celebratory animation.
 - Keep the victory sequence focused on the winner; do not assume the other players must gather around or join the celebration.
 - The victory scene is presentation-only and does not change the winner or game state.
+
+### Confirmed 3D avatar customization system (2026-12-27)
+
+User completed the eight-question avatar customization design.
+- Use a hybrid creator: players begin with a preset character and customize it.
+- Provide male and female character body styles.
+- Clothing uses complete ready-made outfits rather than separate mix-and-match clothing pieces.
+- Provide preset hairstyles, preset faces, and a selection of realistic skin tones.
+- Accessories include both basic items (such as glasses, watches, necklaces, earrings, and hats) and fantasy items (such as masks, wings, and cosmetic effects).
+- Provide free starter items; additional cosmetic items unlock through XP, levels, and achievements.
+- Avatar choices should persist for future games and be changeable before an individual game.
+- Cosmetics do not affect gameplay. Keep models and assets optimized for the Tecno Spark 20 baseline.
+- Technical implementation details remain to be designed; this is an approved product direction, not an implemented feature.
+
+### Confirmed 3D dice customization system (2026-12-27)
+
+User completed the eight-question dice customization design.
+- Dice remain six-sided, with different visual designs and styles.
+- Available material themes include realistic and fantasy/animated materials.
+- Each dice design has its own fixed colour scheme; players do not freely recolour them.
+- Use advanced realistic 3D physics with bouncing, spinning, collisions, and natural settling.
+- Dice have no special visual effects; prioritize realistic presentation.
+- Dice sound profiles vary by material.
+- Provide starter dice; additional designs unlock through XP, levels, and achievements, with no in-game currency.
+- Players can save multiple favourite dice and select among them before each game.
+- Server-authoritative dice outcomes remain mandatory: client physics must settle on the server-confirmed face and never alter odds.
+- This is approved design direction, not an implemented feature.
+
+### Confirmed 3D lobby environment and waiting activities (2026-12-27)
+
+User chose an ancient fantasy courtyard as the multiplayer lobby environment, with ancient stone architecture, fountains, gardens, waterfalls, and mountain surroundings.
+- While waiting in the lobby, players can walk, run, jump, and explore.
+- The user's lobby-specific choice is limited to these basic activities; do not assume extra lobby actions such as sitting or dancing from the broader arena-interaction plan.
+- Lobby design remains in progress; remaining lobby questions are not yet decided.
