@@ -2,6 +2,7 @@ import {
   ArcRotateCamera,
   Color3,
   Color4,
+  DynamicTexture,
   Engine,
   HemisphericLight,
   MeshBuilder,
@@ -92,14 +93,24 @@ for (let n = 1; n <= 100; n++) {
   tile.position = squarePosition(n)
   tile.material = tileMaterials[(Math.floor((n - 1) / 10) + (n % 3 === 0 ? 1 : 0)) % tileMaterials.length]
   squareMeshes.set(n, tile)
-  const label = MeshBuilder.CreateGround(`number-plaque-${n}`, { width: 0.56, height: 0.34 }, scene)
-  label.position = new Vector3(tile.position.x, 0.74, tile.position.z)
-  label.rotation.x = Math.PI / 2
+  const label = MeshBuilder.CreatePlane(`number-label-${n}`, { width: 0.56, height: 0.34 }, scene)
+  label.position = new Vector3(tile.position.x, 0.755, tile.position.z)
+  label.rotation.x = -Math.PI / 2
+  const numberTexture = new DynamicTexture(`number-texture-${n}`, { width: 128, height: 80 }, scene, false)
+  numberTexture.hasAlpha = true
+  const context = numberTexture.getContext()
+  context.clearRect(0, 0, 128, 80)
+  context.fillStyle = '#211e16'
+  context.font = 'bold 46px Georgia'
+  context.textAlign = 'center'
+  context.textBaseline = 'middle'
+  context.fillText(String(n), 64, 40)
+  numberTexture.update()
   const plaqueMat = new StandardMaterial(`plaque-${n}`, scene)
-  plaqueMat.diffuseColor = new Color3(0.12, 0.12, 0.1)
-  plaqueMat.alpha = 0.82
+  plaqueMat.diffuseTexture = numberTexture
+  plaqueMat.emissiveColor = new Color3(0.22, 0.2, 0.15)
+  plaqueMat.disableLighting = true
   label.material = plaqueMat
-  // Numbered squares are represented by their ordered positions in this first scene pass.
 }
 
 // Simple stylized stone pillars frame the board while detailed assets are sourced.
