@@ -733,7 +733,7 @@ begin
   v_count := array_length(v_players,1);
   v_turn := coalesce((v_room.game_state->>'turn_index')::integer,0);
   v_player_id := v_players[(v_turn % v_count)+1];
-  if v_player_id <> (select auth.uid()) then raise exception 'Only the active player can resolve this card'; end if;
+  if not exists (select 1 from public.game_players where id = v_player_id and room_id = p_room_id and user_id = (select auth.uid())) then raise exception 'Only the active player can resolve this card'; end if;
 
   v_advance := coalesce((v_card->>'advances_turn')::boolean,false);
   update public.game_rooms
