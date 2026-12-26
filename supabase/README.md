@@ -7,7 +7,8 @@ This first milestone adds anonymous player sessions, private room creation/joini
 1. Open your Supabase project.
 2. In **Authentication → Providers → Anonymous**, enable anonymous sign-ins.
 3. Open **SQL Editor**, paste the complete contents of `supabase/online_rooms.sql`, and run it.
-4. In **Project Settings → API**, copy the Project URL and the publishable key (or legacy anon key). Never use the service-role/secret key in this app.
+4. In a new SQL Editor query, paste the complete contents of `supabase/gameplay_engine.sql`, and run it. This adds the board state and secure online dice/turn functions.
+5. In **Project Settings → API**, copy the Project URL and the publishable key (or legacy anon key). Never use the service-role/secret key in this app.
 
 ## 2. Configure the frontend
 
