@@ -67,11 +67,12 @@ export default function App() {
 
   useEffect(() => {
     if (!roomId || !supabase || !isOnlineRoom) return
-    const channel = supabase.channel(`room-${roomId}`)
+    const client = supabase
+    const channel = client.channel(`room-${roomId}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'game_players', filter: `room_id=eq.${roomId}` }, () => { void refreshRoom(roomId) })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'game_rooms', filter: `id=eq.${roomId}` }, () => { void refreshRoom(roomId) })
       .subscribe()
-    return () => { void supabase.removeChannel(channel) }
+    return () => { void client.removeChannel(channel) }
   }, [roomId, isOnlineRoom])
 
   async function createRoom() {
