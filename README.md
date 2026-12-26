@@ -23,9 +23,9 @@ npm run dev
 
 ## Current status
 
-The initial implementation includes the responsive landing page, couples/group setup, online room creation and joining, invite codes, and realtime player lists when Supabase is configured.
+The current implementation includes the responsive landing page, couples/group setup, online room creation and joining, invite codes, realtime player lists, a 100-square Snakes & Ladders board, synchronized dice/turn RPCs, snakes and ladders, exact-roll finish, and an extra turn on six. Run both SQL scripts in `supabase/` to enable online gameplay.
 
-The full synchronized board, dice and turn engine, snakes/ladders, complete card decks, clothing penalties, and admin card management are still in progress. See [MEMORY.md](./MEMORY.md) for the gameplay rules, organized card library, and project decisions.
+Card draw/skip flow, complete card-deck import, clothing penalties, and admin card management are still in progress. See [MEMORY.md](./MEMORY.md) for the gameplay rules, organized card library, and project decisions.
 
 ## Safety
 
