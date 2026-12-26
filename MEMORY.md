@@ -118,3 +118,10 @@ User selected:
 - Clan competitions: **Both clan leaderboards and clan-versus-clan matches**. Clans compete through members' accumulated points and can also organize direct competitions against other clans.
 
 This is an approved design direction, not a completed feature. Scoring rules, eligible match types, roster requirements, scheduling, and fair-play protections remain to be designed.
+
+### Confirmed clan membership policy (2026-12-27)
+
+User selected:
+- Clan membership policy: **Flexible open-or-approval membership**. Clan leaders can choose whether their clan is open to anyone or requires approval/invitation to join.
+
+This confirms membership access policy only. Clan roles and permissions (leader, officers, members), minimum level requirements, and roster limits remain undecided.
