@@ -32,3 +32,10 @@ User chose a **hybrid sound-effects style**.
 User chose **realistic and natural movement** for characters while they are free-roaming outside their turns.
 - Prioritize natural walking, running, and jumping rather than parkour or unrestricted traversal abilities.
 - Movement remains cosmetic/social while waiting and must not change board position or gameplay state.
+
+
+### Confirmed character movement input controls (2026-12-27)
+
+User chose **virtual joystick on mobile and WASD plus mouse/keyboard on PC** for free-roam character control.
+- Keep the control scheme responsive and usable across screen sizes.
+- This controls only cosmetic/social movement outside a player's turn; it cannot alter board position or game state.
