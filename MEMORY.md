@@ -125,3 +125,10 @@ User selected:
 - Clan membership policy: **Flexible open-or-approval membership**. Clan leaders can choose whether their clan is open to anyone or requires approval/invitation to join.
 
 This confirms membership access policy only. Clan roles and permissions (leader, officers, members), minimum level requirements, and roster limits remain undecided.
+
+### Confirmed clan role structure (2026-12-27)
+
+User selected:
+- Clan roles: **Leader and ordinary members only**. Keep clan management simple, with one leader role and the rest as members.
+
+This is an approved design decision. Do not add co-leader or officer roles unless the user later requests them. Clan permissions and leadership transfer/removal flows still need specification.
