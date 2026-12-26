@@ -236,7 +236,6 @@ export default function App() {
         </div>
         {!isSupabaseConfigured && <p className="notice setup-notice"><WifiOff size={15} /> Online rooms need your Supabase project URL/key and the SQL setup script. Until then, this page runs in preview mode.</p>}
         {notice && <p className="notice"><AudioLines size={15} /> {notice}</p>}
-        </>}
       </section>}
 
       {screen === 'room' && <section className="panel page-width room-panel">
