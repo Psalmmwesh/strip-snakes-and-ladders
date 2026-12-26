@@ -295,6 +295,41 @@ function moveToken(index: number) {
   }
 }
 
+async function animateTraversal(index: number, fromSquare: number, toSquare: number, kind: 'snake' | 'ladder') {
+  const mesh = players[index].mesh
+  if (!mesh) return
+  const offset = index === 0 ? -0.2 : 0.2
+  const from = squarePosition(fromSquare)
+  const to = squarePosition(toSquare)
+  const start = new Vector3(from.x + offset, 1.25, from.z)
+  const finish = new Vector3(to.x + offset, 1.25, to.z)
+  const began = performance.now()
+  const duration = kind === 'ladder' ? 1050 : 900
+  await new Promise<void>(resolve => {
+    const tick = () => {
+      const t = Math.min(1, (performance.now() - began) / duration)
+      const eased = t * t * (3 - 2 * t)
+      const point = Vector3.Lerp(start, finish, eased)
+      if (kind === 'ladder') {
+        point.y += Math.sin(t * Math.PI) * 0.9
+        mesh.rotation.z = Math.sin(t * Math.PI * 8) * 0.08
+      } else {
+        point.y += Math.sin(t * Math.PI) * 0.42
+        point.x += Math.sin(t * Math.PI * 5) * 0.12
+        mesh.rotation.z = Math.sin(t * Math.PI * 5) * 0.14
+      }
+      mesh.position.copyFrom(point)
+      if (t < 1) requestAnimationFrame(tick)
+      else {
+        mesh.position.copyFrom(finish)
+        mesh.rotation.z = 0
+        resolve()
+      }
+    }
+    requestAnimationFrame(tick)
+  })
+}
+
 function nextTurn() {
   activePlayer = (activePlayer + 1) % players.length
   renderHud()
@@ -406,12 +441,14 @@ async function rollDice() {
       moveToken(activePlayer)
       let eventText = `${player.name} moved to square ${steppedTo}.`
       if (snakes[steppedTo]) {
-        player.position = snakes[steppedTo]
-        moveToken(activePlayer)
+        const landing = snakes[steppedTo]
+        await animateTraversal(activePlayer, steppedTo, landing, 'snake')
+        player.position = landing
         eventText = `A giant snake! ${player.name} slides from ${steppedTo} to ${player.position}.`
       } else if (ladders[steppedTo]) {
-        player.position = ladders[steppedTo]
-        moveToken(activePlayer)
+        const landing = ladders[steppedTo]
+        await animateTraversal(activePlayer, steppedTo, landing, 'ladder')
+        player.position = landing
         eventText = `A ladder! ${player.name} climbs from ${steppedTo} to ${player.position}.`
       }
       const won = player.position === 100
