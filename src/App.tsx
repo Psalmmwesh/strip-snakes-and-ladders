@@ -56,7 +56,7 @@ export default function App() {
     setMode(room.mode)
     setRoomStatus(room.status)
     setPlayers((members ?? []).map((p, i) => ({
-      id: p.id, name: p.display_name, color: colors[i % colors.length],
+      id: p.id, userId: p.user_id, name: p.display_name, color: colors[i % colors.length],
       category: p.clothing_category ?? undefined, position: p.position,
       consecutiveNonSix: p.consecutive_non_six, isHost: p.is_host, isConnected: true,
     })))
