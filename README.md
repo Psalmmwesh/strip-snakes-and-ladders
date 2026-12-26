@@ -21,11 +21,13 @@ npm install
 npm run dev
 ```
 
-## Current status
+## Current systems
 
-The current implementation includes the responsive landing page, couples/group setup, online room creation and joining, invite codes, realtime player lists, a 100-square Snakes & Ladders board, synchronized dice/turn RPCs, snakes and ladders, exact-roll finish, and an extra turn on six. Run both SQL scripts in `supabase/` to enable online gameplay.
+The app includes couples/group setup, online rooms, realtime player lists, a synchronized 100-square board, server-authoritative dice and turns, snakes/ladders, exact-roll finish, extra turns on six, Truth/Dare draws, automatic non-six punishments, pass/complete controls, deck exhaustion/reshuffling, shuffled Couples clothing penalties, and a secure admin card manager.
 
-Card draw/skip flow, complete card-deck import, clothing penalties, and admin card management are still in progress. See [MEMORY.md](./MEMORY.md) for the gameplay rules, organized card library, and project decisions.
+Run all three SQL scripts in order (`online_rooms.sql`, `gameplay_engine.sql`, then `card_game_system.sql`) in the After Hours Supabase project. See [Supabase setup](./supabase/README.md) for the first-admin bootstrap step.
+
+The current database seed includes 318 organized Truth and Dare prompts. Male/Female punishment decks still need the user's card content. Earlier card batches also need final duplicate review. See [MEMORY.md](./MEMORY.md) for source notes and rules.
 
 ## Safety
 
