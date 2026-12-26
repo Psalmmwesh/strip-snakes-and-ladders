@@ -5,3 +5,11 @@
 User chose **fully player-controlled camera** for the 3D gameplay and exploration.
 - Players can freely rotate and zoom the camera whenever they want.
 - Preserve clear visibility of essential game information and controls; camera movement must not affect gameplay state.
+
+
+### Confirmed full environmental interaction for the 3D arena (2026-12-27)
+
+User chose **full environmental interaction**.
+- Players can activate/interact with environmental objects such as fountains, torches, gates, and decorations.
+- Exploration activities may include sitting, climbing, swimming, discovering hidden areas, and other environmental interactions.
+- These activities are cosmetic/exploratory only and must not alter board positions, turns, dice outcomes, or other authoritative gameplay state.
