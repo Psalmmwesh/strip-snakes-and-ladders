@@ -72,8 +72,8 @@ Card content has been submitted in earlier conversations in several batches:
 - 20 Group Truths, 20 Flirty Dares, 20 Sexy Dares, 20 Funny Dares, and 20 Group Dares.
 - 20 Flirty Truths, 20 Sexy Truths, 20 Funny Truths, and 20 Group Truths (the Group Truth batch duplicates the earlier 20 and should only be retained once).
 - Two additional Sexy Truth batches containing 67 and 68 questions.
-- Two newly resent organized Sexy Truth batches containing 43 and 25 submitted entries have been reviewed and incorporated below, with close duplicates merged and some prompts sorted into Flirty.
-- The two resent batches contain 68 submissions total; the number of unique cards retained from them is lower after deduplication.
+- Three newly resent organized truth batches containing 43, 25, and 67 entries have been reviewed and incorporated below, with close duplicates merged and some prompts sorted into Flirty.
+- The three resent batches contain 135 submissions total; the number of unique cards retained from them is lower after deduplication.
 
 Important content-handling notes:
 - Submission counts are not verified unique-card totals.
@@ -81,7 +81,7 @@ Important content-handling notes:
 - The exact full wording of all older batches is not available in this repository brief. Do not invent or reconstruct missing card wording and do not claim the master deck is complete. Ask the user to resend any missing batches before producing a definitive deduplicated export.
 - Exclude or safely rewrite prompts involving non-consenting outsiders, unsolicited sexual messages, public exposure, sharing intimate content without consent, or invasive/unsafe activities.
 - Keep the game restricted to consenting adults. Make consent explicit, allow anyone to pass without pressure, and avoid graphic sexual instructions.
-- Cross-batch deduplication for the newly resent cards remains provisional until the other organized batches are received and compared.
+- The latest 67-entry batch was compared against the already organized truth cards. Repeated themes were merged rather than added again (including public-sex curiosity, dominance/submission, porn interest, body-part attraction, sexual fantasies, and unusual turn-ons). Further deduplication against the older, not-yet-resent source batches remains pending.
 
 ## Organized card library
 
@@ -94,6 +94,13 @@ Important content-handling notes:
 3. Would you rather see me in hot pants or a short skirt?
 4. When was the last time you kissed someone?
 5. What turns you on most about someone you are attracted to?
+6. If you could hook up with any celebrity, who would you choose?
+7. What is your favorite part of your partner's body?
+8. How do you like to be kissed?
+9. What is one of your go-to flirting moves?
+10. What love language do you most like to receive?
+11. What love language do you most like to give?
+12. Do you prefer to make the first move?
 
 #### Sexy
 
@@ -156,6 +163,33 @@ Important content-handling notes:
 57. Who do you think about during sex other than your current partner, if anyone?
 58. When was the last time you had an erection?
 59. Have you ever dominated someone in an intimate situation?
+60. Would you rather have sex that is usually average every day or amazing sex once a month?
+61. Would you prefer a partner with little sexual experience or a partner with extensive experience?
+62. How often do you masturbate?
+63. What do you fantasize about when you masturbate?
+64. Would you be interested in watching adult content with your partner?
+65. What was your hottest sexual experience before your current relationship?
+66. Do you enjoy the idea of being tied up or tying up a consenting partner?
+67. What is the hottest memory you have of your current partner?
+68. What is one thing you have been wanting your partner to try with you in bed?
+69. How did you first discover masturbation?
+70. What is your favorite way to be touched?
+71. What is one sexual experience or activity on your bucket list?
+72. What does sexual chemistry mean to you?
+73. What is the kinkiest thing you have ever tried in bed?
+74. Do you consider yourself a particularly sexual person?
+75. Do you prefer breasts or buttocks?
+76. What is your favorite position for intimacy?
+77. What is your favorite kind of foreplay?
+78. What are your thoughts on BDSM?
+79. What are your thoughts on using sex toys with a partner?
+80. If you could choose only one position for the rest of your life, which would it be?
+81. What is the most inconvenient situation in which you have felt turned on?
+82. If you could make three wishes for your intimate life, what would they be?
+83. What is the naughtiest thing you have ever done?
+84. What is the most outrageous sexual dream you have ever had?
+85. How would you rate your sex drive on a scale from one to ten?
+86. If you could invent a sex toy, what would it do?
 
 #### Funny
 
