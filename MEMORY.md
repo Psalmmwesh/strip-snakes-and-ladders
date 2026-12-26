@@ -17,6 +17,7 @@ Build a browser-based, adult-only Snakes and Ladders party game for consenting a
 - Supabase setup SQL is in `supabase/online_rooms.sql`; setup steps are in `supabase/README.md`. The app uses only a browser-safe publishable/anon key; never put a service-role key in frontend env.
 - The synchronized 100-square board and server-authoritative dice/turn processing are implemented, including snakes/ladders, exact-roll finish, and an extra turn on six.
 - The card engine and admin manager have now been added: Truth/Dare draws, automatic non-six punishments, skip/complete actions, no-repeat-until-exhaustion deck tracking, shuffled Couples clothing orders, and Group-mode Dare punishments.
+- Finished rooms can be reset by the host for another round. Existing players can reconnect to a playing/finished room using the same invite code and same anonymous Auth session.
 - `src/data/cards.ts` now contains the 318 currently organized Truth and Dare prompts extracted from this file. This is not a claim that every older source batch has been fully deduplicated; that review remains pending.
 - Male and Female punishment decks are still empty because their source card batches have not been supplied in the organized library. The Admin Card Manager allows the owner to add them.
 - The first admin is authorized by inserting their verified Auth user ID into `private.game_admins`; instructions are in `supabase/README.md`.
@@ -522,7 +523,7 @@ Confirmed by the user:
 Implemented on GitHub:
 - `src/components/GameBoard.tsx`: responsive 10×10 board, player tokens, dice action, turn display, snake/ladder transitions, exact-roll finish, Truth/Dare draws, automatic punishments, card pass/complete, and local preview play.
 - `supabase/gameplay_engine.sql`: database migration adding `game_rooms.game_state`, host-only `start_game(uuid)`, and server-authoritative `roll_game_turn(uuid)`.
-- `supabase/card_game_system.sql`: seeds 318 organized Truth/Dare cards; creates private admin allowlisting and `game_cards`; adds card draw/resolve RPCs, deck exhaustion/reshuffling, automatic punishment cards, per-player shuffled clothing order, and Couples clothing penalties.
+- `supabase/card_game_system.sql`: seeds 318 organized Truth/Dare cards; creates private admin allowlisting and `game_cards`; adds card draw/resolve RPCs, deck exhaustion/reshuffling, automatic punishment cards, per-player shuffled clothing order, Couples clothing penalties, reconnect support, and host replay/reset.
 - `src/App.tsx`: Start Game now calls the start RPC and switches the room to the board; completed games keep the board visible.
 - `src/styles.css`: responsive board and game sidebar styling.
 - README and Supabase setup instructions updated.
