@@ -240,7 +240,7 @@ export default function App() {
       </section>}
 
       {screen === 'room' && <section className="panel page-width room-panel">
-        {roomStatus === 'playing' && roomId && isOnlineRoom ? <GameBoard roomId={roomId} players={players} isHost={isHost} /> : roomStatus === 'playing' ? <div className="game-preview"><h2>Game started</h2><p>Preview board mode. Configure the gameplay SQL migration to enable online dice turns.</p><GameBoard roomId={null} players={players} isHost={isHost} /></div> : null}
+        {roomStatus !== 'waiting' && roomId && isOnlineRoom ? <GameBoard roomId={roomId} players={players} /> : roomStatus !== 'waiting' ? <div className="game-preview"><h2>Game started</h2><p>Preview board mode. Configure the gameplay SQL migration to enable online dice turns.</p><GameBoard roomId={null} players={players} /></div> : null}
         {roomStatus !== 'playing' && <>
         <button className="back-link" onClick={() => setScreen('setup')}>← Back to setup</button>
         <div className="room-header"><div><div className="eyebrow">YOUR PRIVATE GAME ROOM</div><h2>Waiting for players</h2><p>{isOnlineRoom ? 'Players joining from other devices will appear here automatically.' : 'Preview room — not yet visible to other devices.'}</p></div><div className="room-code"><small>ROOM CODE</small><strong>{code}</strong><button onClick={() => void copyCode()}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy'}</button></div></div>
