@@ -40,7 +40,6 @@ grant execute on function public.is_game_admin() to authenticated;
 -- Players begin off the board. A six is required to enter at square 1.
 alter table public.game_players alter column position set default 0;
 alter table public.game_players drop constraint if exists game_players_position_check;
-update public.game_players set position = 0 where position = 1;
 alter table public.game_players add constraint game_players_position_check check (position between 0 and 100);
 
 create table if not exists public.game_cards (
