@@ -34,3 +34,10 @@ User selected:
 - Camera behaviour: **Dynamic cinematic third-person camera**. It follows the active character during movement, widens to show the board between turns, and uses cinematic angles for dice rolls and snake/ladder events.
 
 This is an approved design direction, not a completed feature. Keep the camera readable and comfortable during play, especially on mobile, and do not let camera effects obscure game state or controls.
+
+### Confirmed 3D dice customization choice (2026-12-27)
+
+User selected:
+- Dice appearance: **Customizable dice**. Players should be able to choose dice materials, colours, and visual effects.
+
+This is an approved design direction, not a completed feature. Customization must remain cosmetic: online dice outcomes are determined by the authoritative server, and client-side 3D physics only animates the server-returned result. Avoid any implication that dice skins or effects alter odds.
