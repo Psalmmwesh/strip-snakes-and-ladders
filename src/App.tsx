@@ -48,7 +48,7 @@ export default function App() {
     if (!supabase) return
     const [{ data: room, error: roomError }, { data: members, error: membersError }] = await Promise.all([
       supabase.from('game_rooms').select('id, code, mode, host_id, status').eq('id', id).single(),
-      supabase.from('game_players').select('id, user_id, display_name, clothing_category, deck_category, position, consecutive_non_six, is_host').eq('room_id', id).order('joined_at'),
+      supabase.from('game_players').select('id, user_id, display_name, clothing_category, deck_category, position, consecutive_non_six, is_host').eq('room_id', id).order('joined_at').order('id'),
     ])
     if (roomError) throw roomError
     if (membersError) throw membersError
