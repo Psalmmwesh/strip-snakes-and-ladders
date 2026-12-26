@@ -274,6 +274,7 @@ export default function App() {
           {!isHost && <small className="waiting-help">Only the host can start the game.</small>}
         </div></div>
         {notice && <p className="notice"><AudioLines size={15} /> {notice}</p>}
+        </>}
       </section>}
 
       {screen === 'admin' && <AdminPanel onClose={() => setScreen('home')} />}
