@@ -42,8 +42,7 @@ User chose **virtual joystick on mobile and WASD plus mouse/keyboard on PC** for
 
 
 ### Confirmed expressive character animation direction (2026-12-27)
-User chose **highly expressive character animations** for After Hours 3D.
-- Include core movement and board-event animations: walking, running, jumping, climbing ladders, sliding down snakes, and celebrating wins.
+User chose **highly expressive character animations** for After Hours 3D.- Include core movement and board-event animations: walking, running, jumping, climbing ladders, sliding down snakes, and celebrating wins.
 - Add emotional reactions such as funny falls, frustration, excitement, and interactions with other players.
 - Animations are presentation only and must never determine or modify authoritative game outcomes.
 
@@ -120,3 +119,11 @@ User chose an ancient fantasy courtyard as the multiplayer lobby environment, wi
 - While waiting in the lobby, players can walk, run, jump, and explore.
 - The user's lobby-specific choice is limited to these basic activities; do not assume extra lobby actions such as sitting or dancing from the broader arena-interaction plan.
 - Lobby design remains in progress; remaining lobby questions are not yet decided.
+
+### Confirmed lobby player movement, communication, and room access (2026-12-27)
+
+- Players can freely move around the ancient fantasy courtyard lobby rather than being restricted to a central gathering area.
+- Lobby communication includes text chat, optional voice chat, quick preset messages, and emotes. Voice must include privacy and mute controls.
+- Players join multiplayer lobby rooms using the existing six-character invitation code flow only; do not add direct friend or group invitations as additional lobby-joining methods based on this choice.
+- Previously approved private social groups and their ability to invite members to games remain separate social features; this lobby decision specifies the room-entry method.
+- Lobby design remains in progress; questions 6–8 are undecided.
