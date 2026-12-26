@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, AudioLines, Check, ChevronDown, Copy, Crown, Dice5, Heart, Link2, LockKeyhole, Plus, ShieldCheck, Sparkles, Users, Wifi, WifiOff } from 'lucide-react'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import type { DeckCategory, GameMode, Player } from './types/game'
+import GameBoard from './components/GameBoard'
 
 type Screen = 'home' | 'setup' | 'room'
 const colors = ['#d86b9c', '#8b78e8', '#e4a45b', '#61b7a5', '#6d9ce8', '#d77d65']
@@ -38,6 +39,7 @@ export default function App() {
   const [copied, setCopied] = useState(false)
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
+  const [roomStatus, setRoomStatus] = useState<'waiting' | 'playing' | 'finished'>('waiting')
 
   const canCreate = playerName.trim().length >= 2
   const roomReady = useMemo(() => players.length >= (mode === 'couples' ? 2 : 3), [players.length, mode])
@@ -52,12 +54,14 @@ export default function App() {
     if (membersError) throw membersError
     setCode(room.code)
     setMode(room.mode)
+    setRoomStatus(room.status)
     setPlayers((members ?? []).map((p, i) => ({
       id: p.id, name: p.display_name, color: colors[i % colors.length],
       category: p.clothing_category ?? undefined, position: p.position,
       consecutiveNonSix: p.consecutive_non_six, isHost: p.is_host, isConnected: true,
     })))
-    if (room.status !== 'waiting') setNotice('The room is now marked as in progress. The live board is the next milestone.')
+    if (room.status === 'playing') setNotice('The game is live. Take your turn when the board says it is yours.')
+    if (room.status === 'finished') setNotice('This game has finished.')
   }
 
   useEffect(() => {
@@ -84,12 +88,12 @@ export default function App() {
         })
         if (error) throw error
         const id = data as string
-        setRoomId(id); setIsHost(true); setIsOnlineRoom(true)
+        setRoomId(id); setIsHost(true); setIsOnlineRoom(true); setRoomStatus('waiting')
         await refreshRoom(id)
         setNotice('Online room created. Share the code so your friends can join from their own devices.')
       } else {
         const nextCode = makeCode()
-        setCode(nextCode); setRoomId(null); setIsHost(true); setIsOnlineRoom(false)
+        setCode(nextCode); setRoomId(null); setIsHost(true); setIsOnlineRoom(false); setRoomStatus('waiting')
         setPlayers([{ id: 'local-host', name: playerName.trim(), color: colors[0], category: mode === 'group' ? clothingCategory : undefined, position: 1, consecutiveNonSix: 0, isHost: true }])
         setNotice('Preview only: add Supabase credentials and run supabase/online_rooms.sql to enable real online rooms.')
       }
@@ -111,11 +115,11 @@ export default function App() {
         })
         if (error) throw error
         const id = data as string
-        setRoomId(id); setIsHost(false); setIsOnlineRoom(true)
+        setRoomId(id); setIsHost(false); setIsOnlineRoom(true); setRoomStatus('waiting')
         await refreshRoom(id)
         setNotice('You joined the online room. The player list will update live.')
       } else {
-        setCode(roomCode.trim().toUpperCase()); setRoomId(null); setIsHost(false); setIsOnlineRoom(false)
+        setCode(roomCode.trim().toUpperCase()); setRoomId(null); setIsHost(false); setIsOnlineRoom(false); setRoomStatus('waiting')
         setPlayers([{ id: 'local-guest', name: playerName.trim(), color: colors[1], position: 1, consecutiveNonSix: 0 }])
         setNotice('Preview only: configure Supabase to join a real room from another device.')
       }
@@ -143,12 +147,21 @@ export default function App() {
   }
 
   async function startGame() {
-    if (!isHost || !roomReady) return
-    if (isOnlineRoom && supabase && roomId) {
-      const { error } = await supabase.from('game_rooms').update({ status: 'playing', updated_at: new Date().toISOString() }).eq('id', roomId)
-      if (error) { setNotice(error.message); return }
-    }
-    setNotice('Room is ready. Next we will build the synchronized 100-square board and turn engine.')
+    if (!isHost || !roomReady || busy) return
+    setBusy(true)
+    try {
+      if (isOnlineRoom && supabase && roomId) {
+        const { error } = await supabase.rpc('start_game', { p_room_id: roomId })
+        if (error) throw error
+        setRoomStatus('playing')
+        await refreshRoom(roomId)
+      } else {
+        setRoomStatus('playing')
+        setNotice('Preview game started. Online synchronized play requires the gameplay SQL migration.')
+      }
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not start the game.')
+    } finally { setBusy(false) }
   }
 
   return (
@@ -223,9 +236,12 @@ export default function App() {
         </div>
         {!isSupabaseConfigured && <p className="notice setup-notice"><WifiOff size={15} /> Online rooms need your Supabase project URL/key and the SQL setup script. Until then, this page runs in preview mode.</p>}
         {notice && <p className="notice"><AudioLines size={15} /> {notice}</p>}
+        </>}
       </section>}
 
       {screen === 'room' && <section className="panel page-width room-panel">
+        {roomStatus === 'playing' && roomId && isOnlineRoom ? <GameBoard roomId={roomId} players={players} isHost={isHost} /> : roomStatus === 'playing' ? <div className="game-preview"><h2>Game started</h2><p>Preview board mode. Configure the gameplay SQL migration to enable online dice turns.</p><GameBoard roomId={null} players={players} isHost={isHost} /></div> : null}
+        {roomStatus !== 'playing' && <>
         <button className="back-link" onClick={() => setScreen('setup')}>← Back to setup</button>
         <div className="room-header"><div><div className="eyebrow">YOUR PRIVATE GAME ROOM</div><h2>Waiting for players</h2><p>{isOnlineRoom ? 'Players joining from other devices will appear here automatically.' : 'Preview room — not yet visible to other devices.'}</p></div><div className="room-code"><small>ROOM CODE</small><strong>{code}</strong><button onClick={() => void copyCode()}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy'}</button></div></div>
         <div className="room-content"><div className="players-card"><div className="card-title"><span>PLAYERS <b>{mode === 'couples' ? `${players.length}/2` : `${players.length} joined`}</b></span><span className="waiting-dot">{isOnlineRoom ? 'LIVE ROOM' : 'PREVIEW'}</span></div>
