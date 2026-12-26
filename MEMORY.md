@@ -1,8 +1,89 @@
 
 
+### Confirmed private-only social groups (2026-12-27)
+
+User chose **private groups only**.
+- Groups are private, not publicly discoverable/joinable.
+- Membership should be controlled by invitation or an approval process; the exact join flow remains to be decided.
+- Retain group chat and the ability to invite group members to games.
+
+### Confirmed private-group membership is invitation-only (2026-12-27)
+
+User chose **invitation-only membership** for private social groups.
+- Existing group members invite people to join.
+- Do not implement public discovery, open joining, or join requests/approval queues.
+- Retain private group chat and invitations for group members to join games.
+
+### Confirmed 3D arena background music direction (2026-12-27)
+
+User chose **relaxed adventure music** for exploration and waiting periods.
+- Use calm, atmospheric, immersive background music rather than epic orchestral, dark suspense, or modern lounge music.
+- Detailed soundtrack, transitions, and volume controls remain to be designed.
+
+
+### Confirmed 3D gameplay sound-effects direction (2026-12-27)
+
+User chose a **hybrid sound-effects style**.
+- Use realistic environmental and interaction sounds (such as footsteps, dice, water, and wind) alongside cinematic effects for important gameplay events.
+- Specific event cues, mix, and volume controls remain to be designed.
+
+### Confirmed free-roam character movement style (2026-12-27)
+
+User chose **realistic and natural movement** for characters while they are free-roaming outside their turns.
+- Prioritize natural walking, running, and jumping rather than parkour or unrestricted traversal abilities.
+- Movement remains cosmetic/social while waiting and must not change board position or gameplay state.
+
+
+### Confirmed character movement input controls (2026-12-27)
+
+User chose **virtual joystick on mobile and WASD plus mouse/keyboard on PC** for free-roam character control.
+- Keep the control scheme responsive and usable across screen sizes.
+- This controls only cosmetic/social movement outside a player's turn; it cannot alter board position or game state.
+
+
+### Confirmed expressive character animation direction (2026-12-27)
+
+User chose **highly expressive character animations** for After Hours 3D.
+- Include core movement and board-event animations: walking, running, jumping, climbing ladders, sliding down snakes, and celebrating wins.
+- Add emotional reactions such as funny falls, frustration, excitement, and interactions with other players.
+- Animations are presentation only and must never determine or modify authoritative game outcomes.
+
+
+### Confirmed player-controlled camera direction (2026-12-27)
+
+User chose **fully player-controlled camera** for the 3D gameplay and exploration.
+- Players can freely rotate and zoom the camera whenever they want.
+- Preserve clear visibility of essential game information and controls; camera movement must not affect gameplay state.
+
+
+### Confirmed full environmental interaction for the 3D arena (2026-12-27)
+
+User chose **full environmental interaction**.
+- Players can activate/interact with environmental objects such as fountains, torches, gates, and decorations.
+- Exploration activities may include sitting, climbing, swimming, discovering hidden areas, and other environmental interactions.
+- These activities are cosmetic/exploratory only and must not alter board positions, turns, dice outcomes, or other authoritative gameplay state.
+
+
+### Confirmed dynamic day/night and weather for the 3D arena (2026-12-27)
+
+User chose **both a dynamic day/night cycle and changing weather**.
+- The arena environment should transition through different times of day.
+- Weather may include rain, fog, wind, and thunderstorms.
+- Lighting and weather are immersive presentation features; preserve clear visibility of the board, characters, controls, and essential game information.
+
+
 ### Confirmed cinematic character movement during turns (2026-12-27)
 
 User chose **cinematic movement with special animations** for dice-driven board travel.
 - Character movement during turns should use cinematic presentation rather than plain walking.
 - Include special animations for platform jumps, snake traversal/sliding, ladder climbing, and other board events.
 - Movement paths and final positions remain determined by authoritative game logic; animation and physics are presentation-only and must never alter dice results, turns, or board positions.
+
+
+### Confirmed victory presentation (2026-12-27)
+
+User chose **a big cinematic victory scene** when a player reaches square 100.
+- Show a dramatic victory presentation with fireworks and music.
+- The winning character receives a celebratory animation.
+- Keep the victory sequence focused on the winner; do not assume the other players must gather around or join the celebration.
+- The victory scene is presentation-only and does not change the winner or game state.
