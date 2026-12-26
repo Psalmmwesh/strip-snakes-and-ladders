@@ -185,3 +185,20 @@ User completed the eight-question player profiles and statistics design.
 - No leaderboards or public rankings. Statistics are personal/profile information, not competitive ranking features.
 - Exact additional stat definitions, history retention, and privacy enforcement details remain to be designed.
 - These are approved product requirements, not implemented features.
+
+
+### Confirmed 3D technical engine direction (2026-12-27)
+
+User selected **Babylon.js** as the 3D engine for After Hours.
+- Use Babylon.js as the preferred browser-based 3D engine for the realistic 3D arena and gameplay.
+- Technical architecture, framework integration, rendering pipeline, multiplayer synchronization, and deployment details remain to be decided.
+- This is an approved technology choice, not an implemented or performance-tested feature.
+
+### Explicit reminder: preserve the spicy Truth and Dare card game (2026-12-27)
+
+User explicitly reiterated that the spicy card system must remain a core part of After Hours during the 3D redesign.
+- Preserve the existing Truth and Dare system and its Flirty, Sexy, Funny, and Group categories.
+- Preserve Couples Mode and Group Mode card behavior, including punishment cards and Couples Mode clothing-removal penalties.
+- Preserve pass/complete choices, admin card management, and the existing card rules.
+- Integrate the cards naturally into the 3D gameplay experience; do not replace or omit them when planning the 3D version.
+- Keep consent and privacy safeguards. Existing card-content safety requirements remain in force.
