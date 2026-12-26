@@ -72,8 +72,8 @@ Card content has been submitted in earlier conversations in several batches:
 - 20 Group Truths, 20 Flirty Dares, 20 Sexy Dares, 20 Funny Dares, and 20 Group Dares.
 - 20 Flirty Truths, 20 Sexy Truths, 20 Funny Truths, and 20 Group Truths (the Group Truth batch duplicates the earlier 20 and should only be retained once).
 - Two additional Sexy Truth batches containing 67 and 68 questions.
-- Three newly resent organized truth batches containing 43, 25, and 67 entries have been reviewed and incorporated below, with close duplicates merged and some prompts sorted into Flirty.
-- The three resent batches contain 135 submissions total; the number of unique cards retained from them is lower after deduplication.
+- Four newly resent organized truth batches containing 43, 25, 67, and 80 entries have been reviewed and incorporated below, with close duplicates merged and prompts sorted into their supplied categories.
+- The four resent batches contain 215 submissions total; the number of unique cards retained from them is lower after deduplication.
 
 Important content-handling notes:
 - Submission counts are not verified unique-card totals.
@@ -81,7 +81,7 @@ Important content-handling notes:
 - The exact full wording of all older batches is not available in this repository brief. Do not invent or reconstruct missing card wording and do not claim the master deck is complete. Ask the user to resend any missing batches before producing a definitive deduplicated export.
 - Exclude or safely rewrite prompts involving non-consenting outsiders, unsolicited sexual messages, public exposure, sharing intimate content without consent, or invasive/unsafe activities.
 - Keep the game restricted to consenting adults. Make consent explicit, allow anyone to pass without pressure, and avoid graphic sexual instructions.
-- The latest 67-entry batch was compared against the already organized truth cards. Repeated themes were merged rather than added again (including public-sex curiosity, dominance/submission, porn interest, body-part attraction, sexual fantasies, and unusual turn-ons). Further deduplication against the older, not-yet-resent source batches remains pending.
+- The latest organized batch was compared against the existing cards. The repeated age-gap question was not added again. The supplied Sexy Truths are retained in that deck; dating-focused entries are grouped there as submitted. The Funny and Group sections now include the newly supplied prompts. Further deduplication against the older, not-yet-resent source batches remains pending.
 
 ## Organized card library
 
@@ -101,6 +101,25 @@ Important content-handling notes:
 10. What love language do you most like to receive?
 11. What love language do you most like to give?
 12. Do you prefer to make the first move?
+13. What was your first crush, and do you still remember why?
+14. What is your flirting style when you genuinely like someone?
+15. What is the biggest green flag you look for early in a relationship?
+16. What is your ideal first-date atmosphere?
+17. What romantic gesture always works on you?
+18. What is the fastest way someone has ever won you over?
+19. Have you ever caught feelings because of good banter alone?
+20. What texting habit makes you feel closer to someone?
+21. What small thing can make a first date feel promising?
+22. What dating red flag have you learned to spot early?
+23. Do you believe in instant chemistry, or does attraction grow for you?
+24. What is your favorite way for someone to show romantic interest?
+25. What compliment do you secretly love hearing?
+26. What is your biggest dating pet peeve?
+27. What is the most attractive personality trait someone can have?
+28. Have you ever had a crush that surprised you?
+29. What can someone do that gives you instant butterflies?
+30. What is something that feels more intimate than people expect?
+31. What is the smoothest thing you have ever said while flirting?
 
 #### Sexy
 
@@ -190,14 +209,71 @@ Important content-handling notes:
 84. What is the most outrageous sexual dream you have ever had?
 85. How would you rate your sex drive on a scale from one to ten?
 86. If you could invent a sex toy, what would it do?
+87. Have you ever kissed more than one person in the same day?
+88. Have you ever had a crush on someone you felt you should not pursue?
+89. Have you ever had feelings for two people at once?
+90. Have you ever lied about being single or being in a relationship?
+91. If you opened up your relationship by mutual agreement, who would be the first person you would want to date?
+92. Have you ever caught feelings for someone you initially considered casual?
+93. What is the messiest romantic situation you have willingly walked into?
+94. Have you ever gone on a date while already interested in someone else?
+95. Have you ever kept talking to someone even though you knew it would not end well?
+96. What is the most inconvenient crush you have had as an adult?
+97. Have you ever flirted your way into or out of a situation?
+98. What is a relationship rule you have broken, and would you do it again?
+99. Have you ever wanted someone more because they were unavailable?
+100. What is the boldest dating decision you have ever made?
+101. Have you ever gone back to someone you swore you were done with?
+102. What is the fastest you have ever caught feelings?
+103. Who is your biggest dating what-if?
+104. What dating choice would you defend even if everyone judged you?
+105. Have you ever ignored red flags because the chemistry was too good?
 
 #### Funny
 
-*No newly resent cards in this section yet.*
+1. What is the most embarrassing thing you have done on a date that still haunts you?
+2. What dating habit do you swear you will stop but keep repeating?
+3. What is the worst excuse you have used to cancel plans?
+4. Have you ever investigated someone's online profile so thoroughly that you surprised yourself?
+5. What is the cringiest thing you have said while trying to flirt?
+6. What is the most unhinged thing you have done after one good date?
+7. Have you ever pretended to like something just to impress someone?
+8. What dating dealbreaker do you claim to have but never enforce?
+9. What is the pettiest reason you have lost interest in someone?
+10. Have you ever overanalyzed a text that clearly meant nothing?
+11. What is the worst place you have run into someone you were dating?
+12. What is the fastest you have ever gotten the ick?
+13. Have you ever searched for someone online and immediately wished you had not?
+14. What is a date you knew was a bad idea but agreed to anyway?
+15. What dating-app bio line makes you immediately swipe left?
+16. Have you ever stayed on a date just to be polite?
+17. What is the funniest misunderstanding you have had while dating?
+18. What is something you pretended was casual that absolutely was not?
+19. What dating opinion of yours would start an argument in the group chat?
 
 #### Group
 
 1. Tell the group two lies and one truth, and see if they can figure out which statement is true.
+2. Who in this room would you never let set you up with someone?
+3. Who here do you think has the most stories they have not told?
+4. Who in this room would survive longest on a reality dating show?
+5. Who here would you trust the least with a secret?
+6. Who in this room do you think is the biggest flirt?
+7. Who here would you call first if you needed to stir a little drama?
+8. Who in this room do you think has the boldest dating taste?
+9. Who here would absolutely fall in love on vacation?
+10. Who in this room would screenshot your text immediately?
+11. Who here do you think gets away with the most?
+12. Who in this room do you think has the most unread texts?
+13. Who here would you least want giving you dating advice?
+14. Who in this room secretly loves chaos?
+15. Who here would thrive most in a group-chat argument?
+16. Who in this room would you trust to tell you the harsh truth?
+17. Who here do you think is the hardest to read?
+18. Who in this room would accidentally spill a secret?
+19. Who here would you want on your side in a messy situation?
+20. Who in this room do you think has the best poker face?
+21. Who here is most likely to win an argument even when they are wrong?
 
 ### Dares
 
