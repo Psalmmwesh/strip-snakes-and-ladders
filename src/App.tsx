@@ -3,8 +3,9 @@ import { ArrowRight, AudioLines, Check, ChevronDown, Copy, Crown, Dice5, Heart, 
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import type { DeckCategory, GameMode, Player } from './types/game'
 import GameBoard from './components/GameBoard'
+import AdminPanel from './components/AdminPanel'
 
-type Screen = 'home' | 'setup' | 'room'
+type Screen = 'home' | 'setup' | 'room' | 'admin'
 const colors = ['#d86b9c', '#8b78e8', '#e4a45b', '#61b7a5', '#6d9ce8', '#d77d65']
 
 function makeCode() {
@@ -57,7 +58,7 @@ export default function App() {
     setRoomStatus(room.status)
     setPlayers((members ?? []).map((p, i) => ({
       id: p.id, userId: p.user_id, name: p.display_name, color: colors[i % colors.length],
-      category: p.clothing_category ?? undefined, position: p.position,
+      category: p.clothing_category ?? undefined, deckCategory: p.deck_category ?? 'flirty', position: p.position,
       consecutiveNonSix: p.consecutive_non_six, isHost: p.is_host, isConnected: true,
     })))
     if (room.status === 'playing') setNotice('The game is live. Take your turn when the board says it is yours.')
@@ -83,7 +84,7 @@ export default function App() {
         const nextCode = makeCode()
         const { data, error } = await supabase.rpc('create_game_room', {
           p_code: nextCode, p_mode: mode, p_display_name: playerName.trim(),
-          p_clothing_category: mode === 'group' ? clothingCategory : null,
+          p_clothing_category: clothingCategory,
           p_deck_category: deckCategory,
         })
         if (error) throw error
@@ -221,7 +222,7 @@ export default function App() {
                 <span className="mode-icon"><Users size={20} /></span><b>Group mode</b><small>Bring the whole crew</small><em>3+ players</em>
               </button>
             </div>
-            <label className="field-label">YOUR CATEGORY (USED IN GROUP MODE)</label><select className="text-input category-input" value={clothingCategory} onChange={e => setClothingCategory(e.target.value as 'male' | 'female')}><option value="male">Male</option><option value="female">Female</option></select>
+            <label className="field-label">YOUR PLAYER CATEGORY</label><select className="text-input category-input" value={clothingCategory} onChange={e => setClothingCategory(e.target.value as 'male' | 'female')}><option value="male">Male</option><option value="female">Female</option></select>
             <label className="field-label spaced">YOUR CARD DECK</label>
             <select className="text-input category-input" value={deckCategory} onChange={e => setDeckCategory(e.target.value as DeckCategory)}><option value="flirty">Flirty</option><option value="sexy">Sexy</option><option value="funny">Funny</option><option value="group">Group</option></select>
             <button className="primary-btn full-btn create-room-btn" disabled={!canCreate || busy} onClick={() => void createRoom()}>{busy ? 'Please wait…' : 'Create online room'} <ArrowRight size={17} /></button>
@@ -256,7 +257,9 @@ export default function App() {
         {notice && <p className="notice"><AudioLines size={15} /> {notice}</p>}
       </section>}
 
-      <footer className="footer page-width"><span>AFTER HOURS © 2026</span><span>Adults only · Play kindly · Consent always</span></footer>
+      {screen === 'admin' && <AdminPanel onClose={() => setScreen('home')} />}
+
+      <footer className="footer page-width"><span>AFTER HOURS © 2026</span><span>Adults only · Play kindly · Consent always · <button className="footer-admin-link" onClick={() => setScreen('admin')}>Admin</button></span></footer>
     </main>
   )
 }
