@@ -2,15 +2,16 @@ import { useEffect, useMemo, useState } from 'react'
 import { Check, Dice5, Flag, Heart, MessageCircle, SkipForward, Sparkles, Zap } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { initialCards } from '../data/cards'
-import type { ActiveGameCard, CardType, Player } from '../types/game'
+import type { CardType, Player } from '../types/game'
 
+type BoardCard = { id: string; type: CardType; category: string; prompt: string; target_category: string; player_category?: string | null; advances_turn?: boolean; clothing_penalty?: string | null }
 type MoveState = {
   turn_index: number
   last_roll: number | null
   last_player_id: string | null
   winner_id: string | null
   last_move: { from: number; to: number; roll: number; event: string } | null
-  active_card?: ActiveGameCard | null
+  active_card?: BoardCard | null
   pending_penalty?: boolean
   pending_clothing?: string | null
   clothing_removed?: Record<string, number>
@@ -97,7 +98,7 @@ export default function GameBoard({ roomId, players }: Props) {
         } else {
           const card = pool[Math.floor(Math.random() * pool.length)]
           setUsedPreview(v => ({ ...v, [key]: available.length ? [...used, card.id] : [card.id] }))
-          setGame(v => ({ ...v, active_card: { ...card, advancesTurn: type === 'punishment' } }))
+          setGame(v => ({ ...v, active_card: { id: card.id, type: card.type, category: card.category, prompt: card.prompt, target_category: card.targetCategory, player_category: card.playerCategory, advances_turn: type === 'punishment', clothing_penalty: null } }))
           setMessage(`${currentPlayer.name} drew a ${type} card.`)
         }
       }
@@ -116,7 +117,7 @@ export default function GameBoard({ roomId, players }: Props) {
         await loadState()
       } else {
         setGame(v => ({ ...v, active_card: null }))
-        if (activeCard.advancesTurn) setPreviewTurn(v => (v + 1) % activePlayers.length)
+        if (activeCard.advances_turn) setPreviewTurn(v => (v + 1) % activePlayers.length)
         setMessage(skip ? 'Card passed. No explanation needed.' : 'Card completed.')
       }
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Could not resolve this card.') }
@@ -169,7 +170,7 @@ export default function GameBoard({ roomId, players }: Props) {
             if (pool.length) {
               const card = pool[Math.floor(Math.random() * pool.length)]
               setUsedPreview(v => ({ ...v, [key]: available.length ? [...used, card.id] : [card.id] }))
-              setGame(v => ({ ...v, active_card: { ...card, advancesTurn: true } }))
+              setGame(v => ({ ...v, active_card: { id: card.id, type: card.type, category: card.category, prompt: card.prompt, target_category: card.targetCategory, player_category: card.playerCategory, advances_turn: true, clothing_penalty: null } }))
               setMessage(`${event}. Group punishment: a Dare card is ready.`)
             } else {
               setPreviewTurn(v => (v + 1) % activePlayers.length)
