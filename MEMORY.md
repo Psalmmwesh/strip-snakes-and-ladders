@@ -55,3 +55,10 @@ User selected:
 - Multiplayer visibility: **Both board presence and spectator views**. All players remain visible at their current board positions while someone takes a turn, and players can also switch to spectator camera views.
 
 This is an approved design direction, not a completed feature. Spectator views must not hide essential turn/game information or change gameplay state.
+
+### Confirmed 3D arena idle interaction choice (2026-12-27)
+
+User selected:
+- Idle character interaction: **Full interaction**. While waiting for their turn, players can walk, run, jump and explore; use social emotes such as waving, dancing, laughing and sitting; and interact with environmental objects and other players through appropriate emotes/interactions.
+
+This is an approved design direction, not a completed feature. These interactions must remain cosmetic/social and must not alter board positions, turns, dice outcomes, cards, or other authoritative game state.
