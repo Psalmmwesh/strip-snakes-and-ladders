@@ -72,22 +72,28 @@ Card content has been submitted in earlier conversations in several batches:
 - 20 Group Truths, 20 Flirty Dares, 20 Sexy Dares, 20 Funny Dares, and 20 Group Dares.
 - 20 Flirty Truths, 20 Sexy Truths, 20 Funny Truths, and 20 Group Truths (the Group Truth batch duplicates the earlier 20 and should only be retained once).
 - Two additional Sexy Truth batches containing 67 and 68 questions.
-- A resent, organized Sexy Truth batch of 43 entries has now been processed below.
+- Two newly resent organized Sexy Truth batches containing 43 and 25 submitted entries have been reviewed and incorporated below, with close duplicates merged and some prompts sorted into Flirty.
+- The two resent batches contain 68 submissions total; the number of unique cards retained from them is lower after deduplication.
 
 Important content-handling notes:
-- These are submission counts, not verified unique-card totals.
-- The additional Sexy Truth batches contain overlapping ideas and must be deduplicated.
-- The exact full wording of all earlier batches is not available in this repository brief. Do not invent or reconstruct missing card wording and do not claim the master deck is complete. Ask the user to resend any missing batches before producing a definitive deduplicated export.
+- Submission counts are not verified unique-card totals.
+- The additional older Sexy Truth batches contain overlapping ideas and must be deduplicated when their full wording is available.
+- The exact full wording of all older batches is not available in this repository brief. Do not invent or reconstruct missing card wording and do not claim the master deck is complete. Ask the user to resend any missing batches before producing a definitive deduplicated export.
 - Exclude or safely rewrite prompts involving non-consenting outsiders, unsolicited sexual messages, public exposure, sharing intimate content without consent, or invasive/unsafe activities.
 - Keep the game restricted to consenting adults. Make consent explicit, allow anyone to pass without pressure, and avoid graphic sexual instructions.
-- Cross-batch deduplication for the newly resent cards remains pending until the other organized batches are received and compared.
+- Cross-batch deduplication for the newly resent cards remains provisional until the other organized batches are received and compared.
 
 ## Organized card library
 
 ### Truths
 
 #### Flirty
-*No newly resent cards in this section yet.*
+
+1. Who is the person you have been most attracted to in your entire life?
+2. If you could choose only two things for me to wear, what would they be?
+3. Would you rather see me in hot pants or a short skirt?
+4. When was the last time you kissed someone?
+5. What turns you on most about someone you are attracted to?
 
 #### Sexy
 
@@ -131,9 +137,28 @@ Important content-handling notes:
 38. When have you felt the strongest sexual attraction or desire?
 39. What is the most unexpected thing that turns you on?
 40. Tell everyone about the best sexual experience you have ever had.
-41. If you could have a consensual threesome with two people, who would you choose?
+41. If you could have a consensual threesome, would you prefer two men and one woman or two women and one man? Why?
+42. Have you ever kissed more than one person from the same family?
+43. Have you ever regretted having sex with someone immediately afterward?
+44. Have you ever had sex with someone before you had even kissed them?
+45. Have you ever wanted to have sex with someone you would never want to date?
+46. When was the last time you cheated on someone?
+47. When was the last time you watched porn or other adult content?
+48. Tell me a true sexual experience you have never shared with anyone before.
+49. When was the last time you masturbated?
+50. Have you ever swallowed a partner's ejaculate?
+51. If you could change genders for one day, what is the first thing you would do?
+52. What is the furthest you have ever gone with someone the first time you met?
+53. When was the last time you went skinny-dipping?
+54. What is the dirtiest dream you have ever had?
+55. Have you ever had a same-sex experience?
+56. If you could add four inches to either your height or your penis, which would you choose?
+57. Who do you think about during sex other than your current partner, if anyone?
+58. When was the last time you had an erection?
+59. Have you ever dominated someone in an intimate situation?
 
 #### Funny
+
 *No newly resent cards in this section yet.*
 
 #### Group
@@ -143,23 +168,29 @@ Important content-handling notes:
 ### Dares
 
 #### Flirty
+
 *No newly resent cards in this section yet.*
 
 #### Sexy
+
 *No newly resent cards in this section yet.*
 
 #### Funny
+
 *No newly resent cards in this section yet.*
 
 #### Group
+
 *No newly resent cards in this section yet.*
 
 ### Punishments
 
 #### Male
+
 *No newly resent cards in this section yet.*
 
 #### Female
+
 *No newly resent cards in this section yet.*
 
 ## Admin and player experience
