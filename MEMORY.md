@@ -1,10 +1,10 @@
 
 
-### Confirmed 3D board structure and themed sections (2026-12-27)
+### Confirmed first 3D prototype release scope (2026-12-27)
 
-User chose a **giant 3D board with multiple themed environments and visual sections**.
-- Preserve the established 100-square Snakes and Ladders rules and route.
-- Present the board as a connected fantasy-adventure arena with distinct visual sections/themes.
-- Keep giant physical-looking snakes and ladders integrated into the board environment.
-- Themed sections are visual/environmental design; they must not change authoritative square numbering, movement, turns, or game rules.
-- Exact themes, transitions, and layout remain to be designed. This is an approved direction, not an implemented feature.
+User chose a **fully playable local game** as the first 3D prototype release.
+- The first release should support a complete local game loop: dice, turns, character movement, board progression, and Truth and Dare card interactions.
+- Do not make the first milestone merely a visual exploration demo.
+- Do not require online multiplayer to be complete for this first release; multiplayer-ready architecture is still required from day one, with online multiplayer introduced after the local playable loop is reliable.
+- Preserve the existing gameplay rules and spicy card system.
+- This is an approved milestone scope, not an implemented or tested feature.
