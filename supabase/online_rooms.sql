@@ -167,4 +167,5 @@ exception when duplicate_object then null;
 end $$;
 
 grant select on public.game_rooms, public.game_players to authenticated;
+grant update (status, updated_at) on public.game_rooms to authenticated;
 grant update (deck_category, clothing_category) on public.game_players to authenticated;
