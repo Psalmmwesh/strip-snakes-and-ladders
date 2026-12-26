@@ -20,6 +20,7 @@ type Props = { roomId: string | null; players: Player[] }
 const jumps: Record<number, number> = { 4: 14, 9: 31, 20: 38, 28: 84, 40: 59, 51: 67, 63: 81, 71: 91, 17: 7, 54: 34, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 99: 78 }
 const colors = ['#d86b9c', '#8b78e8', '#e4a45b', '#61b7a5', '#6d9ce8', '#d77d65']
 const initial: MoveState = { turn_index: 0, last_roll: null, last_player_id: null, winner_id: null, last_move: null, active_card: null, pending_penalty: false }
+const shuffle = (items: string[]) => [...items].sort(() => Math.random() - 0.5)
 
 export default function GameBoard({ roomId, players }: Props) {
   const [game, setGame] = useState<MoveState>(initial)
@@ -30,6 +31,8 @@ export default function GameBoard({ roomId, players }: Props) {
   const [userId, setUserId] = useState<string | null>(null)
   const [usedPreview, setUsedPreview] = useState<Record<string, string[]>>({})
   const [previewStreak, setPreviewStreak] = useState<Record<string, number>>({})
+  const [previewClothingOrders] = useState<Record<string, string[]>>(() => Object.fromEntries(players.map(p => [p.id, shuffle(p.category === 'female' ? ['Blouse','Skirt','Bra','Panty'] : ['Shirt','Trouser','Vest','Boxer'])])))
+  const [previewClothingRemoved, setPreviewClothingRemoved] = useState<Record<string, number>>({})
   const online = Boolean(roomId && supabase)
   const activePlayers = players
   const currentPlayer = activePlayers.length ? activePlayers[(online ? game.turn_index : previewTurn) % activePlayers.length] : undefined
@@ -153,12 +156,20 @@ export default function GameBoard({ roomId, players }: Props) {
         let streak = roll === 6 ? 0 : (previewStreak[player.id] ?? 0) + 1
         let penaltyText = ''
         if (roll !== 6 && !won && streak >= 6 && activePlayers.length === 2) {
-          penaltyText = ' Six non-six rolls reached: clothing penalty triggered.'
+          const removed = previewClothingRemoved[player.id] ?? 0
+          const order = previewClothingOrders[player.id] ?? []
+          const clothing = order[removed]
+          if (clothing) {
+            penaltyText = ` Six consecutive non-six rolls: clothing penalty — ${clothing}.`
+            setPreviewClothingRemoved(v => ({ ...v, [player.id]: removed + 1 }))
+          } else {
+            penaltyText = ' Clothing penalty order is complete.'
+          }
           streak = 0
         }
         setPreviewStreak(v => ({ ...v, [player.id]: streak }))
         setGame(v => ({ ...v, last_roll: roll, last_player_id: player.id, winner_id: won ? player.id : null, last_move: { from, to, roll, event } }))
-        setMessage(`${player.name} rolled ${roll}: ${event}.${roll === 6 && !won ? ' Roll again!' : penaltyText}`)
+        setMessage(`${player.name} rolled ${roll}: ${event}.${roll === 6 && !won ? ' Roll again!' : penaltyText}${roll !== 6 && !won && activePlayers.length === 2 ? ' Couples punishment deck is empty; add cards in Admin.' : ''}`)
         if (roll !== 6 && !won) {
           if (activePlayers.length >= 3) {
             const category = player.deckCategory ?? 'flirty'
