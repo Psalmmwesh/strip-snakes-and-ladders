@@ -165,6 +165,24 @@ export default function App() {
     } finally { setBusy(false) }
   }
 
+  async function resetGame() {
+    if (!isHost || busy) return
+    setBusy(true)
+    try {
+      if (isOnlineRoom && supabase && roomId) {
+        const { error } = await supabase.rpc('reset_game', { p_room_id: roomId })
+        if (error) throw error
+        await refreshRoom(roomId)
+      } else {
+        setPlayers(current => current.map(p => ({ ...p, position: 1, consecutiveNonSix: 0 })))
+        setRoomStatus('waiting')
+      }
+      setNotice('The room is ready for another round.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not reset the game.')
+    } finally { setBusy(false) }
+  }
+
   return (
     <main className="app-shell">
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
@@ -241,7 +259,8 @@ export default function App() {
 
       {screen === 'room' && <section className="panel page-width room-panel">
         {roomStatus !== 'waiting' && roomId && isOnlineRoom ? <GameBoard roomId={roomId} players={players} /> : roomStatus !== 'waiting' ? <div className="game-preview"><h2>Game started</h2><p>Preview board mode. Configure the gameplay SQL migration to enable online dice turns.</p><GameBoard roomId={null} players={players} /></div> : null}
-        {roomStatus !== 'playing' && <>
+        {roomStatus === 'finished' && isHost && <button className="primary-btn full-btn replay-btn" disabled={busy} onClick={() => void resetGame()}>{busy ? 'Resetting…' : 'Play another round'} <ArrowRight size={16}/></button>}
+        {roomStatus === 'waiting' && <>
         <button className="back-link" onClick={() => setScreen('setup')}>← Back to setup</button>
         <div className="room-header"><div><div className="eyebrow">YOUR PRIVATE GAME ROOM</div><h2>Waiting for players</h2><p>{isOnlineRoom ? 'Players joining from other devices will appear here automatically.' : 'Preview room — not yet visible to other devices.'}</p></div><div className="room-code"><small>ROOM CODE</small><strong>{code}</strong><button onClick={() => void copyCode()}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy'}</button></div></div>
         <div className="room-content"><div className="players-card"><div className="card-title"><span>PLAYERS <b>{mode === 'couples' ? `${players.length}/2` : `${players.length} joined`}</b></span><span className="waiting-dot">{isOnlineRoom ? 'LIVE ROOM' : 'PREVIEW'}</span></div>
