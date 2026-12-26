@@ -842,3 +842,41 @@ revoke all on function public.join_game_room(text,text,text,text) from public;
 revoke all on function public.reset_game(uuid) from public;
 grant execute on function public.join_game_room(text,text,text,text) to authenticated;
 grant execute on function public.reset_game(uuid) to authenticated;
+
+-- Require a player category in both modes so Couples clothing and punishment rules are deterministic.
+create or replace function public.create_game_room(
+  p_code text,
+  p_mode text,
+  p_display_name text,
+  p_clothing_category text default null,
+  p_deck_category text default 'flirty'
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user_id uuid := (select auth.uid());
+  v_room_id uuid;
+begin
+  if v_user_id is null then raise exception 'Sign in is required'; end if;
+  if p_code !~ '^[A-Z0-9]{6}$' then raise exception 'Invalid room code'; end if;
+  if p_mode not in ('couples','group') then raise exception 'Invalid game mode'; end if;
+  if char_length(trim(p_display_name)) not between 2 and 20 then raise exception 'Display name must be 2–20 characters'; end if;
+  if p_clothing_category is null or p_clothing_category not in ('male','female') then raise exception 'Choose your player category'; end if;
+  if p_deck_category not in ('flirty','sexy','funny','group') then raise exception 'Invalid deck category'; end if;
+
+  insert into public.game_rooms(code,host_id,mode)
+  values (p_code,v_user_id,p_mode)
+  returning id into v_room_id;
+
+  insert into public.game_players(room_id,user_id,display_name,clothing_category,deck_category,is_host)
+  values (v_room_id,v_user_id,trim(p_display_name),p_clothing_category,p_deck_category,true);
+
+  return v_room_id;
+end;
+$$;
+
+revoke all on function public.create_game_room(text,text,text,text,text) from public;
+grant execute on function public.create_game_room(text,text,text,text,text) to authenticated;
