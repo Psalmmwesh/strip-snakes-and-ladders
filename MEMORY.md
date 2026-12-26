@@ -8,3 +8,17 @@ User chose a **fully playable local game** as the first 3D prototype release.
 - Do not require online multiplayer to be complete for this first release; multiplayer-ready architecture is still required from day one, with online multiplayer introduced after the local playable loop is reliable.
 - Preserve the existing gameplay rules and spicy card system.
 - This is an approved milestone scope, not an implemented or tested feature.
+
+
+### 3D prototype implementation progress (2026-12-27)
+
+The isolated `prototype-3d/` Babylon.js project has begun in the existing repository; the original 2D app has not been replaced.
+- Added a separate Vite + TypeScript project scaffold under `prototype-3d/`.
+- Built an initial 100-square 3D board with numbered tiles, stone foundation, ground, and ruin pillars.
+- Added the established board's snake/ladder mapping and basic 3D tube/rail representations.
+- Added two local player tokens and step-by-step hopping movement animation.
+- Added an animated 3D die model with face pips; this is currently a visual animation, not a physics simulation. The local roll result drives the displayed die face.
+- Reused the existing `src/data/cards.ts` library by copying it into the isolated prototype, with matching local card types. Truth and Dare can be drawn from Flirty, Sexy, Funny, or Group categories; cards are not repeated until that deck is exhausted; Done and Pass are available, and passing requires no explanation.
+- Implemented the Couples-mode six-consecutive-non-six clothing-penalty counter using the existing randomized clothing order. The existing Male/Female punishment-card decks are still empty, so the prototype clearly reports that rather than inventing punishment cards. Rolls of 1–5 while off-board do not draw a card; they still count toward the existing non-six streak behavior.
+- Current prototype remains an early two-player local slice. Group-mode setup, full card/punishment backend integration, 3D character models, true dice physics/audio, multiplayer synchronization, avatar/lobby systems, and performance verification remain outstanding.
+- No build, browser run, deployment, Supabase integration, or Tecno Spark 20 test has been claimed or verified for this prototype.
