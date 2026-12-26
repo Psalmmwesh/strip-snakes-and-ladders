@@ -120,8 +120,8 @@ for (let n = 1; n <= 100; n++) {
   label.material = plaque
 }
 
-const snakes: Record<number, number> = { 17: 7, 54: 34, 62: 19, 98: 79 }
-const ladders: Record<number, number> = { 3: 22, 8: 30, 28: 48, 71: 91 }
+const snakes: Record<number, number> = { 17: 7, 54: 34, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 99: 78 }
+const ladders: Record<number, number> = { 4: 14, 9: 31, 20: 38, 28: 84, 40: 59, 51: 67, 63: 81, 71: 91 }
 const snakeMat = new StandardMaterial('jade-snake-material', scene)
 snakeMat.diffuseColor = new Color3(0.12, 0.42, 0.29)
 const ladderMat = new StandardMaterial('aged-gold-ladder-material', scene)
