@@ -27,3 +27,10 @@ User selected:
 - Character movement: **Hybrid movement**. Dice results determine board movement; characters automatically travel along the board path, including jumps between platforms and snake/ladder traversal. Players may control their characters while waiting for their turn.
 
 This is an approved design direction, not a completed feature. Preserve server-authoritative online game rules: client movement is presentation/control during idle time and must not override dice results, turns, or board positions.
+
+### Confirmed 3D camera behaviour choice (2026-12-27)
+
+User selected:
+- Camera behaviour: **Dynamic cinematic third-person camera**. It follows the active character during movement, widens to show the board between turns, and uses cinematic angles for dice rolls and snake/ladder events.
+
+This is an approved design direction, not a completed feature. Keep the camera readable and comfortable during play, especially on mobile, and do not let camera effects obscure game state or controls.
