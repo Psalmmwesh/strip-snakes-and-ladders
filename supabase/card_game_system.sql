@@ -649,6 +649,7 @@ begin
   if v_total > 0 then
     select * into v_card from public.game_cards
     where card_type = v_deck_type and category = v_category and enabled = true
+      and (player_category is null or player_category = v_player_category)
       and not (id = any(array(select jsonb_array_elements_text(v_used))))
     order by random() limit 1;
 
