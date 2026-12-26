@@ -15,8 +15,8 @@ npm run dev
 
 - Initial 3D fantasy arena with a 100-square numbered board and stone ruin framing.
 - Player-controlled orbit camera and zoom.
-- Two local players with animated token movement.
-- Animated 3D die model with visible pips. The animation is visual only; this is not yet a real physics simulation.
+- Two local players with step-by-step hopping movement plus animated snake slides and ladder climbs.
+- Animated 3D die model with visible pips and face-specific settling. The animation is visual only; this is not yet a real physics simulation.
 - Snakes and ladders use the existing 2D board's jump mapping.
 - Local rules include off-board start requiring a six, six grants another roll, exact-roll finish, and the six-consecutive-non-six Couples clothing penalty.
 - Existing Truth and Dare prompts are reused from the original card library. Flirty, Sexy, Funny and Group decks are selectable; cards cycle without repeats until a deck is exhausted; players can mark Done or Pass.
