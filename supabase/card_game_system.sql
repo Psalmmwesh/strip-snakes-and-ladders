@@ -37,6 +37,12 @@ as $$ select private.is_game_admin(); $$;
 revoke all on function public.is_game_admin() from public;
 grant execute on function public.is_game_admin() to authenticated;
 
+-- Players begin off the board. A six is required to enter at square 1.
+alter table public.game_players alter column position set default 0;
+alter table public.game_players drop constraint if exists game_players_position_check;
+update public.game_players set position = 0 where position = 1;
+alter table public.game_players add constraint game_players_position_check check (position between 0 and 100);
+
 create table if not exists public.game_cards (
   id text primary key default gen_random_uuid()::text,
   card_type text not null check (card_type in ('truth','dare','punishment')),
@@ -431,7 +437,7 @@ begin
     raise exception 'Every player must choose a player category before the game starts';
   end if;
 
-  update public.game_players set position = 1, consecutive_non_six = 0 where room_id = p_room_id;
+  update public.game_players set position = 0, consecutive_non_six = 0 where room_id = p_room_id;
 
   if v_room.mode = 'couples' then
     for v_player in
@@ -514,7 +520,15 @@ begin
   v_target := v_from + v_roll;
   v_to := v_from;
 
-  if v_target > 100 then
+  -- A player at position 0 is still waiting to enter. Only a six places them on square 1.
+  if v_from = 0 then
+    if v_roll = 6 then
+      v_to := 1;
+      v_event := 'rolled a six and entered the board at square 1';
+    else
+      v_event := 'needs a six to enter the board';
+    end if;
+  elsif v_target > 100 then
     v_event := 'needs an exact roll to reach 100';
   else
     v_to := v_target;
@@ -829,7 +843,7 @@ begin
   if v_room.status <> 'finished' then raise exception 'The current game is not finished'; end if;
 
   update public.game_players
-  set position = 1, consecutive_non_six = 0
+  set position = 0, consecutive_non_six = 0
   where room_id = p_room_id;
 
   update public.game_rooms
