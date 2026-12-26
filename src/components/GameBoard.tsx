@@ -15,9 +15,10 @@ export default function GameBoard({ roomId, players, isHost }: Props) {
   const [previewPositions, setPreviewPositions] = useState<Record<string, number>>({})
   const [message, setMessage] = useState('The host has started the game. Good luck!')
   const [previewTurn, setPreviewTurn] = useState(0)
+  const [userId, setUserId] = useState<string | null>(null)
   const online = Boolean(roomId && supabase)
   const activePlayers = players
-  const currentPlayer = activePlayers.length ? activePlayers[game.turn_index % activePlayers.length] : undefined
+  const currentPlayer = activePlayers.length ? activePlayers[(online ? game.turn_index : previewTurn) % activePlayers.length] : undefined
   const winner = activePlayers.find(p => p.id === game.winner_id)
   const boardRows = useMemo(() => Array.from({ length: 10 }, (_, row) => {
     const rank = 10 - row
@@ -31,8 +32,7 @@ export default function GameBoard({ roomId, players, isHost }: Props) {
     if (data?.game_state) setGame(data.game_state as MoveState)
     if (data?.status === 'finished') setMessage('The game has finished!')
   }
-  useEffect(() => {
-    if (!online || !supabase || !roomId) return
+  useEffect(() => {\n    if (!supabase) return\n    void supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null))\n  }, [])\n\n  useEffect(() => {\n    if (!online || !supabase || !roomId) return
     void loadState()
     const channel = supabase.channel(`game-state-${roomId}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'game_rooms', filter: `id=eq.${roomId}` }, payload => {
@@ -72,7 +72,7 @@ export default function GameBoard({ roomId, players, isHost }: Props) {
   }
 
   const positions = (player: Player) => online ? player.position : (previewPositions[player.id] ?? player.position ?? 1)
-  const myTurn = Boolean(currentPlayer && (!online || currentPlayer.isHost === isHost))
+  const myTurn = Boolean(currentPlayer && (!online || currentPlayer.userId === userId))
   return <div className="game-board-wrap">
     <div className="game-topline"><div><span className="eyebrow">THE GAME IS ON</span><h2>Snakes &amp; Ladders</h2><p>Reach square 100 with an exact roll. A six earns another turn.</p></div><span className="live-game-pill">{online ? 'LIVE ONLINE' : 'LOCAL PREVIEW'}</span></div>
     <div className="game-layout">
