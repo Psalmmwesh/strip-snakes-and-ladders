@@ -26,3 +26,9 @@ User chose **relaxed adventure music** for exploration and waiting periods.
 User chose a **hybrid sound-effects style**.
 - Use realistic environmental and interaction sounds (such as footsteps, dice, water, and wind) alongside cinematic effects for important gameplay events.
 - Specific event cues, mix, and volume controls remain to be designed.
+
+### Confirmed free-roam character movement style (2026-12-27)
+
+User chose **realistic and natural movement** for characters while they are free-roaming outside their turns.
+- Prioritize natural walking, running, and jumping rather than parkour or unrestricted traversal abilities.
+- Movement remains cosmetic/social while waiting and must not change board position or gameplay state.
