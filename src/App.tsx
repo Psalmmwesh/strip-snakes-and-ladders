@@ -95,7 +95,7 @@ export default function App() {
       } else {
         const nextCode = makeCode()
         setCode(nextCode); setRoomId(null); setIsHost(true); setIsOnlineRoom(false); setRoomStatus('waiting')
-        setPlayers([{ id: 'local-host', name: playerName.trim(), color: colors[0], category: mode === 'group' ? clothingCategory : undefined, position: 1, consecutiveNonSix: 0, isHost: true }])
+        setPlayers([{ id: 'local-host', name: playerName.trim(), color: colors[0], category: clothingCategory, deckCategory, position: 1, consecutiveNonSix: 0, isHost: true }])
         setNotice('Preview only: add Supabase credentials and run supabase/online_rooms.sql to enable real online rooms.')
       }
       setScreen('room')
@@ -121,7 +121,7 @@ export default function App() {
         setNotice('You joined the online room. The player list will update live.')
       } else {
         setCode(roomCode.trim().toUpperCase()); setRoomId(null); setIsHost(false); setIsOnlineRoom(false); setRoomStatus('waiting')
-        setPlayers([{ id: 'local-guest', name: playerName.trim(), color: colors[1], position: 1, consecutiveNonSix: 0 }])
+        setPlayers([{ id: 'local-guest', name: playerName.trim(), color: colors[1], category: clothingCategory, deckCategory, position: 1, consecutiveNonSix: 0 }])
         setNotice('Preview only: configure Supabase to join a real room from another device.')
       }
       setScreen('room')
@@ -143,7 +143,7 @@ export default function App() {
     const n = players.length + 1
     setPlayers(current => [...current, {
       id: `preview-${n}`, name: `Player ${n}`, color: colors[(n - 1) % colors.length],
-      category: mode === 'group' ? 'female' : undefined, position: 1, consecutiveNonSix: 0,
+      category: 'female', deckCategory, position: 1, consecutiveNonSix: 0,
     }])
   }
 
