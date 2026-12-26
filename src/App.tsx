@@ -208,7 +208,7 @@ export default function App() {
                 <span className="mode-icon"><Users size={20} /></span><b>Group mode</b><small>Bring the whole crew</small><em>3+ players</em>
               </button>
             </div>
-            {mode === 'group' && <><label className="field-label">YOUR CATEGORY</label><select className="text-input category-input" value={clothingCategory} onChange={e => setClothingCategory(e.target.value as 'male' | 'female')}><option value="male">Male</option><option value="female">Female</option></select></>}
+            <label className="field-label">YOUR CATEGORY (USED IN GROUP MODE)</label><select className="text-input category-input" value={clothingCategory} onChange={e => setClothingCategory(e.target.value as 'male' | 'female')}><option value="male">Male</option><option value="female">Female</option></select>
             <label className="field-label spaced">YOUR CARD DECK</label>
             <select className="text-input category-input" value={deckCategory} onChange={e => setDeckCategory(e.target.value as DeckCategory)}><option value="flirty">Flirty</option><option value="sexy">Sexy</option><option value="funny">Funny</option><option value="group">Group</option></select>
             <button className="primary-btn full-btn create-room-btn" disabled={!canCreate || busy} onClick={() => void createRoom()}>{busy ? 'Please wait…' : 'Create online room'} <ArrowRight size={17} /></button>
