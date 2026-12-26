@@ -31,7 +31,7 @@ Restart the Vite dev server after changing environment variables. In **Authentic
 
 The admin allowlist is stored in a private schema. Never put a service-role key in the frontend.
 
-## 5. Run locally
+## 4. Run locally
 
 ```bash
 npm install
@@ -43,7 +43,7 @@ Open the local URL Vite prints. Open it on another device/browser, create a room
 ## Current game systems
 
 - Couples rooms accept exactly 2 players; Group rooms accept 3 or more players with no fixed maximum.
-- Online rooms, player lists, board positions, dice rolls and turn ownership are synchronized through Supabase.
+- Online rooms, player lists, board positions, dice rolls and turn ownership are synchronized through Supabase. Existing members can reconnect by room code after a refresh; the host can start another round after a winner is declared.
 - Square 100 requires an exact roll; a six grants another turn.
 - Truth and Dare cards can be drawn manually. Every non-six roll automatically triggers a punishment draw: Couples uses the active player's Male/Female punishment deck; Group uses that player's selected Dare deck.
 - Any card can be completed or passed. Drawn cards are consumed for that room and are not repeated until that deck is exhausted, then the deck reshuffles.
