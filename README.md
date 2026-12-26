@@ -5,7 +5,7 @@ An adults-only, consent-first Snakes & Ladders party game for couples and groups
 ## Stack
 
 - React + TypeScript + Vite
-- Supabase Auth (anonymous player sessions)
+- Supabase Auth (anonymous player sessions + email magic-link admin sign-in)
 - Supabase Postgres for rooms and players
 - Supabase Realtime for live lobby updates
 
