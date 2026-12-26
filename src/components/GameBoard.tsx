@@ -146,11 +146,22 @@ export default function GameBoard({ roomId, players }: Props) {
       } else {
         const player = activePlayers[previewTurn % activePlayers.length]
         const roll = Math.floor(Math.random() * 6) + 1
-        const from = previewPositions[player.id] ?? player.position ?? 1
-        let to = from + roll
-        if (to > 100) to = from
-        const event = to === from ? 'needs an exact roll for 100' : jumps[to] ? (jumps[to] > to ? 'climbed a ladder' : 'slid down a snake') : 'moved forward'
-        if (jumps[to] && to !== from) to = jumps[to]
+        const from = previewPositions[player.id] ?? player.position ?? 0
+        let to = from
+        let event = ''
+        if (from === 0) {
+          if (roll === 6) {
+            to = 1
+            event = 'rolled a six and entered the board at square 1'
+          } else {
+            event = 'needs a six to enter the board'
+          }
+        } else {
+          to = from + roll
+          if (to > 100) to = from
+          event = to === from ? 'needs an exact roll for 100' : jumps[to] ? (jumps[to] > to ? 'climbed a ladder' : 'slid down a snake') : 'moved forward'
+          if (jumps[to] && to !== from) to = jumps[to]
+        }
         const won = to === 100
         setPreviewPositions(v => ({ ...v, [player.id]: to }))
         let streak = roll === 6 ? 0 : (previewStreak[player.id] ?? 0) + 1
@@ -211,7 +222,7 @@ export default function GameBoard({ roomId, players }: Props) {
       <div className="board-grid" aria-label="100 square Snakes and Ladders board">
         {boardRows.flat().map(square => {
           const jump = jumps[square]
-          const occupants = activePlayers.filter(p => positions(p) === square)
+          const occupants = activePlayers.filter(p => positions(p) > 0 && positions(p) === square)
           return <div className={`board-cell ${jump ? (jump > square ? 'ladder-cell' : 'snake-cell') : ''} ${square === 100 ? 'finish-cell' : ''}`} key={square}>
             <small>{square}</small>{jump && <span className="jump-mark">{jump > square ? '↗' : '↘'} {jump}</span>}
             <div className="token-stack">{occupants.map(p => <span key={p.id} className="player-token" style={{ background: p.color }} title={p.name}>{p.name.slice(0,1).toUpperCase()}</span>)}</div>
@@ -219,7 +230,7 @@ export default function GameBoard({ roomId, players }: Props) {
         })}
       </div>
       <aside className="game-sidebar">
-        <div className="turn-card"><span className="field-label">CURRENT TURN</span><h3>{winner ? 'Winner!' : currentPlayer?.name ?? 'Waiting for players'}</h3><p>{winner ? `${winner.name} reached square 100.` : `Square ${currentPlayer ? positions(currentPlayer) : 1}`}</p>
+        <div className="turn-card"><span className="field-label">CURRENT TURN</span><h3>{winner ? 'Winner!' : currentPlayer?.name ?? 'Waiting for players'}</h3><p>{winner ? `${winner.name} reached square 100.` : `Square ${currentPlayer && positions(currentPlayer) > 0 ? positions(currentPlayer) : 'Start (needs a 6)'}`}</p>
           <div className="dice-result">{game.last_roll ?? '⚄'}</div>
           <button className="primary-btn full-btn" onClick={() => void rollDice()} disabled={!canAct}><Dice5 size={18}/>{rolling ? 'Rolling…' : winner ? 'Game complete' : activeCard ? 'Resolve the card first' : game.pending_penalty ? 'Punishment pending' : online && !myTurn ? 'Waiting for your turn' : 'Roll dice'}</button>
           {online && <small className="waiting-help">Only the active player can roll or draw a card.</small>}
@@ -243,7 +254,7 @@ export default function GameBoard({ roomId, players }: Props) {
           </>}
         </div>}
 
-        <div className="game-players-card"><div className="card-title">PLAYERS</div>{activePlayers.map((p,i) => <div className={currentPlayer?.id === p.id && !winner ? 'game-player active' : 'game-player'} key={p.id}><span className="player-token" style={{background:p.color || colors[i % colors.length]}}>{p.name.slice(0,1).toUpperCase()}</span><span>{p.name}<small>Square {positions(p)} · {p.deckCategory ?? 'Flirty'}</small></span>{winner?.id === p.id && <Flag size={15}/>}</div>)}</div>
+        <div className="game-players-card"><div className="card-title">PLAYERS</div>{activePlayers.map((p,i) => <div className={currentPlayer?.id === p.id && !winner ? 'game-player active' : 'game-player'} key={p.id}><span className="player-token" style={{background:p.color || colors[i % colors.length]}}>{p.name.slice(0,1).toUpperCase()}</span><span>{p.name}<small>{positions(p) > 0 ? `Square ${positions(p)}` : 'At start · needs a 6'} · {p.deckCategory ?? 'Flirty'}</small></span>{winner?.id === p.id && <Flag size={15}/>}</div>)}</div>
         <div className="move-message"><Sparkles size={15}/>{message}</div>
         {game.pending_clothing && <div className="clothing-alert"><Heart size={15}/> Clothing penalty: <b>{game.pending_clothing}</b></div>}
         <small className="board-legend">↗ Ladders move you up · ↘ Snakes slide you down · Any card can be passed.</small>
