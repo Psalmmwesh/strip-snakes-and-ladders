@@ -85,6 +85,7 @@ Important content-handling notes:
 - The latest truth batch was compared against the existing cards. The repeated age-gap question was not added again. The supplied Sexy Truths are retained in that deck; dating-focused entries are grouped there as submitted. The Funny and Group sections now include the newly supplied prompts.
 - The latest Group Truth batch was an exact repeat of the existing 20 Group Truth prompts and was intentionally not duplicated.
 - Dares that would contact uninvolved outsiders, expose private messages/photos, or access another player's phone have been adjusted to keep the activity within the consenting players and protect privacy.
+- The latest 66-card couple-dare batch was reviewed against the current Flirty and Sexy decks. Seven distinct cards were added to Flirty and 44 adapted cards to Sexy; remaining submissions were duplicates, too similar to existing prompts, or unsuitable to retain as written.
 - Further deduplication against older, not-yet-resent source batches remains pending.
 
 ## Organized card library
@@ -283,49 +284,102 @@ Important content-handling notes:
 
 #### Flirty
 
-1. Give someone in the room a genuine compliment without overthinking it.
-2. Make eye contact with the person to your left for 15 seconds without laughing.
-3. Send a random emoji to a consenting player in the room.
-4. Act out what your ideal first date looks like—no explaining.
-5. Pick a song you would put on to set a flirty mood.
-6. Describe your perfect romantic movie moment in one sentence.
-7. Give your best confident walk across the room.
-8. Tell someone in the room one thing you admire about their vibe.
-9. Pretend you are introducing yourself on a first date—confidence only.
-10. Send a flirty emoji to a consenting player in the room.
-11. Repeat the hottest compliment you have ever received like you are bragging.
-12. Choose someone and say what makes them instantly likable.
-13. Recreate your go-to “I’m interested” body-language move.
-14. Pick a word you think is underratedly romantic and explain why.
-15. Make up a flirty—but harmless—nickname for yourself.
-16. Tell the group what kind of date would immediately win you over.
-17. Give a dramatic reading of a totally normal sentence.
-18. Choose someone and guess what their ideal date vibe is.
-19. If everyone involved is comfortable, hold hands with the person next to you for the rest of the round.
-20. Give your best subtle smile—the kind that says “I know something you don’t.”
+1. Hit on your partner as though you are meeting for the first time.
+2. Show your partner what you want to say using only emojis.
+3. Send your partner a flirty voice note from the other room.
+4. Try your best pickup line on your partner.
+5. Give your partner a passionate kiss, if you both want one.
+6. Sing your partner a sexy ballad.
+7. Read a short, playful romantic passage aloud to your partner.
+
+8. Give someone in the room a genuine compliment without overthinking it.
+9. Make eye contact with the person to your left for 15 seconds without laughing.
+10. Send a random emoji to a consenting player in the room.
+11. Act out what your ideal first date looks like—no explaining.
+12. Pick a song you would put on to set a flirty mood.
+13. Describe your perfect romantic movie moment in one sentence.
+14. Give your best confident walk across the room.
+15. Tell someone in the room one thing you admire about their vibe.
+16. Pretend you are introducing yourself on a first date—confidence only.
+17. Send a flirty emoji to a consenting player in the room.
+18. Repeat the hottest compliment you have ever received like you are bragging.
+19. Choose someone and say what makes them instantly likable.
+20. Recreate your go-to “I’m interested” body-language move.
+21. Pick a word you think is underratedly romantic and explain why.
+22. Make up a flirty—but harmless—nickname for yourself.
+23. Tell the group what kind of date would immediately win you over.
+24. Give a dramatic reading of a totally normal sentence.
+25. Choose someone and guess what their ideal date vibe is.
+26. If everyone involved is comfortable, hold hands with the person next to you for the rest of the round.
+27. Give your best subtle smile—the kind that says “I know something you don’t.”
 
 #### Sexy
 
-1. Lean in and say one word you would only use when flirting.
-2. Send a 😏 emoji to a consenting player in the game.
-3. Say one flirty sentence you would feel confident texting someone.
-4. Pick a song you would put on to set a mood and play 10 seconds of it.
-5. Give someone a compliment that is not about their appearance.
-6. Say someone's name in your flirtiest tone.
-7. Show a picture of an outfit you have worn that made you feel attractive (only if you are comfortable sharing it).
-8. Read a song lyric you think is secretly sexy.
-9. Strike a pose you would do if someone said, “Okay, work it.”
-10. Send a single “hey” to a consenting player in the game.
-11. Change one small thing about your appearance like you are getting ready to be noticed.
-12. Give your best “I know I look good” smile.
-13. Pick a celebrity and say why they are attractive—in one sentence.
-14. Let someone else rewrite your dating-app bio; you can keep it as a joke for the rest of the game, without posting it.
-15. Say one thing that instantly boosts your confidence.
-16. Choose a word you think sounds sexy and say it out loud.
-17. Describe your vibe like you are the mysterious love interest in a rom-com.
-18. Give someone a playful nickname.
-19. Say “your turn” in your flirtiest voice.
-20. Pick one item you are wearing and explain why it makes you feel good.
+1. Give your partner a playful striptease, keeping whatever boundaries you both agree on.
+2. Do a belly dance for your partner.
+3. Give your partner a lap dance, if they are comfortable with it.
+4. Make your partner a drink while wearing an outfit they choose for you.
+5. Let your partner place a little chocolate syrup on your hand; taste it together.
+6. Read a romantic or sensual passage aloud to your partner.
+7. If you both want to, go skinny-dipping in a private, safe, permitted place.
+8. With clear agreement, let your partner tie a loose, easy-to-remove scarf around your wrists; keep hands free enough to signal and stop immediately.
+9. Let your partner tie a loose, easy-to-remove scarf around your wrists, if you are comfortable; agree on a stop signal first.
+10. Give your partner a relaxing massage.
+11. Let your partner choose a playful outfit for you to wear for the next round.
+12. Put on an outfit or lingerie that makes you feel confident, if you are comfortable.
+13. Have a playful pillow fight while wearing comfortable clothes.
+14. Find a coin hidden in an agreed pocket or folded piece of clothing—no unwanted touching.
+15. Act out a deliberately over-the-top fake orgasm for 20 seconds.
+16. Pretend to give a banana a dramatic, silly movie-star kiss—keep it comedic.
+17. Give a pillow your most dramatic romantic movie kiss.
+18. Act out a romantic movie embrace with sound effects, without imitating explicit sexual activity.
+19. With your partner's permission, take turns offering a small, non-alcoholic body-shot-style treat from a safe, easy-to-clean spot such as a hand or forearm.
+20. Give your partner a relaxing massage using skin-safe massage oil, avoiding sensitive areas unless specifically agreed.
+21. Twerk for 15 seconds.
+22. Give your partner a foot massage.
+23. Let your partner guide you around a clear, obstacle-free room while you wear a comfortable blindfold; agree on a stop signal.
+24. Guide your blindfolded partner slowly around a clear, obstacle-free room, checking in as you go.
+25. Do a playful pretend phone-flirtation scene with your partner—do not call an actual service.
+26. Film a pretend creator-style clip together that stays fully clothed and is not uploaded or shared.
+27. Make your best exaggerated romantic face for 20 seconds.
+28. Demonstrate how to put on a condom using a model or prop, if available.
+29. Choose a small, safe ice-cube challenge on your hand or forearm for 10 seconds; stop if uncomfortable.
+30. Use washable finger paint to decorate your own hand or forearm, or your partner's only with permission.
+31. Whisper the cheekiest line you can think of to your partner.
+32. Give your partner a passionate kiss, if you both consent.
+33. Act out an iconic romantic scene from a movie.
+34. Tell your partner a memorable or funny intimate story you are comfortable sharing.
+35. Let your partner place a little whipped cream on your hand or forearm for you to taste.
+36. Give your partner a warm, relaxing massage using a comfortably warm towel—never hot wax.
+37. Choose a playful accessory or outfit together that makes you feel confident.
+38. Eat a piece of fruit as dramatically and theatrically as you can.
+39. Demonstrate a silly, exaggerated version of a foot massage.
+40. Show how you would playfully spank a pillow, or discuss a boundary you would want respected before trying anything with a partner.
+41. Choose a massage tool or other intimate accessory you would be curious to explore together, and explain why; no one has to use it.
+42. Choose a soft, comfortable accessory and explain what would make an intimate activity feel safe and enjoyable.
+43. Try a short, consensual role-play scene with your partner, using a scenario you both agree on.
+44. Choose a romantic or intimate item you might enjoy trying together and explain your choice; no purchase is required.
+
+45. Lean in and say one word you would only use when flirting.
+46. Send a 😏 emoji to a consenting player in the game.
+47. Say one flirty sentence you would feel confident texting someone.
+48. Pick a song you would put on to set a mood and play 10 seconds of it.
+49. Give someone a compliment that is not about their appearance.
+50. Say someone's name in your flirtiest tone.
+51. Show a picture of an outfit you have worn that made you feel attractive (only if you are comfortable sharing it).
+52. Read a song lyric you think is secretly sexy.
+53. Strike a pose you would do if someone said, “Okay, work it.”
+54. Send a single “hey” to a consenting player in the game.
+55. Change one small thing about your appearance like you are getting ready to be noticed.
+56. Give your best “I know I look good” smile.
+57. Pick a celebrity and say why they are attractive—in one sentence.
+58. Let someone else rewrite your dating-app bio; you can keep it as a joke for the rest of the game, without posting it.
+59. Say one thing that instantly boosts your confidence.
+60. Choose a word you think sounds sexy and say it out loud.
+61. Describe your vibe like you are the mysterious love interest in a rom-com.
+62. Give someone a playful nickname.
+63. Say “your turn” in your flirtiest voice.
+64. Pick one item you are wearing and explain why it makes you feel good.
 
 #### Funny
 
