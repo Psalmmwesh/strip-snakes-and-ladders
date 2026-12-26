@@ -484,28 +484,22 @@ Player flow:
 - Draw and resolve cards according to the selected mode and rules.
 - Provide a clear skip/pass option.
 
-## Decisions still open
+## Remaining decisions and launch tasks
 
-Confirm these before implementation:
-- Frontend framework, styling approach, and hosting/deployment target.
-- Whether games are online multiplayer across devices or local/pass-and-play.
-- How players create/join a room and whether a room code is needed.
-- Whether reaching square 100 requires an exact roll.
-- Detailed snake/ladder movement and turn-order behavior when a six is rolled.
-- Whether the clothing-removal penalty is triggered once per six-roll streak or has any further escalation.
-- Exact schema/fields for cards and player categories.
-- Admin authentication and authorization approach.
+- The Male and Female punishment decks have no source prompts in the organized library yet. The user needs to supply those cards; do not invent them.
+- Older card batches still need final duplicate/content review. The 318 imported prompts are the currently organized source set, not a guarantee that every historic submission is included or deduplicated.
+- Current Couples default: the six-non-six streak resets after each clothing penalty, so another penalty requires another six non-six rolls. Confirm if the user wants a different escalation rule.
+- Admin setup requires the user to sign in by email magic link and add their Auth user ID to `private.game_admins`.
+- The user still needs to run the SQL scripts in order on the separate After Hours Supabase project and configure the Vite environment variables.
+- Hosting/deployment target has not been finalized.
 
-Do not silently decide these items in code; ask the user or propose a clearly labeled default first.
+## Remaining build and launch order
 
-## Build order
-
-1. Collect/resend all card batches needed for a complete source of truth.
-2. Categorize, deduplicate, review for consent/safety, and finalize the card library.
-3. Confirm the remaining gameplay and technical decisions.
-4. Design the data model and application structure.
-5. Implement the game and admin card manager.
-6. Test both modes, deck exhaustion/reshuffling, skip behavior, player categories, and game-state edge cases.
+1. Finish source review and add the Male/Female punishment card batches.
+2. Apply all three Supabase SQL scripts and bootstrap the first admin.
+3. Run the dedicated build, SQL, security, and two-device multiplayer test pass after the user is ready to test.
+4. Fix compile/runtime issues and gameplay edge cases discovered during that pass.
+5. Prepare deployment configuration and publish when the user chooses a host.
 
 ## Collaboration preferences
 
