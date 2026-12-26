@@ -1,6 +1,6 @@
-# Supabase setup — online rooms
+# Supabase setup — After Hours
 
-This first milestone adds anonymous player sessions, private room creation/joining, and realtime player-list updates. No service-role key is used in the browser.
+This setup configures anonymous player sessions, online rooms, synchronized gameplay, persistent card decks and admin access. No service-role key is used in the browser.
 
 ## 1. Create/configure a Supabase project
 
@@ -20,7 +20,7 @@ VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 VITE_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
 ```
 
-Restart the Vite dev server after changing environment variables.
+Restart the Vite dev server after changing environment variables. In **Authentication → URL Configuration**, add your local Vite URL (for example `http://localhost:5173`) and your deployed app URL to the allowed redirect URLs so admin magic links can return to the app.
 
 ## 3. Set up the first admin
 
@@ -31,9 +31,7 @@ Restart the Vite dev server after changing environment variables.
 
 The admin allowlist is stored in a private schema. Never put a service-role key in the frontend.
 
-## 4. Run locally
-
-## 3. Run locally
+## 5. Run locally
 
 ```bash
 npm install
