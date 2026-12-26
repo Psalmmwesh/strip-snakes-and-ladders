@@ -73,7 +73,8 @@ Card content has been submitted in earlier conversations in several batches:
 - 20 Flirty Truths, 20 Sexy Truths, 20 Funny Truths, and 20 Group Truths (the Group Truth batch duplicates the earlier 20 and should only be retained once).
 - Two additional Sexy Truth batches containing 67 and 68 questions.
 - Four newly resent organized truth batches containing 43, 25, 67, and 80 entries have been reviewed and incorporated below, with close duplicates merged and prompts sorted into their supplied categories.
-- The four resent batches contain 215 submissions total; the number of unique cards retained from them is lower after deduplication.
+- The four resent truth batches contain 215 submissions total; the number of unique cards retained from them is lower after deduplication.
+- A further organized batch repeated the existing 20 Group Truths and supplied 20 Flirty Dares, 20 Sexy Dares, 20 Funny Dares, and 20 Group Dares. The repeated Group Truths were not duplicated. The 80 dare submissions are now organized below, with privacy/consent-sensitive actions adapted.
 
 Important content-handling notes:
 - Submission counts are not verified unique-card totals.
@@ -81,7 +82,10 @@ Important content-handling notes:
 - The exact full wording of all older batches is not available in this repository brief. Do not invent or reconstruct missing card wording and do not claim the master deck is complete. Ask the user to resend any missing batches before producing a definitive deduplicated export.
 - Exclude or safely rewrite prompts involving non-consenting outsiders, unsolicited sexual messages, public exposure, sharing intimate content without consent, or invasive/unsafe activities.
 - Keep the game restricted to consenting adults. Make consent explicit, allow anyone to pass without pressure, and avoid graphic sexual instructions.
-- The latest organized batch was compared against the existing cards. The repeated age-gap question was not added again. The supplied Sexy Truths are retained in that deck; dating-focused entries are grouped there as submitted. The Funny and Group sections now include the newly supplied prompts. Further deduplication against the older, not-yet-resent source batches remains pending.
+- The latest truth batch was compared against the existing cards. The repeated age-gap question was not added again. The supplied Sexy Truths are retained in that deck; dating-focused entries are grouped there as submitted. The Funny and Group sections now include the newly supplied prompts.
+- The latest Group Truth batch was an exact repeat of the existing 20 Group Truth prompts and was intentionally not duplicated.
+- Dares that would contact uninvolved outsiders, expose private messages/photos, or access another player's phone have been adjusted to keep the activity within the consenting players and protect privacy.
+- Further deduplication against older, not-yet-resent source batches remains pending.
 
 ## Organized card library
 
@@ -279,19 +283,95 @@ Important content-handling notes:
 
 #### Flirty
 
-*No newly resent cards in this section yet.*
+1. Give someone in the room a genuine compliment without overthinking it.
+2. Make eye contact with the person to your left for 15 seconds without laughing.
+3. Send a random emoji to a consenting player in the room.
+4. Act out what your ideal first date looks like—no explaining.
+5. Pick a song you would put on to set a flirty mood.
+6. Describe your perfect romantic movie moment in one sentence.
+7. Give your best confident walk across the room.
+8. Tell someone in the room one thing you admire about their vibe.
+9. Pretend you are introducing yourself on a first date—confidence only.
+10. Send a flirty emoji to a consenting player in the room.
+11. Repeat the hottest compliment you have ever received like you are bragging.
+12. Choose someone and say what makes them instantly likable.
+13. Recreate your go-to “I’m interested” body-language move.
+14. Pick a word you think is underratedly romantic and explain why.
+15. Make up a flirty—but harmless—nickname for yourself.
+16. Tell the group what kind of date would immediately win you over.
+17. Give a dramatic reading of a totally normal sentence.
+18. Choose someone and guess what their ideal date vibe is.
+19. If everyone involved is comfortable, hold hands with the person next to you for the rest of the round.
+20. Give your best subtle smile—the kind that says “I know something you don’t.”
 
 #### Sexy
 
-*No newly resent cards in this section yet.*
+1. Lean in and say one word you would only use when flirting.
+2. Send a 😏 emoji to a consenting player in the game.
+3. Say one flirty sentence you would feel confident texting someone.
+4. Pick a song you would put on to set a mood and play 10 seconds of it.
+5. Give someone a compliment that is not about their appearance.
+6. Say someone's name in your flirtiest tone.
+7. Show a picture of an outfit you have worn that made you feel attractive (only if you are comfortable sharing it).
+8. Read a song lyric you think is secretly sexy.
+9. Strike a pose you would do if someone said, “Okay, work it.”
+10. Send a single “hey” to a consenting player in the game.
+11. Change one small thing about your appearance like you are getting ready to be noticed.
+12. Give your best “I know I look good” smile.
+13. Pick a celebrity and say why they are attractive—in one sentence.
+14. Let someone else rewrite your dating-app bio; you can keep it as a joke for the rest of the game, without posting it.
+15. Say one thing that instantly boosts your confidence.
+16. Choose a word you think sounds sexy and say it out loud.
+17. Describe your vibe like you are the mysterious love interest in a rom-com.
+18. Give someone a playful nickname.
+19. Say “your turn” in your flirtiest voice.
+20. Pick one item you are wearing and explain why it makes you feel good.
 
 #### Funny
 
-*No newly resent cards in this section yet.*
+1. Send the last emoji you used to the group chat, with no context.
+2. Do your best impression of someone trying way too hard on a first date.
+3. Read a harmless recent text aloud like you are auditioning for a soap opera—or make one up.
+4. Choose and show the least flattering photo of yourself that you are comfortable sharing.
+5. Say “I’m fine” in five dramatically different tones.
+6. Pretend you are explaining what a situationship is to your grandma.
+7. Let the group choose a word you have to casually work into your next answer.
+8. Act out the moment you realized a date was going terribly—no words.
+9. Say your dating red flag like it is a personal confession.
+10. Read a harmless thing you have screenshotted and explain why, or invent a fake screenshot.
+11. Do your best impression of yourself when you are pretending not to care.
+12. Narrate your love life like it is a nature documentary.
+13. Let someone pick three emojis and use them in a sentence.
+14. Pretend you are rejecting someone—but make it aggressively polite.
+15. Say your most-used dating phrase and immediately roast yourself for it.
+16. Act like you just ran into someone you ghosted.
+17. Reenact your worst date in 10 seconds or less.
+18. Do your best “this is my villain origin story” monologue about dating.
+19. Let the group assign you a ridiculous dating nickname.
+20. Take a bow like you just survived something deeply humbling.
 
 #### Group
 
-*No newly resent cards in this section yet.*
+1. Let the group choose your seat for the next two rounds.
+2. Swap phones with the person to your right only if both agree; otherwise, each person chooses an emoji and sends it to themselves.
+3. Let the group pick a song—you have to dramatically lip-sync the chorus.
+4. Change your posture and walk like you are entering a party late.
+5. Let the group assign you a new nickname for the rest of the game.
+6. Pick someone and hype them up for 15 uninterrupted seconds.
+7. Let the group choose a filter and take a selfie with it, if you are comfortable.
+8. Act out your “dating-app profile photo” pose.
+9. Let the group pick a word you must casually say three times in the next round.
+10. Stand up and give a dramatic toast—to literally anything the group chooses.
+11. Let the group decide your “dating era” and act it out for 10 seconds.
+12. Switch accessories with someone in the group, with their permission.
+13. Let the group choose a celebrity—you must react like you just saw them walk in.
+14. Let the group pick a consenting player you have to flirt with for the next full round—no touching, just words.
+15. Let the group pick a pose and hold it until your next turn.
+16. Act like you just saw your ex walk in.
+17. Let the group choose one person—you must sit next to them for the next round, if both agree.
+18. Pretend you are being interviewed on a red carpet for 15 seconds.
+19. Let the group assign you a dramatic entrance sound effect—you must recreate it.
+20. Give your best reality-TV confessional after a dramatic betrayal.
 
 ### Punishments
 
