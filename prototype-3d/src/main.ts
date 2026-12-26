@@ -1,5 +1,5 @@
 import {
-  ArcRotateCamera, Color3, Color4, CreateTube, DynamicTexture, Engine,
+  ArcRotateCamera, Color3, Color4, DynamicTexture, Engine,
   HemisphericLight, MeshBuilder, PBRMaterial, Scene, StandardMaterial, Vector3,
 } from '@babylonjs/core'
 import { initialCards } from './data/cards'
@@ -133,7 +133,7 @@ for (const [fromText, to] of Object.entries(snakes)) {
   const b = squarePosition(to).add(new Vector3(0, 0.45, 0))
   const mid = Vector3.Lerp(a, b, 0.5).add(new Vector3(0, 0.55, 0))
   const path = [a, Vector3.Lerp(a, mid, 0.5), mid, Vector3.Lerp(mid, b, 0.5), b]
-  const body = CreateTube(`giant-snake-${from}`, { path, radius: 0.16, tessellation: 10 }, scene)
+  const body = MeshBuilder.CreateTube(`giant-snake-${from}`, { path, radius: 0.16, tessellation: 10 }, scene)
   body.material = snakeMat
   const head = MeshBuilder.CreateSphere(`snake-head-${from}`, { diameter: 0.42, segments: 12 }, scene)
   head.position = a
@@ -147,7 +147,7 @@ for (const [fromText, to] of Object.entries(ladders)) {
   const side = new Vector3(-direction.z, 0, direction.x).normalize().scale(0.22)
   for (const offset of [-1, 1]) {
     const railPath = [a.add(side.scale(offset)), b.add(side.scale(offset))]
-    const rail = CreateTube(`ladder-rail-${from}-${offset}`, { path: railPath, radius: 0.055, tessellation: 8 }, scene)
+    const rail = MeshBuilder.CreateTube(`ladder-rail-${from}-${offset}`, { path: railPath, radius: 0.055, tessellation: 8 }, scene)
     rail.material = ladderMat
   }
   for (let step = 1; step <= 7; step++) {
@@ -308,14 +308,35 @@ async function rollDice() {
   const from = player.position
 
   if (from === 0 && roll !== 6) {
-    player.streak = 0
-    message.textContent = `${player.name} rolled ${roll}. A six is required to enter. No card is drawn while waiting at start.`
+    player.streak += 1
+    let clothingMessage = ''
+    if (player.streak >= 6) {
+      const item = player.clothingOrder[player.clothingRemoved]
+      if (item) {
+        player.clothingRemoved += 1
+        clothingMessage = ` Six consecutive non-sixes: clothing penalty — ${item}. Only proceed if everyone is comfortable.`
+      } else clothingMessage = ' Clothing penalty order is complete.'
+      player.streak = 0
+    }
+    message.textContent = `${player.name} rolled ${roll}. A six is required to enter. No card is drawn while waiting at start.${clothingMessage}`
     nextTurn()
   } else {
     const steppedTo = from === 0 ? 1 : from + roll
     if (steppedTo > 100) {
-      message.textContent = `Rolled ${roll}. Exact roll needed to reach 100; stay on square ${from}.`
+      if (roll === 6) player.streak = 0
+      else {
+        player.streak += 1
+        if (player.streak >= 6) {
+          const item = player.clothingOrder[player.clothingRemoved]
+          if (item) {
+            player.clothingRemoved += 1
+            message.textContent = `Exact roll needed to reach 100; stay on square ${from}. Six consecutive non-sixes: clothing penalty — ${item}.`
+          } else message.textContent = `Exact roll needed to reach 100; stay on square ${from}. Clothing penalty order is complete.`
+          player.streak = 0
+        } else message.textContent = `Rolled ${roll}. Exact roll needed to reach 100; stay on square ${from}.`
+      }
       if (roll !== 6) nextTurn()
+      else message.textContent += ' Six! Roll again.'
     } else {
       await animateTo(activePlayer, steppedTo)
       player.position = steppedTo
