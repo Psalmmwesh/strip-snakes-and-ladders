@@ -39,3 +39,11 @@ User chose **realistic and natural movement** for characters while they are free
 User chose **virtual joystick on mobile and WASD plus mouse/keyboard on PC** for free-roam character control.
 - Keep the control scheme responsive and usable across screen sizes.
 - This controls only cosmetic/social movement outside a player's turn; it cannot alter board position or game state.
+
+
+### Confirmed expressive character animation direction (2026-12-27)
+
+User chose **highly expressive character animations** for After Hours 3D.
+- Include core movement and board-event animations: walking, running, jumping, climbing ladders, sliding down snakes, and celebrating wins.
+- Add emotional reactions such as funny falls, frustration, excitement, and interactions with other players.
+- Animations are presentation only and must never determine or modify authoritative game outcomes.
