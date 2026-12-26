@@ -192,7 +192,12 @@ export default function GameBoard({ roomId, players }: Props) {
           }
         }
       }
-    } catch (error) { setMessage(error instanceof Error ? error.message : 'Could not roll the dice.') }
+    } catch (error) {
+      const detail = error && typeof error === 'object' && 'message' in error
+        ? String((error as { message: unknown }).message)
+        : error instanceof Error ? error.message : 'Unknown error';
+      setMessage(`Could not roll the dice: ${detail}`)
+    }
     finally { setRolling(false) }
   }
 
