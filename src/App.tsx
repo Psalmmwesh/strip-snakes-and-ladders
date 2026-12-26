@@ -134,7 +134,7 @@ export default function App() {
   }
 
   function addDemoPlayer() {
-    if (isOnlineRoom || players.length >= (mode === 'couples' ? 2 : 6)) return
+    if (isOnlineRoom || mode === 'couples' && players.length >= 2) return
     const n = players.length + 1
     setPlayers(current => [...current, {
       id: `preview-${n}`, name: `Player ${n}`, color: colors[(n - 1) % colors.length],
@@ -177,7 +177,7 @@ export default function App() {
             <button className="primary-btn" onClick={() => setScreen('setup')}>Create a game <ArrowRight size={17} /></button>
             <button className="secondary-btn" onClick={() => setScreen('setup')}>Join with a code <Link2 size={16} /></button>
           </div>
-          <div className="trust-row"><span><Users size={15} /> 2–6 players</span><i /> <span><Wifi size={15} /> Online multiplayer</span><i /> <span><ShieldCheck size={15} /> Consent first</span></div>
+          <div className="trust-row"><span><Users size={15} /> 2+ players</span><i /> <span><Wifi size={15} /> Online multiplayer</span><i /> <span><ShieldCheck size={15} /> Consent first</span></div>
         </div>
         <div className="hero-art">
           <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
@@ -205,7 +205,7 @@ export default function App() {
                 <span className="mode-icon"><Heart size={20} /></span><b>Couples mode</b><small>Just the two of you</small><em>2 players</em>
               </button>
               <button className={mode === 'group' ? 'mode-card selected' : 'mode-card'} onClick={() => setMode('group')}>
-                <span className="mode-icon"><Users size={20} /></span><b>Group mode</b><small>Bring the whole crew</small><em>3–6 players</em>
+                <span className="mode-icon"><Users size={20} /></span><b>Group mode</b><small>Bring the whole crew</small><em>3+ players</em>
               </button>
             </div>
             {mode === 'group' && <><label className="field-label">YOUR CATEGORY</label><select className="text-input category-input" value={clothingCategory} onChange={e => setClothingCategory(e.target.value as 'male' | 'female')}><option value="male">Male</option><option value="female">Female</option></select></>}
@@ -228,9 +228,9 @@ export default function App() {
       {screen === 'room' && <section className="panel page-width room-panel">
         <button className="back-link" onClick={() => setScreen('setup')}>← Back to setup</button>
         <div className="room-header"><div><div className="eyebrow">YOUR PRIVATE GAME ROOM</div><h2>Waiting for players</h2><p>{isOnlineRoom ? 'Players joining from other devices will appear here automatically.' : 'Preview room — not yet visible to other devices.'}</p></div><div className="room-code"><small>ROOM CODE</small><strong>{code}</strong><button onClick={() => void copyCode()}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy'}</button></div></div>
-        <div className="room-content"><div className="players-card"><div className="card-title"><span>PLAYERS <b>{players.length}/{mode === 'couples' ? 2 : 6}</b></span><span className="waiting-dot">{isOnlineRoom ? 'LIVE ROOM' : 'PREVIEW'}</span></div>
+        <div className="room-content"><div className="players-card"><div className="card-title"><span>PLAYERS <b>{mode === 'couples' ? `${players.length}/2` : `${players.length} joined`}</b></span><span className="waiting-dot">{isOnlineRoom ? 'LIVE ROOM' : 'PREVIEW'}</span></div>
           {players.map((p, i) => <div className="player-row" key={p.id}><span className="player-avatar" style={{ background: p.color }}>{p.name.slice(0,1).toUpperCase()}</span><span className="player-name">{p.name}<small>{p.isHost ? 'HOST' : 'PLAYER'}</small></span>{p.isHost && <Crown size={15} className="host-crown" />}{i === 0 && isHost && <span className="you-tag">YOU</span>}</div>)}
-          {!isOnlineRoom && players.length < (mode === 'couples' ? 2 : 6) && <button className="add-player" onClick={addDemoPlayer}><Plus size={16} /> Add preview player</button>}
+          {!isOnlineRoom && mode !== 'couples' || players.length < 2 && <button className="add-player" onClick={addDemoPlayer}><Plus size={16} /> Add preview player</button>}
           <div className="room-hint"><Wifi size={14} /> {isOnlineRoom ? 'Realtime player updates are enabled.' : 'Connect Supabase to invite remote players.'}</div>
         </div>
         <div className="rules-card"><div className="card-title">GAME SETTINGS <ChevronDown size={15} /></div><div className="setting-row"><span>Game mode</span><b>{mode === 'couples' ? 'Couples' : 'Group'}</b></div><div className="setting-row"><span>Board</span><b>100 squares</b></div><div className="setting-row"><span>Card decks</span><b>Truth &amp; Dare</b></div><div className="setting-row"><span>Consent</span><b className="safe-setting"><ShieldCheck size={14} /> Pass any card</b></div>
