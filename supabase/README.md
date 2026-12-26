@@ -31,9 +31,9 @@ Open the local URL Vite prints. Open it on another device/browser, create a room
 
 ## Current milestone and limitations
 
-- Couples rooms accept 2 players; group rooms accept up to 6 (minimum 3 to start).
+- Couples rooms accept exactly 2 players; group rooms accept 3 or more players with no fixed maximum.
 - Room creation/joining is backed by Supabase database functions.
 - Player list changes are broadcast with Supabase Realtime.
 - Anonymous sessions identify each browser/device. A player who clears browser storage may lose their anonymous identity.
-- The current Start Game action changes the room status only. The synchronized 100-square board, dice/turn authority, card draw/skip flow, clothing-order logic, admin card manager, and full deck import are not implemented yet.
+- The synchronized 100-square board, dice rolls, snake/ladder movement, exact-roll finish, extra turn on six, and server-authoritative turn validation are implemented. Card draw/skip flow, clothing-order logic, admin card manager, and full deck import remain future milestones.
 - The card samples in `src/data/cards.ts` are interface placeholders. The reviewed full deck content is maintained in the root `MEMORY.md` and must be imported before launch.
