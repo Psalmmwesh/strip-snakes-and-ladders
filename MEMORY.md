@@ -508,3 +508,29 @@ Do not silently decide these items in code; ask the user or propose a clearly la
 - Work in stages; do not rush into implementation before card organization is complete.
 - The user has used Claude for coding on other projects, so prompts for Claude may be useful if requested, but do not assume Claude is the chosen implementation tool for this project.
 - Do not push unrelated changes or claim tests/builds have run unless they actually have.
+
+
+## Gameplay rules confirmed and board milestone (2026-12-26)
+
+Confirmed by the user:
+- Reaching square 100 requires an exact roll. If a roll would pass 100, the player stays on their current square.
+- Rolling a six grants the same player another turn.
+
+Implemented on GitHub:
+- `src/components/GameBoard.tsx`: responsive 10×10 board, player tokens, dice action, turn display, snake/ladder transitions, exact-roll finish, and local preview play.
+- `supabase/gameplay_engine.sql`: database migration adding `game_rooms.game_state`, host-only `start_game(uuid)`, and server-authoritative `roll_game_turn(uuid)`. The roll function checks turn ownership, generates the die result on the server, updates player position, applies snakes/ladders, grants an extra turn on six, and marks a winner at square 100.
+- `src/App.tsx`: Start Game now calls the start RPC and switches the room to the board; completed games keep the board visible.
+- `src/styles.css`: responsive board and game sidebar styling.
+- README and Supabase setup instructions updated.
+
+Important setup:
+- Users who already ran `supabase/online_rooms.sql` must ALSO run `supabase/gameplay_engine.sql` in a new Supabase SQL Editor query before online Start Game and dice rolls will work.
+- Both SQL scripts must be run in the separate After Hours Supabase project, never the SmartStudy project.
+- No build or runtime test has been run. User should download the latest ZIP or pull the latest `main` before testing.
+- Preview/local mode is not authoritative online multiplayer. Online game state and dice turns require both SQL scripts and configured Vite environment variables.
+
+Still not implemented:
+- Truth/Dare/Punishment card draw, skip, deck exhaustion and reshuffle.
+- Clothing-removal order and Couples Mode non-six streak penalties.
+- Admin card manager and importing the reviewed full card library.
+- Further end-to-end testing and UI polish.
