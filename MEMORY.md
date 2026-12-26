@@ -76,3 +76,10 @@ User selected:
 - Pre-game lobby: **Full interactive 3D lobby**. Players gather in a 3D waiting area where they can move their avatars, customize appearance, chat, use voice chat, invite players, and ready up before the host starts the game.
 
 This is an approved design direction, not a completed feature. Preserve existing online room/invite-code flow, Couples Mode (exactly 2 players), Group Mode (3+ players), and host-controlled start behavior. Lobby social activity must not change game state.
+
+### Confirmed player progression and rewards choice (2026-12-27)
+
+User selected:
+- Progression: **Full progression system** with XP, player levels, achievements, unlockable cosmetics, daily challenges, player statistics, and leaderboards.
+
+This is an approved design direction, not a completed feature. Rewards must be earned fairly and remain cosmetic or informational; they must not affect dice odds, movement, turn order, card outcomes, or competitive gameplay balance. Exact XP rules, achievement criteria, challenge rotation, and leaderboard scopes remain to be designed.
