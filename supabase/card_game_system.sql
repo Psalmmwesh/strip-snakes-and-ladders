@@ -869,7 +869,7 @@ begin
   if p_mode not in ('couples','group') then raise exception 'Invalid game mode'; end if;
   if char_length(trim(p_display_name)) not between 2 and 20 then raise exception 'Display name must be 2–20 characters'; end if;
   if p_clothing_category is null or p_clothing_category not in ('male','female') then raise exception 'Choose your player category'; end if;
-  if p_deck_category not in ('flirty','sexy','funny','group') then raise exception 'Invalid deck category'; end if;
+  if p_deck_category is null or p_deck_category not in ('flirty','sexy','funny','group') then raise exception 'Choose a card deck'; end if;
 
   insert into public.game_rooms(code,host_id,mode)
   values (p_code,v_user_id,p_mode)
