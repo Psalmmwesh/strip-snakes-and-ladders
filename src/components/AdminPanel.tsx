@@ -42,8 +42,8 @@ export default function AdminPanel({ onClose }: Props) {
   async function refresh() {
     if (!supabase) return
     const { data: { user } } = await supabase.auth.getUser()
-    setUserId(user?.id ?? null)
-    if (!user) { setIsAdmin(false); setCards([]); return }
+    if (!user || user.is_anonymous) { setUserId(null); setIsAdmin(false); setCards([]); return }
+    setUserId(user.id)
     const { data: allowed, error: adminError } = await supabase.rpc('is_game_admin')
     if (adminError) { setNotice(adminError.message); setIsAdmin(false); return }
     setIsAdmin(Boolean(allowed))
