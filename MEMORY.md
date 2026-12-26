@@ -87,6 +87,7 @@ Important content-handling notes:
 - Dares that would contact uninvolved outsiders, expose private messages/photos, or access another player's phone have been adjusted to keep the activity within the consenting players and protect privacy.
 - The latest 66-card couple-dare batch was reviewed against the current Flirty and Sexy decks. Seven distinct cards were added to Flirty and 44 adapted cards to Sexy; remaining submissions were duplicates, too similar to existing prompts, or unsuitable to retain as written.
 - The latest 28-card couple-dare batch was compared against the existing Sexy deck. Three distinct, consent-forward cards were added (now 67 Sexy Dares); the remaining submissions were duplicates, too explicit, coercive, privacy-invasive, or unsuitable for a group setting as written. Promotional links were removed.
+- The latest 15-card dare batch was compared against the existing decks. Eight adapted, consent-forward cards were added to Sexy (now 75 Sexy Dares); the other submissions were duplicates or excluded because they exposed private browsing/content, involved unwanted or risky contact, or were too explicit as written. Promotional links were removed.
 - Further deduplication against older, not-yet-resent source batches remains pending.
 
 ## Organized card library
@@ -386,6 +387,16 @@ Important content-handling notes:
 65. Pass a candy or grape to your partner using only your lips, if you both want to try.
 66. Try to turn your partner on with words, expressions, or dancing without touching them; keep it playful and respect their response.
 67. Offer to help your partner wash their hair or shoulders during a private shower, if you both feel comfortable; keep the floor safe and stop if either person wants to.
+
+
+68. Give your partner a hickey only if they explicitly agree, choosing a spot they are comfortable with.
+69. Describe or demonstrate a favorite intimate position using a pillow or neutral pose, without getting explicit; your partner can pass.
+70. Teach your partner about a playful kink or intimate idea you are curious about, including the boundaries and safety you would want.
+71. Recreate your own exaggerated, silly version of the sounds you make when kissing or being romantic.
+72. Give your partner a slow trail of gentle kisses from their feet toward their head, checking that each area is welcome.
+73. Ask your partner whether they would enjoy a gentle, playful spanking; if yes, agree on limits and a stop signal first. Otherwise, demonstrate on a pillow.
+74. Swap one item of clothing or an accessory with your partner for the next round, if you are both comfortable.
+75. Kiss your partner while holding a small candy in your mouth, only if you both want to; do not pass it mouth-to-mouth if either person is uncomfortable.
 
 #### Funny
 
