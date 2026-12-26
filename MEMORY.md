@@ -42,8 +42,7 @@ User chose **virtual joystick on mobile and WASD plus mouse/keyboard on PC** for
 
 
 ### Confirmed expressive character animation direction (2026-12-27)
-User chose **highly expressive character animations** for After Hours 3D.- Include core movement and board-event animations: walking, running, jumping, climbing ladders, sliding down snakes, and celebrating wins.
-- Add emotional reactions such as funny falls, frustration, excitement, and interactions with other players.
+User chose **highly expressive character animations** for After Hours 3D.- Include core movement and board-event animations: walking, running, jumping, climbing ladders, sliding down snakes, and celebrating wins.- Add emotional reactions such as funny falls, frustration, excitement, and interactions with other players.
 - Animations are presentation only and must never determine or modify authoritative game outcomes.
 
 
@@ -127,3 +126,15 @@ User chose an ancient fantasy courtyard as the multiplayer lobby environment, wi
 - Players join multiplayer lobby rooms using the existing six-character invitation code flow only; do not add direct friend or group invitations as additional lobby-joining methods based on this choice.
 - Previously approved private social groups and their ability to invite members to games remain separate social features; this lobby decision specifies the room-entry method.
 - Lobby design remains in progress; questions 6–8 are undecided.
+
+### Confirmed 3D multiplayer lobby design (2026-12-27)
+
+User completed the eight-question lobby design.
+- Environment: ancient fantasy courtyard with ancient stone architecture, fountains, gardens, waterfalls, and mountain surroundings.
+- Players can walk, run, jump, and freely explore the courtyard while waiting; no requirement to gather in a central meeting area.
+- Communication includes text chat, optional voice chat, quick preset messages, and emotes. Voice requires mute and privacy controls.
+- Lobby room entry uses the existing six-character invitation code only. Do not add friend or group invitations as alternative lobby-joining methods based on this decision; previously approved private social-group features remain separate.
+- Lobby player display is intentionally simple: show player names and avatars only, without levels, online status, profiles, or achievements in the lobby display.
+- Every player must mark Ready before the host can start the game.
+- If the host leaves, host ownership automatically transfers to another player so the lobby can continue.
+- These are approved product requirements, not implemented features.
