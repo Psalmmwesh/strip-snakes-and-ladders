@@ -1,9 +1,9 @@
 
 
-### Confirmed removal of tournaments (2026-12-27)
+### Confirmed removal of clans and clan features (2026-12-27)
 
 User selected:
-- **Remove tournaments entirely**. Do not build league tournaments or any other tournament mode.
-- Retain casual games and direct clan-versus-clan battles.
+- **Remove the clan system entirely** from After Hours.
+- Do not build clans, clan membership/roles, clan leaderboards, or clan-versus-clan battles.
 
-This supersedes the earlier approved league-tournament direction. Combined with the later removal of all leaderboards, the game should have no tournament system and no player or clan leaderboard system. Keep individual statistics, achievements, XP progression, clans, and direct clan battles as previously approved.
+This supersedes all earlier clan-related decisions, including flexible membership, leader/member roles, clan competitions, and direct clan battles. Also retain the previously confirmed removal of tournaments and all leaderboards. The remaining social/community features may include friends, private messaging, game invitations, online notifications, groups, and private game rooms, subject to future refinement. Casual multiplayer games remain.
