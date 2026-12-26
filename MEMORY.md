@@ -83,3 +83,10 @@ User selected:
 - Progression: **Full progression system** with XP, player levels, achievements, unlockable cosmetics, daily challenges, player statistics, and leaderboards.
 
 This is an approved design direction, not a completed feature. Rewards must be earned fairly and remain cosmetic or informational; they must not affect dice odds, movement, turn order, card outcomes, or competitive gameplay balance. Exact XP rules, achievement criteria, challenge rotation, and leaderboard scopes remain to be designed.
+
+### Confirmed progression currency decision (2026-12-27)
+
+User selected:
+- **No in-game currency**. Cosmetics should unlock directly through player levels and achievements, rather than coins, gems, or another currency.
+
+This is an approved design decision. Retain the previously approved full progression system (XP, levels, achievements, unlockable cosmetics, daily challenges, player statistics, and leaderboards). Do not introduce currency or currency-based purchases unless the user later changes this decision.
