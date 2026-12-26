@@ -538,7 +538,7 @@ begin
     v_extra := v_winner is null;
   else
     v_streak := coalesce(v_streak,0) + 1;
-    if v_room.mode = 'couples' and v_streak >= 6 then
+    if v_room.mode = 'couples' and v_winner is null and v_streak >= 6 then
       v_order := coalesce(v_state->'clothing_order'->v_player_id::text, '[]'::jsonb);
       v_removed := coalesce((v_state->'clothing_removed'->>v_player_id::text)::integer,0);
       if jsonb_array_length(v_order) > v_removed then
