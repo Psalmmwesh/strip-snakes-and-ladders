@@ -169,21 +169,12 @@ dieMat.roughness = 0.34
 die.material = dieMat
 const pipMat = new StandardMaterial('die-pip-material', scene)
 pipMat.diffuseColor = new Color3(0.12, 0.12, 0.1)
-const pipFaces: Record<number, [number, number, number][]> = {
-  1: [[0, 0.47, 0]],
-  2: [[-0.27, 0.47, -0.27], [0.27, 0.47, 0.27]],
-  3: [[-0.27, 0.47, -0.27], [0, 0.47, 0], [0.27, 0.47, 0.27]],
-  4: [[-0.27, 0.47, -0.27], [0.27, 0.47, -0.27], [-0.27, 0.47, 0.27], [0.27, 0.47, 0.27]],
-  5: [[-0.27, 0.47, -0.27], [0.27, 0.47, -0.27], [0, 0.47, 0], [-0.27, 0.47, 0.27], [0.27, 0.47, 0.27]],
-  6: [[-0.27, 0.47, -0.27], [0.27, 0.47, -0.27], [-0.27, 0.47, 0], [0.27, 0.47, 0], [-0.27, 0.47, 0.27], [0.27, 0.47, 0.27]],
-}
-for (const [face, points] of Object.entries(pipFaces)) {
-  for (const [index, point] of points.entries()) {
-    const pip = MeshBuilder.CreateSphere(`die-pip-${face}-${index}`, { diameter: 0.12, segments: 10 }, scene)
-    pip.parent = die
-    pip.position = new Vector3(point[0], point[1], point[2])
-    pip.material = pipMat
-  }
+const topPips: [number, number, number][] = [[0, 0.47, 0]]
+for (const [index, point] of topPips.entries()) {
+  const pip = MeshBuilder.CreateSphere(`die-top-pip-${index}`, { diameter: 0.12, segments: 10 }, scene)
+  pip.parent = die
+  pip.position = new Vector3(point[0], point[1], point[2])
+  pip.material = pipMat
 }
 // Matching opposite-face values on the remaining five sides.
 const sidePips: [number, [number, number, number][]][] = [
