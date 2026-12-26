@@ -138,3 +138,17 @@ User completed the eight-question lobby design.
 - Every player must mark Ready before the host can start the game.
 - If the host leaves, host ownership automatically transfers to another player so the lobby can continue.
 - These are approved product requirements, not implemented features.
+
+
+### Confirmed XP, levels, and achievements progression (2026-12-27)
+
+User completed the eight-question XP, levels, and achievements design.
+- Players earn base XP for completing games, with a bonus for winning.
+- Losing players still earn XP, but less than the winner.
+- Achievements award both bonus XP and exclusive cosmetic rewards.
+- XP requirements increase with each level; progression becomes gradually harder.
+- Special level rewards unlock every 10 levels (10, 20, 30, 40, and so on).
+- Achievements focus only on gameplay accomplishments, such as games played, wins, escaping snakes, and climbing ladders. Do not create social-activity achievements.
+- No daily challenges. Progression is based on completed games, wins, and gameplay achievements.
+- Exact XP amounts, level thresholds, reward contents, achievement names/criteria, and anti-abuse rules remain undecided.
+- These are approved design requirements, not implemented features.
