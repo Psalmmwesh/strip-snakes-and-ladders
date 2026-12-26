@@ -72,6 +72,7 @@ Card content has been submitted in earlier conversations in several batches:
 - 20 Group Truths, 20 Flirty Dares, 20 Sexy Dares, 20 Funny Dares, and 20 Group Dares.
 - 20 Flirty Truths, 20 Sexy Truths, 20 Funny Truths, and 20 Group Truths (the Group Truth batch duplicates the earlier 20 and should only be retained once).
 - Two additional Sexy Truth batches containing 67 and 68 questions.
+- A resent, organized Sexy Truth batch of 43 entries has now been processed below.
 
 Important content-handling notes:
 - These are submission counts, not verified unique-card totals.
@@ -79,6 +80,87 @@ Important content-handling notes:
 - The exact full wording of all earlier batches is not available in this repository brief. Do not invent or reconstruct missing card wording and do not claim the master deck is complete. Ask the user to resend any missing batches before producing a definitive deduplicated export.
 - Exclude or safely rewrite prompts involving non-consenting outsiders, unsolicited sexual messages, public exposure, sharing intimate content without consent, or invasive/unsafe activities.
 - Keep the game restricted to consenting adults. Make consent explicit, allow anyone to pass without pressure, and avoid graphic sexual instructions.
+- Cross-batch deduplication for the newly resent cards remains pending until the other organized batches are received and compared.
+
+## Organized card library
+
+### Truths
+
+#### Flirty
+*No newly resent cards in this section yet.*
+
+#### Sexy
+
+1. Have you ever been submissive for someone in the bedroom?
+2. Do you own any sex toys?
+3. Have you ever had sex in public? Would you want to try it?
+4. Tell me about a really embarrassing sexual experience involving you.
+5. Have you ever worn clothing traditionally associated with another gender?
+6. How old were you when you first masturbated?
+7. Have you ever refused to perform oral sex on a partner? Why?
+8. Would you ever consider making an adult film?
+9. Have you ever tried anal sex?
+10. Have you ever paid someone for sex?
+11. What would you do if you found out your partner used to do sex work?
+12. Men: Have you ever wished you had a larger penis? Women: Have you ever wished you had larger breasts?
+13. If you had to choose between a partner with visibly enhanced breasts and a partner with small natural breasts, which would you choose, and why?
+14. What kinds of sexual role-play have you tried before?
+15. Men: If women were willing to pay you for sex, would you consider becoming a sex worker?
+16. What is the most orgasms you have ever had in a single day?
+17. If someone you considered your ideal partner said they would only have sex with you if you both tried a sexual practice you were uncomfortable with, how would you respond?
+18. What is the longest period you have gone without masturbating?
+19. Has a partner ever laughed at you during sex?
+20. If you had to choose, would you prefer a partner with an attractive face and a body you did not find attractive, or a partner with a less attractive face and a body you found attractive?
+21. Men: If a woman said she would consider trying a sexual activity with you only if you first tried it with a strap-on, how would you respond?
+22. Have you ever been completely rejected by someone you were interested in?
+23. What kind of adult content do you enjoy or dislike, and why?
+24. Is there someone most people find unattractive whom you find attractive?
+25. Is there someone most people find attractive whom you do not find attractive?
+26. What is the biggest age difference between you and someone you have kissed, dated, or slept with?
+27. What was the quickest you have ever reached orgasm?
+28. Have you ever said no to a partner's sexual idea? What was it?
+29. If you knew you had only a short time left to live, would you tell your crush that you loved them?
+30. What is the largest penis you have ever seen in real life?
+31. What is the most satisfying orgasm you have ever experienced?
+32. Men: If you had to choose between dating a woman 24 inches shorter than you or a woman 12 inches taller than you, which would you choose?
+33. Women: If you had to choose between dating a man 4 inches shorter than you or a man 18 inches taller than you, which would you choose?
+34. Describe the last piece of erotic fiction you read.
+35. Have you ever considered exploring consensual swinging?
+36. What do you think is the most attractive part of a man's or woman's body?
+37. What is the boldest or most adventurous thing you have ever done sexually?
+38. When have you felt the strongest sexual attraction or desire?
+39. What is the most unexpected thing that turns you on?
+40. Tell everyone about the best sexual experience you have ever had.
+41. If you could have a consensual threesome with two people, who would you choose?
+
+#### Funny
+*No newly resent cards in this section yet.*
+
+#### Group
+
+1. Tell the group two lies and one truth, and see if they can figure out which statement is true.
+
+### Dares
+
+#### Flirty
+*No newly resent cards in this section yet.*
+
+#### Sexy
+*No newly resent cards in this section yet.*
+
+#### Funny
+*No newly resent cards in this section yet.*
+
+#### Group
+*No newly resent cards in this section yet.*
+
+### Punishments
+
+#### Male
+*No newly resent cards in this section yet.*
+
+#### Female
+*No newly resent cards in this section yet.*
 
 ## Admin and player experience
 
