@@ -622,6 +622,10 @@ begin
   select deck_category, clothing_category into v_category, v_player_category
   from public.game_players where id = v_player_id;
 
+  if coalesce((v_room.game_state->>'pending_penalty')::boolean,false) and p_card_type <> 'punishment' then
+    raise exception 'Draw the pending punishment before any optional card';
+  end if;
+
   if p_card_type = 'punishment' then
     v_advances := true;
     if v_room.mode = 'couples' then
