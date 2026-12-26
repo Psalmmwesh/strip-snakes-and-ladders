@@ -426,7 +426,7 @@ begin
   end if;
   if exists (
     select 1 from public.game_players
-    where room_id = p_room_id and clothing_category not in ('male','female')
+    where room_id = p_room_id and (clothing_category is null or clothing_category not in ('male','female'))
   ) then
     raise exception 'Every player must choose a player category before the game starts';
   end if;
