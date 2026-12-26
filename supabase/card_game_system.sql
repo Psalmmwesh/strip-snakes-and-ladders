@@ -58,9 +58,10 @@ revoke all on public.game_cards from anon, authenticated;
 grant select, insert, update, delete on public.game_cards to authenticated;
 
 drop policy if exists "players read enabled cards" on public.game_cards;
-create policy "players read enabled cards" on public.game_cards
+drop policy if exists "admins read cards" on public.game_cards;
+create policy "admins read cards" on public.game_cards
 for select to authenticated
-using (enabled or (select private.is_game_admin()));
+using ((select private.is_game_admin()));
 
 drop policy if exists "admins insert cards" on public.game_cards;
 create policy "admins insert cards" on public.game_cards
@@ -422,6 +423,12 @@ begin
   select count(*) into v_count from public.game_players where room_id = p_room_id;
   if (v_room.mode = 'couples' and v_count <> 2) or (v_room.mode = 'group' and v_count < 3) then
     raise exception 'Not enough players to start this game';
+  end if;
+  if exists (
+    select 1 from public.game_players
+    where room_id = p_room_id and clothing_category not in ('male','female')
+  ) then
+    raise exception 'Every player must choose a player category before the game starts';
   end if;
 
   update public.game_players set position = 1, consecutive_non_six = 0 where room_id = p_room_id;
