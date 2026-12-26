@@ -657,6 +657,7 @@ begin
       v_used := '[]'::jsonb;
       select * into v_card from public.game_cards
       where card_type = v_deck_type and category = v_category and enabled = true
+        and (player_category is null or player_category = v_player_category)
       order by random() limit 1;
     end if;
   end if;
