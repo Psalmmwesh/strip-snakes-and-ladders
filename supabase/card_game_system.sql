@@ -594,6 +594,7 @@ declare
   v_total integer;
   v_advances boolean := false;
   v_pending_clothing text;
+  v_player_category text;
 begin
   if p_card_type not in ('truth','dare','punishment') then raise exception 'Invalid card type'; end if;
   select * into v_room from public.game_rooms where id = p_room_id for update;
@@ -611,7 +612,7 @@ begin
   v_player_id := v_players[(v_turn % v_count)+1];
   if v_player_id <> (select auth.uid()) then raise exception 'It is not your turn'; end if;
 
-  select deck_category, clothing_category into v_category, v_pending_clothing
+  select deck_category, clothing_category into v_category, v_player_category
   from public.game_players where id = v_player_id;
 
   if p_card_type = 'punishment' then
@@ -642,7 +643,8 @@ begin
   v_deck_key := v_deck_type || ':' || v_category;
   v_used := coalesce(v_used_cards->v_deck_key,'[]'::jsonb);
   select count(*) into v_total from public.game_cards
-  where card_type = v_deck_type and category = v_category and enabled = true;
+  where card_type = v_deck_type and category = v_category and enabled = true
+    and (player_category is null or player_category = v_player_category);
 
   if v_total > 0 then
     select * into v_card from public.game_cards
