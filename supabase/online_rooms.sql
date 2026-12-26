@@ -113,7 +113,6 @@ declare
   v_user_id uuid := (select auth.uid());
   v_room public.game_rooms%rowtype;
   v_count integer;
-  v_limit integer;
 begin
   if v_user_id is null then raise exception 'Sign in is required'; end if;
   if char_length(trim(p_display_name)) not between 2 and 20 then raise exception 'Display name must be 2–20 characters'; end if;
@@ -129,8 +128,7 @@ begin
   end if;
 
   select count(*) into v_count from public.game_players where room_id = v_room.id;
-  v_limit := case when v_room.mode = 'couples' then 2 else 6 end;
-  if v_count >= v_limit then raise exception 'This room is full'; end if;
+  if v_room.mode = 'couples' and v_count >= 2 then raise exception 'This room is full'; end if;
   if v_room.mode = 'group' and p_clothing_category not in ('male', 'female') then
     raise exception 'Choose your group category';
   end if;
