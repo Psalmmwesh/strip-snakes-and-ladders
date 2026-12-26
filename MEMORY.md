@@ -41,3 +41,10 @@ User selected:
 - Dice appearance: **Customizable dice**. Players should be able to choose dice materials, colours, and visual effects.
 
 This is an approved design direction, not a completed feature. Customization must remain cosmetic: online dice outcomes are determined by the authoritative server, and client-side 3D physics only animates the server-returned result. Avoid any implication that dice skins or effects alter odds.
+
+### Confirmed 3D arena atmosphere choice (2026-12-27)
+
+User selected:
+- Arena atmosphere: **Fantasy adventure arena** — an outdoor environment featuring ancient ruins, waterfalls, mountains, and mysterious surroundings.
+
+This is an approved visual direction, not a completed environment. Combine it with the previously selected giant life-sized board arena, realistic 3D art style, and dynamic third-person camera. Keep numbered platforms and the board route easy to read.
