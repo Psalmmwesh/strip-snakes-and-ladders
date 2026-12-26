@@ -544,3 +544,45 @@ Still not implemented:
 - Manual Truth and Dare draws do not consume the player's turn. A non-six roll pauses the turn for an automatic punishment draw; resolving or passing that card advances to the next player. In Group Mode the punishment uses that player's selected Dare category. In Couples Mode it uses the player's Male/Female punishment deck.
 - Couples clothing penalties are triggered after six consecutive non-six rolls for that player. The counter resets after the penalty; the clothing order is randomized per player at game start. A six resets the counter and grants an extra turn.
 - No build/runtime verification has been performed yet. The user explicitly prefers completing the feature set before a separate bug-fixing pass.
+
+
+## Current authoritative project status (2026-12-27)
+
+This section supersedes older status notes above wherever they conflict. Keep older history for traceability, but update this section whenever a new decision, implementation, migration, bug, or test result is confirmed.
+
+### Latest confirmed gameplay rule: six required to enter
+
+- Every player starts off the board at position `0`.
+- A player must roll exactly `6` to enter the board at square `1`.
+- If the player is still at position `0` and rolls `1` through `5`, they remain at `0`; their turn ends.
+- Entering the board with a six grants that player another turn, consistent with the extra-turn-on-six rule.
+- No punishment card is drawn for rolls of 1–5 while the player is waiting at position 0.
+- Position 0 is an off-board state, not a visible board square. The UI should show a clear “At start · needs a 6” status and must not render a token on square 0.
+- Normal movement, snakes/ladders, exact-roll finish at 100, and the normal six extra-turn rule apply after entry.
+
+### Latest implementation commits
+
+- `src/components/GameBoard.tsx` implements the position-0 start rule in local preview mode, hides off-board tokens, and displays the waiting-to-enter status. Commit: `46a16b3103a0f2bf938c13ea25751d1c44749e2f`.
+- `supabase/card_game_system.sql` updates the online authoritative `roll_game_turn` behavior, defaults/resets players to position 0, and permits positions 0–100. Latest commit: `938c699895bd396dd788839124c6835b413882e1`.
+- The latest SQL migration intentionally does NOT mass-reset existing player positions when applied; it preserves current saved positions.
+- Earlier fixes remain in effect: multiplayer player-turn authorization compares the authenticated user ID to `game_players.user_id`, not the game-player row ID. Related commits: `3ee2810bcacc6e47b21481d633c9bfac0f6ce551`, `e53bebe19eceb598e388bed87bd581bbefe4844b`, and `2265d96bcc02356f736d8b803d0c199a09771cec`.
+- Netlify TypeScript fixes remain in `App.tsx` and `tsconfig.app.json`: commits `109929e890661fe837731c4dfa1704b857475f96` and `eb9c047ef881b18597d35d0b530f7da5febcda09`.
+- JSX fragment fix in `src/App.tsx`: commit `fab7b022cf6f53a8586c55c6a3156fa00409e75e`.
+
+### Pending user setup / verification
+
+- The user previously confirmed applying `online_rooms.sql` and the card-game SQL, but has NOT yet confirmed applying the latest revision of `card_game_system.sql` (commit `938c699895bd396dd788839124c6835b413882e1`). Ask them to run the current complete file in the After Hours Supabase SQL Editor before testing the new off-board entry rule online.
+- Latest SQL file: https://github.com/Psalmmwesh/strip-snakes-and-ladders/blob/main/supabase/card_game_system.sql
+- Supabase project is the separate After Hours project: `https://iyrjtkbbddkvnzhntyjh.supabase.co`. Never use the SmartStudy Supabase project for this game.
+- User previously confirmed Netlify environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are configured. Do not ask them to repeat this unless a new configuration problem appears.
+- The user reported the multiplayer dice error “It is not your turn”; code authorization fixes were committed, but a successful online retest has not yet been confirmed.
+- No verified production build, local build, or complete end-to-end multiplayer test has been reported. Do not say the game is fully tested or that a deployment succeeded without evidence.
+
+### Collaboration and memory-file rule
+
+- The user wants to discuss the game design and implementation collaboratively before changes are made.
+- **Whenever a meaningful game decision is agreed, a feature is implemented, a bug is found/fixed, a migration is changed/applied, or a test result is confirmed, update this repository's `MEMORY.md` with the important point.** Commit the memory-file update directly to the GitHub repository so it travels with the project.
+- Do not record tentative ideas as confirmed requirements. Label them as proposed/open questions until the user agrees.
+- Keep the memory concise and structured; avoid duplicating the full card library or pasting large code blocks into it.
+- Continue using direct GitHub edits when implementation is requested. Work step by step and do not run a local build unless the user asks; the user prefers to run local builds themselves.
+- Keep this project separate from SmartStudy.
