@@ -132,3 +132,12 @@ User selected:
 - Clan roles: **Leader and ordinary members only**. Keep clan management simple, with one leader role and the rest as members.
 
 This is an approved design decision. Do not add co-leader or officer roles unless the user later requests them. Clan permissions and leadership transfer/removal flows still need specification.
+
+
+### Confirmed XP earning rules (2026-12-27)
+
+User selected:
+- XP earning: **Completed games, with bonus XP for wins, achievements, and daily challenges**.
+- Award a base amount of XP for completing a game, with additional XP for winning and for achievement/daily-challenge milestones.
+
+This is an approved progression rule, not an implemented feature. Exact XP amounts, anti-abuse rules, eligibility for abandoned/disconnected games, and challenge/achievement criteria remain to be designed. Do not award XP merely for chatting or other spam-prone social activity. Preserve the no-in-game-currency decision; rewards unlock directly through levels and achievements.
