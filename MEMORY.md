@@ -8,6 +8,18 @@ This file is the persistent working brief for the game project. Update it as dec
 
 Build a browser-based, adult-only Snakes and Ladders party game for consenting adults. The game should support couples and groups, configurable Truth and Dare decks, and an admin interface for managing cards. Organize and finalize the card library before starting the main website implementation.
 
+## Implementation decisions and progress
+
+- Frontend stack selected: React + TypeScript + Vite.
+- Online multiplayer backend selected: Supabase (Postgres, Auth anonymous sessions, and Realtime).
+- First implementation milestone committed: branded responsive landing page, create/join room UI, six-character room codes, anonymous Supabase sessions, database-backed room creation/joining RPCs, and realtime room/player subscriptions.
+- Group mode is open-ended (3 or more players); Couples Mode is exactly 2 players. Do not impose an arbitrary group maximum.
+- Supabase setup SQL is in `supabase/online_rooms.sql`; setup steps are in `supabase/README.md`. The app uses only a browser-safe publishable/anon key; never put a service-role key in frontend env.
+- Current implementation is not yet the complete game: the synchronized 100-square board, server-authoritative dice/turn processing, snakes/ladders transitions, truth/dare/punishment draw-and-skip workflow, clothing-order/penalty tracking, admin card manager, and import of the full reviewed card library remain to be built.
+- `src/data/cards.ts` currently contains interface sample cards only. Do not treat those as the full deck. The complete available card wording is in this file under Organized card library, with earlier source-batch deduplication still pending.
+- Supabase project credentials and SQL have not yet been configured/applied by the user; until that is done, the UI runs in preview mode rather than creating rooms visible across devices.
+- No build or runtime test has been run yet. Do not claim the current code builds until it has been tested locally.
+
 ## Repository
 
 - GitHub repository: https://github.com/Psalmmwesh/strip-snakes-and-ladders
