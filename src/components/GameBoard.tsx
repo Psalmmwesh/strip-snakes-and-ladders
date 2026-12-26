@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Check, Dice5, Flag, Heart, MessageCircle, RefreshCw, SkipForward, Sparkles, Zap } from 'lucide-react'
+import { Check, Dice5, Flag, Heart, MessageCircle, SkipForward, Sparkles, Zap } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { initialCards } from '../data/cards'
 import type { ActiveGameCard, CardType, Player } from '../types/game'
@@ -79,8 +79,13 @@ export default function GameBoard({ roomId, players }: Props) {
         }
         await loadState()
       } else {
-        const category = type === 'punishment' ? 'group' : (currentPlayer.deckCategory ?? 'flirty')
+        const category = currentPlayer.deckCategory ?? 'flirty'
         const effectiveType = type === 'punishment' ? 'dare' : type
+        if (type === 'punishment' && activePlayers.length < 3) {
+          setPreviewTurn(v => (v + 1) % activePlayers.length)
+          setMessage('The Couples punishment deck is empty. Add Male/Female punishment cards in Admin.')
+          return
+        }
         const deck = initialCards.filter(card => card.type === effectiveType && card.category === category)
         const key = `${effectiveType}:${category}`
         const used = usedPreview[key] ?? []
@@ -154,8 +159,25 @@ export default function GameBoard({ roomId, players }: Props) {
         setGame(v => ({ ...v, last_roll: roll, last_player_id: player.id, winner_id: won ? player.id : null, last_move: { from, to, roll, event } }))
         setMessage(`${player.name} rolled ${roll}: ${event}.${roll === 6 && !won ? ' Roll again!' : penaltyText}`)
         if (roll !== 6 && !won) {
-          if (activePlayers.length >= 3) await drawCard('punishment')
-          else setPreviewTurn(v => (v + 1) % activePlayers.length)
+          if (activePlayers.length >= 3) {
+            const category = player.deckCategory ?? 'flirty'
+            const deck = initialCards.filter(card => card.type === 'dare' && card.category === category)
+            const key = `dare:${category}`
+            const used = usedPreview[key] ?? []
+            const available = deck.filter(card => !used.includes(card.id))
+            const pool = available.length ? available : deck
+            if (pool.length) {
+              const card = pool[Math.floor(Math.random() * pool.length)]
+              setUsedPreview(v => ({ ...v, [key]: available.length ? [...used, card.id] : [card.id] }))
+              setGame(v => ({ ...v, active_card: { ...card, advancesTurn: true } }))
+              setMessage(`${event}. Group punishment: a Dare card is ready.`)
+            } else {
+              setPreviewTurn(v => (v + 1) % activePlayers.length)
+              setMessage('The Group Dare deck is empty. Add cards in Admin.')
+            }
+          } else {
+            setPreviewTurn(v => (v + 1) % activePlayers.length)
+          }
         }
       }
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Could not roll the dice.') }
