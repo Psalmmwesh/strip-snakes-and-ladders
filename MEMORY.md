@@ -90,3 +90,10 @@ User selected:
 - **No in-game currency**. Cosmetics should unlock directly through player levels and achievements, rather than coins, gems, or another currency.
 
 This is an approved design decision. Retain the previously approved full progression system (XP, levels, achievements, unlockable cosmetics, daily challenges, player statistics, and leaderboards). Do not introduce currency or currency-based purchases unless the user later changes this decision.
+
+### Confirmed social player profile choice (2026-12-27)
+
+User selected:
+- Player profiles: **Social profiles** including the detailed profile information (username, avatar, level, XP, wins, losses, games played, achievements, and favourite dice/avatar cosmetics), plus friends, online status, player activity, and the ability to inspect other players' profiles.
+
+This is an approved design direction, not a completed feature. Respect player privacy and provide appropriate controls for visibility and social interactions. Keep the no-currency decision: cosmetics unlock through levels and achievements, not purchases.
