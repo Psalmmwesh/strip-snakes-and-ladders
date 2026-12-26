@@ -762,3 +762,83 @@ begin
   alter publication supabase_realtime add table public.game_cards;
 exception when duplicate_object then null;
 end $$;
+
+
+-- Allow an existing room member to reconnect by invite code after a refresh.
+create or replace function public.join_game_room(
+  p_code text,
+  p_display_name text,
+  p_clothing_category text default null,
+  p_deck_category text default 'flirty'
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user_id uuid := (select auth.uid());
+  v_room public.game_rooms%rowtype;
+  v_count integer;
+begin
+  if v_user_id is null then raise exception 'Sign in is required'; end if;
+  if char_length(trim(p_display_name)) not between 2 and 20 then raise exception 'Display name must be 2–20 characters'; end if;
+  if p_clothing_category not in ('male','female') then raise exception 'Choose your player category'; end if;
+  if p_deck_category not in ('flirty','sexy','funny','group') then raise exception 'Invalid deck category'; end if;
+
+  select * into v_room from public.game_rooms
+  where code = upper(trim(p_code))
+  for update;
+  if not found then raise exception 'Room not found'; end if;
+
+  if exists (
+    select 1 from public.game_players
+    where room_id = v_room.id and user_id = v_user_id
+  ) then
+    return v_room.id;
+  end if;
+
+  if v_room.status <> 'waiting' then raise exception 'This game has already started'; end if;
+
+  select count(*) into v_count from public.game_players where room_id = v_room.id;
+  if v_room.mode = 'couples' and v_count >= 2 then raise exception 'This room is full'; end if;
+
+  insert into public.game_players(room_id,user_id,display_name,clothing_category,deck_category)
+  values (v_room.id,v_user_id,trim(p_display_name),p_clothing_category,p_deck_category);
+
+  return v_room.id;
+end;
+$$;
+
+create or replace function public.reset_game(p_room_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_room public.game_rooms%rowtype;
+begin
+  select * into v_room from public.game_rooms where id = p_room_id for update;
+  if not found then raise exception 'Room not found'; end if;
+  if v_room.host_id <> (select auth.uid()) then raise exception 'Only the host can start another round'; end if;
+  if v_room.status <> 'finished' then raise exception 'The current game is not finished'; end if;
+
+  update public.game_players
+  set position = 1, consecutive_non_six = 0
+  where room_id = p_room_id;
+
+  update public.game_rooms
+  set status = 'waiting',
+      game_state = '{"turn_index":0,"last_roll":null,"last_player_id":null,"winner_id":null,"last_move":null,"used_cards":{},"active_card":null,"pending_penalty":false,"pending_clothing":null,"clothing_order":{},"clothing_removed":{}}'::jsonb,
+      updated_at = now()
+  where id = p_room_id;
+
+  return jsonb_build_object('status','waiting');
+end;
+$$;
+
+revoke all on function public.join_game_room(text,text,text,text) from public;
+revoke all on function public.reset_game(uuid) from public;
+grant execute on function public.join_game_room(text,text,text,text) to authenticated;
+grant execute on function public.reset_game(uuid) to authenticated;
