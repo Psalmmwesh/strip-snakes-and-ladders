@@ -19,3 +19,10 @@ User chose **invitation-only membership** for private social groups.
 User chose **relaxed adventure music** for exploration and waiting periods.
 - Use calm, atmospheric, immersive background music rather than epic orchestral, dark suspense, or modern lounge music.
 - Detailed soundtrack, transitions, and volume controls remain to be designed.
+
+
+### Confirmed 3D gameplay sound-effects direction (2026-12-27)
+
+User chose a **hybrid sound-effects style**.
+- Use realistic environmental and interaction sounds (such as footsteps, dice, water, and wind) alongside cinematic effects for important gameplay events.
+- Specific event cues, mix, and volume controls remain to be designed.
