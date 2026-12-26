@@ -1,13 +1,26 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, AudioLines, Check, ChevronDown, Copy, Crown, Dice5, Heart, Link2, LockKeyhole, Plus, ShieldCheck, Sparkles, Users, Wifi, WifiOff } from 'lucide-react'
-import { isSupabaseConfigured } from './lib/supabase'
+import { isSupabaseConfigured, supabase } from './lib/supabase'
 import type { DeckCategory, GameMode, Player } from './types/game'
 
 type Screen = 'home' | 'setup' | 'room'
 const colors = ['#d86b9c', '#8b78e8', '#e4a45b', '#61b7a5', '#6d9ce8', '#d77d65']
 
 function makeCode() {
-  return Math.random().toString(36).slice(2, 6).toUpperCase()
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  const bytes = new Uint8Array(6)
+  crypto.getRandomValues(bytes)
+  return Array.from(bytes, b => alphabet[b % alphabet.length]).join('')
+}
+
+async function ensureAnonymousSession() {
+  if (!supabase) throw new Error('Supabase is not configured yet. Add your project URL and publishable/anon key to .env.local.')
+  const { data: { session } } = await supabase.auth.getSession()
+  if (session) return session.user.id
+  const { data, error } = await supabase.auth.signInAnonymously()
+  if (error) throw error
+  if (!data.user) throw new Error('Could not start an anonymous player session.')
+  return data.user.id
 }
 
 export default function App() {
@@ -15,30 +28,101 @@ export default function App() {
   const [mode, setMode] = useState<GameMode>('couples')
   const [playerName, setPlayerName] = useState('')
   const [roomCode, setRoomCode] = useState('')
-  const [category, setCategory] = useState<DeckCategory>('flirty')
+  const [deckCategory, setDeckCategory] = useState<DeckCategory>('flirty')
+  const [clothingCategory, setClothingCategory] = useState<'male' | 'female'>('male')
   const [players, setPlayers] = useState<Player[]>([])
   const [code, setCode] = useState('')
+  const [roomId, setRoomId] = useState<string | null>(null)
+  const [isHost, setIsHost] = useState(false)
+  const [isOnlineRoom, setIsOnlineRoom] = useState(false)
   const [copied, setCopied] = useState(false)
   const [notice, setNotice] = useState('')
+  const [busy, setBusy] = useState(false)
 
   const canCreate = playerName.trim().length >= 2
   const roomReady = useMemo(() => players.length >= (mode === 'couples' ? 2 : 3), [players.length, mode])
 
-  function createRoom() {
-    if (!canCreate) return
-    const nextCode = makeCode()
-    setCode(nextCode)
-    setPlayers([{ id: 'local-host', name: playerName.trim(), color: colors[0], category: mode === 'group' ? 'male' : undefined, position: 1, consecutiveNonSix: 0, isHost: true }])
-    setNotice('Room preview created. Connect Supabase to enable real online rooms.')
-    setScreen('room')
+  async function refreshRoom(id: string) {
+    if (!supabase) return
+    const [{ data: room, error: roomError }, { data: members, error: membersError }] = await Promise.all([
+      supabase.from('game_rooms').select('id, code, mode, host_id, status').eq('id', id).single(),
+      supabase.from('game_players').select('id, user_id, display_name, clothing_category, deck_category, position, consecutive_non_six, is_host').eq('room_id', id).order('joined_at'),
+    ])
+    if (roomError) throw roomError
+    if (membersError) throw membersError
+    setCode(room.code)
+    setMode(room.mode)
+    setPlayers((members ?? []).map((p, i) => ({
+      id: p.id, name: p.display_name, color: colors[i % colors.length],
+      category: p.clothing_category ?? undefined, position: p.position,
+      consecutiveNonSix: p.consecutive_non_six, isHost: p.is_host, isConnected: true,
+    })))
+    if (room.status !== 'waiting') setNotice('The room is now marked as in progress. The live board is the next milestone.')
   }
 
-  function joinPreview() {
-    if (playerName.trim().length < 2 || roomCode.trim().length < 4) return
-    setCode(roomCode.trim().toUpperCase())
-    setPlayers([{ id: 'local-guest', name: playerName.trim(), color: colors[1], position: 1, consecutiveNonSix: 0 }])
-    setNotice('Join flow preview. Online room lookup will be enabled after Supabase is configured.')
-    setScreen('room')
+  useEffect(() => {
+    if (!roomId || !supabase || !isOnlineRoom) return
+    const channel = supabase.channel(`room-${roomId}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'game_players', filter: `room_id=eq.${roomId}` }, () => { void refreshRoom(roomId) })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'game_rooms', filter: `id=eq.${roomId}` }, () => { void refreshRoom(roomId) })
+      .subscribe()
+    return () => { void supabase.removeChannel(channel) }
+  }, [roomId, isOnlineRoom])
+
+  async function createRoom() {
+    if (!canCreate || busy) return
+    setBusy(true)
+    setNotice('')
+    try {
+      if (isSupabaseConfigured && supabase) {
+        await ensureAnonymousSession()
+        const nextCode = makeCode()
+        const { data, error } = await supabase.rpc('create_game_room', {
+          p_code: nextCode, p_mode: mode, p_display_name: playerName.trim(),
+          p_clothing_category: mode === 'group' ? clothingCategory : null,
+          p_deck_category: deckCategory,
+        })
+        if (error) throw error
+        const id = data as string
+        setRoomId(id); setIsHost(true); setIsOnlineRoom(true)
+        await refreshRoom(id)
+        setNotice('Online room created. Share the code so your friends can join from their own devices.')
+      } else {
+        const nextCode = makeCode()
+        setCode(nextCode); setRoomId(null); setIsHost(true); setIsOnlineRoom(false)
+        setPlayers([{ id: 'local-host', name: playerName.trim(), color: colors[0], category: mode === 'group' ? clothingCategory : undefined, position: 1, consecutiveNonSix: 0, isHost: true }])
+        setNotice('Preview only: add Supabase credentials and run supabase/online_rooms.sql to enable real online rooms.')
+      }
+      setScreen('room')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not create the room. Check your Supabase setup and try again.')
+    } finally { setBusy(false) }
+  }
+
+  async function joinRoom() {
+    if (!canCreate || roomCode.trim().length !== 6 || busy) return
+    setBusy(true); setNotice('')
+    try {
+      if (isSupabaseConfigured && supabase) {
+        await ensureAnonymousSession()
+        const { data, error } = await supabase.rpc('join_game_room', {
+          p_code: roomCode.trim().toUpperCase(), p_display_name: playerName.trim(),
+          p_clothing_category: clothingCategory, p_deck_category: deckCategory,
+        })
+        if (error) throw error
+        const id = data as string
+        setRoomId(id); setIsHost(false); setIsOnlineRoom(true)
+        await refreshRoom(id)
+        setNotice('You joined the online room. The player list will update live.')
+      } else {
+        setCode(roomCode.trim().toUpperCase()); setRoomId(null); setIsHost(false); setIsOnlineRoom(false)
+        setPlayers([{ id: 'local-guest', name: playerName.trim(), color: colors[1], position: 1, consecutiveNonSix: 0 }])
+        setNotice('Preview only: configure Supabase to join a real room from another device.')
+      }
+      setScreen('room')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not join that room. Check the code and try again.')
+    } finally { setBusy(false) }
   }
 
   async function copyCode() {
@@ -46,18 +130,25 @@ export default function App() {
       await navigator.clipboard.writeText(code)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1600)
-    } catch {
-      setNotice('Copy is unavailable in this browser. Share the room code manually.')
-    }
+    } catch { setNotice('Copy is unavailable in this browser. Share the room code manually.') }
   }
 
   function addDemoPlayer() {
-    if (players.length >= (mode === 'couples' ? 2 : 6)) return
+    if (isOnlineRoom || players.length >= (mode === 'couples' ? 2 : 6)) return
     const n = players.length + 1
     setPlayers(current => [...current, {
       id: `preview-${n}`, name: `Player ${n}`, color: colors[(n - 1) % colors.length],
       category: mode === 'group' ? 'female' : undefined, position: 1, consecutiveNonSix: 0,
     }])
+  }
+
+  async function startGame() {
+    if (!isHost || !roomReady) return
+    if (isOnlineRoom && supabase && roomId) {
+      const { error } = await supabase.from('game_rooms').update({ status: 'playing', updated_at: new Date().toISOString() }).eq('id', roomId)
+      if (error) { setNotice(error.message); return }
+    }
+    setNotice('Room is ready. Next we will build the synchronized 100-square board and turn engine.')
   }
 
   return (
@@ -71,7 +162,7 @@ export default function App() {
         <div className="topbar-right">
           <span className={isSupabaseConfigured ? 'connection connected' : 'connection'}>
             {isSupabaseConfigured ? <Wifi size={14} /> : <WifiOff size={14} />}
-            {isSupabaseConfigured ? 'Backend configured' : 'Preview mode'}
+            {isSupabaseConfigured ? 'Online backend ready' : 'Preview mode'}
           </span>
           <span className="adult-pill"><LockKeyhole size={12} /> 18+ ONLY</span>
         </div>
@@ -86,7 +177,7 @@ export default function App() {
             <button className="primary-btn" onClick={() => setScreen('setup')}>Create a game <ArrowRight size={17} /></button>
             <button className="secondary-btn" onClick={() => setScreen('setup')}>Join with a code <Link2 size={16} /></button>
           </div>
-          <div className="trust-row"><span><Users size={15} /> 2–6 players</span><i /> <span><Wifi size={15} /> Online-ready</span><i /> <span><ShieldCheck size={15} /> Consent first</span></div>
+          <div className="trust-row"><span><Users size={15} /> 2–6 players</span><i /> <span><Wifi size={15} /> Online multiplayer</span><i /> <span><ShieldCheck size={15} /> Consent first</span></div>
         </div>
         <div className="hero-art">
           <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
@@ -117,30 +208,35 @@ export default function App() {
                 <span className="mode-icon"><Users size={20} /></span><b>Group mode</b><small>Bring the whole crew</small><em>3–6 players</em>
               </button>
             </div>
-            <button className="primary-btn full-btn" disabled={!canCreate} onClick={createRoom}>Create online room <ArrowRight size={17} /></button>
+            {mode === 'group' && <><label className="field-label">YOUR CATEGORY</label><select className="text-input category-input" value={clothingCategory} onChange={e => setClothingCategory(e.target.value as 'male' | 'female')}><option value="male">Male</option><option value="female">Female</option></select></>}
+            <label className="field-label spaced">YOUR CARD DECK</label>
+            <select className="text-input category-input" value={deckCategory} onChange={e => setDeckCategory(e.target.value as DeckCategory)}><option value="flirty">Flirty</option><option value="sexy">Sexy</option><option value="funny">Funny</option><option value="group">Group</option></select>
+            <button className="primary-btn full-btn create-room-btn" disabled={!canCreate || busy} onClick={() => void createRoom()}>{busy ? 'Please wait…' : 'Create online room'} <ArrowRight size={17} /></button>
           </div>
           <div className="join-card">
-            <div className="join-icon"><Link2 size={19} /></div><h3>Joining a room?</h3><p>Enter the invite code shared by your host.</p>
+            <div className="join-icon"><Link2 size={19} /></div><h3>Joining a room?</h3><p>Enter the six-character invite code shared by your host.</p>
             <label className="field-label">ROOM CODE</label>
-            <input className="text-input code-input" value={roomCode} onChange={e => setRoomCode(e.target.value.toUpperCase().slice(0, 6))} placeholder="e.g. A7KQ" maxLength={6} />
-            <button className="secondary-btn full-btn" disabled={!canCreate || roomCode.trim().length < 4} onClick={joinPreview}>Join room <ArrowRight size={16} /></button>
+            <input className="text-input code-input" value={roomCode} onChange={e => setRoomCode(e.target.value.toUpperCase().slice(0, 6))} placeholder="e.g. A7KQ2P" maxLength={6} />
+            <button className="secondary-btn full-btn" disabled={!canCreate || roomCode.trim().length !== 6 || busy} onClick={() => void joinRoom()}>Join room <ArrowRight size={16} /></button>
             <small className="privacy-note"><LockKeyhole size={12} /> Only share your code with people you trust.</small>
           </div>
         </div>
+        {!isSupabaseConfigured && <p className="notice setup-notice"><WifiOff size={15} /> Online rooms need your Supabase project URL/key and the SQL setup script. Until then, this page runs in preview mode.</p>}
+        {notice && <p className="notice"><AudioLines size={15} /> {notice}</p>}
       </section>}
 
       {screen === 'room' && <section className="panel page-width room-panel">
         <button className="back-link" onClick={() => setScreen('setup')}>← Back to setup</button>
-        <div className="room-header"><div><div className="eyebrow">YOUR PRIVATE GAME ROOM</div><h2>Waiting for players</h2><p>Share the invite code to bring everyone in.</p></div><div className="room-code"><small>ROOM CODE</small><strong>{code}</strong><button onClick={copyCode}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy'}</button></div></div>
-        <div className="room-content"><div className="players-card"><div className="card-title"><span>PLAYERS <b>{players.length}/{mode === 'couples' ? 2 : 6}</b></span><span className="waiting-dot">WAITING</span></div>
-          {players.map((p, i) => <div className="player-row" key={p.id}><span className="player-avatar" style={{ background: p.color }}>{p.name.slice(0,1).toUpperCase()}</span><span className="player-name">{p.name}<small>{p.isHost ? 'HOST' : 'PLAYER'}</small></span>{p.isHost && <Crown size={15} className="host-crown" />}{i === 0 && <span className="you-tag">YOU</span>}</div>)}
-          {players.length < (mode === 'couples' ? 2 : 6) && <button className="add-player" onClick={addDemoPlayer}><Plus size={16} /> Add preview player</button>}
-          <div className="room-hint"><Wifi size={14} /> Invite friends using the code above.</div>
+        <div className="room-header"><div><div className="eyebrow">YOUR PRIVATE GAME ROOM</div><h2>Waiting for players</h2><p>{isOnlineRoom ? 'Players joining from other devices will appear here automatically.' : 'Preview room — not yet visible to other devices.'}</p></div><div className="room-code"><small>ROOM CODE</small><strong>{code}</strong><button onClick={() => void copyCode()}>{copied ? <Check size={15} /> : <Copy size={15} />}{copied ? 'Copied' : 'Copy'}</button></div></div>
+        <div className="room-content"><div className="players-card"><div className="card-title"><span>PLAYERS <b>{players.length}/{mode === 'couples' ? 2 : 6}</b></span><span className="waiting-dot">{isOnlineRoom ? 'LIVE ROOM' : 'PREVIEW'}</span></div>
+          {players.map((p, i) => <div className="player-row" key={p.id}><span className="player-avatar" style={{ background: p.color }}>{p.name.slice(0,1).toUpperCase()}</span><span className="player-name">{p.name}<small>{p.isHost ? 'HOST' : 'PLAYER'}</small></span>{p.isHost && <Crown size={15} className="host-crown" />}{i === 0 && isHost && <span className="you-tag">YOU</span>}</div>)}
+          {!isOnlineRoom && players.length < (mode === 'couples' ? 2 : 6) && <button className="add-player" onClick={addDemoPlayer}><Plus size={16} /> Add preview player</button>}
+          <div className="room-hint"><Wifi size={14} /> {isOnlineRoom ? 'Realtime player updates are enabled.' : 'Connect Supabase to invite remote players.'}</div>
         </div>
         <div className="rules-card"><div className="card-title">GAME SETTINGS <ChevronDown size={15} /></div><div className="setting-row"><span>Game mode</span><b>{mode === 'couples' ? 'Couples' : 'Group'}</b></div><div className="setting-row"><span>Board</span><b>100 squares</b></div><div className="setting-row"><span>Card decks</span><b>Truth &amp; Dare</b></div><div className="setting-row"><span>Consent</span><b className="safe-setting"><ShieldCheck size={14} /> Pass any card</b></div>
-          <div className="category-select"><label className="field-label">YOUR GROUP DECK</label><select value={category} onChange={e => setCategory(e.target.value as DeckCategory)}><option value="flirty">Flirty</option><option value="sexy">Sexy</option><option value="funny">Funny</option><option value="group">Group</option></select></div>
-          <button className="primary-btn full-btn" disabled={!roomReady} onClick={() => setNotice('The live board and synchronized turns are the next development milestone.')}>Start game <ArrowRight size={16} /></button>
+          <button className="primary-btn full-btn" disabled={!isHost || !roomReady} onClick={() => void startGame()}>Start game <ArrowRight size={16} /></button>
           {!roomReady && <small className="waiting-help">Waiting for {mode === 'couples' ? 'one more player' : 'at least two more players'}.</small>}
+          {!isHost && <small className="waiting-help">Only the host can start the game.</small>}
         </div></div>
         {notice && <p className="notice"><AudioLines size={15} /> {notice}</p>}
       </section>}
