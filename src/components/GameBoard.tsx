@@ -226,10 +226,16 @@ export default function GameBoard({ roomId, players }: Props) {
           <small>Target: {activeCard.target_category}{activeCard.clothing_penalty ? ` · Clothing penalty: ${activeCard.clothing_penalty}` : ''}</small>
           <div className="active-card-actions"><button className="primary-btn" disabled={rolling || !myTurn} onClick={()=>void resolveCard(false)}><Check size={15}/> Done</button><button className="secondary-btn" disabled={rolling || !myTurn} onClick={()=>void resolveCard(true)}><SkipForward size={15}/> Pass</button></div>
         </div> : <div className="draw-card-actions">
-          <div className="card-title">OPTIONAL CARD DRAWS</div>
-          <button className="secondary-btn full-btn" disabled={!canAct} onClick={()=>void drawCard('truth')}><MessageCircle size={15}/> Draw a Truth</button>
-          <button className="secondary-btn full-btn" disabled={!canAct} onClick={()=>void drawCard('dare')}><Zap size={15}/> Draw a Dare</button>
-          <small className="waiting-help">Every non-six roll automatically draws a punishment card (or a Dare in Group Mode).</small>
+          {game.pending_penalty ? <>
+            <div className="card-title">PUNISHMENT REQUIRED</div>
+            <button className="primary-btn full-btn" disabled={rolling || !myTurn} onClick={()=>void drawCard('punishment')}><Zap size={15}/> Retry punishment draw</button>
+            <small className="waiting-help">Resolve or pass this card before the next player can roll.</small>
+          </> : <>
+            <div className="card-title">OPTIONAL CARD DRAWS</div>
+            <button className="secondary-btn full-btn" disabled={!canAct} onClick={()=>void drawCard('truth')}><MessageCircle size={15}/> Draw a Truth</button>
+            <button className="secondary-btn full-btn" disabled={!canAct} onClick={()=>void drawCard('dare')}><Zap size={15}/> Draw a Dare</button>
+            <small className="waiting-help">Every non-six roll automatically draws a punishment card (or a Dare in Group Mode).</small>
+          </>}
         </div>}
 
         <div className="game-players-card"><div className="card-title">PLAYERS</div>{activePlayers.map((p,i) => <div className={currentPlayer?.id === p.id && !winner ? 'game-player active' : 'game-player'} key={p.id}><span className="player-token" style={{background:p.color || colors[i % colors.length]}}>{p.name.slice(0,1).toUpperCase()}</span><span>{p.name}<small>Square {positions(p)} · {p.deckCategory ?? 'Flirty'}</small></span>{winner?.id === p.id && <Flag size={15}/>}</div>)}</div>
