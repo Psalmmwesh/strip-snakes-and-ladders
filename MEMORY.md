@@ -20,3 +20,10 @@ User selected:
 - Avatar persistence: **Both saved defaults and per-game editing**. Players should have a saved default avatar that is remembered for future games, while also being able to customize/change their appearance before an individual game.
 
 This is an approved design direction, not a completed feature. Exact profile storage, customization UI, and per-room override behavior remain to be designed.
+
+### Confirmed 3D character movement choice (2026-12-27)
+
+User selected:
+- Character movement: **Hybrid movement**. Dice results determine board movement; characters automatically travel along the board path, including jumps between platforms and snake/ladder traversal. Players may control their characters while waiting for their turn.
+
+This is an approved design direction, not a completed feature. Preserve server-authoritative online game rules: client movement is presentation/control during idle time and must not override dice results, turns, or board positions.
