@@ -69,3 +69,10 @@ User selected:
 - Communication: **Text chat, voice chat, and quick preset messages/emotes** for online rooms.
 
 This is an approved design direction, not a completed feature. Voice should be optional, with clear microphone mute/unmute controls and appropriate room-level privacy/permission handling. Communication must not interfere with authoritative game state.
+
+### Confirmed 3D interactive lobby choice (2026-12-27)
+
+User selected:
+- Pre-game lobby: **Full interactive 3D lobby**. Players gather in a 3D waiting area where they can move their avatars, customize appearance, chat, use voice chat, invite players, and ready up before the host starts the game.
+
+This is an approved design direction, not a completed feature. Preserve existing online room/invite-code flow, Couples Mode (exactly 2 players), Group Mode (3+ players), and host-controlled start behavior. Lobby social activity must not change game state.
