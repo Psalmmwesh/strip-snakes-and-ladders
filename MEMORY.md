@@ -62,3 +62,10 @@ User selected:
 - Idle character interaction: **Full interaction**. While waiting for their turn, players can walk, run, jump and explore; use social emotes such as waving, dancing, laughing and sitting; and interact with environmental objects and other players through appropriate emotes/interactions.
 
 This is an approved design direction, not a completed feature. These interactions must remain cosmetic/social and must not alter board positions, turns, dice outcomes, cards, or other authoritative game state.
+
+### Confirmed multiplayer communication choice (2026-12-27)
+
+User selected:
+- Communication: **Text chat, voice chat, and quick preset messages/emotes** for online rooms.
+
+This is an approved design direction, not a completed feature. Voice should be optional, with clear microphone mute/unmute controls and appropriate room-level privacy/permission handling. Communication must not interfere with authoritative game state.
