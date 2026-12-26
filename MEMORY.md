@@ -48,3 +48,10 @@ User selected:
 - Arena atmosphere: **Fantasy adventure arena** — an outdoor environment featuring ancient ruins, waterfalls, mountains, and mysterious surroundings.
 
 This is an approved visual direction, not a completed environment. Combine it with the previously selected giant life-sized board arena, realistic 3D art style, and dynamic third-person camera. Keep numbered platforms and the board route easy to read.
+
+### Confirmed multiplayer visibility choice for 3D arena (2026-12-27)
+
+User selected:
+- Multiplayer visibility: **Both board presence and spectator views**. All players remain visible at their current board positions while someone takes a turn, and players can also switch to spectator camera views.
+
+This is an approved design direction, not a completed feature. Spectator views must not hide essential turn/game information or change gameplay state.
