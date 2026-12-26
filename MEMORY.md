@@ -86,6 +86,7 @@ Important content-handling notes:
 - The latest Group Truth batch was an exact repeat of the existing 20 Group Truth prompts and was intentionally not duplicated.
 - Dares that would contact uninvolved outsiders, expose private messages/photos, or access another player's phone have been adjusted to keep the activity within the consenting players and protect privacy.
 - The latest 66-card couple-dare batch was reviewed against the current Flirty and Sexy decks. Seven distinct cards were added to Flirty and 44 adapted cards to Sexy; remaining submissions were duplicates, too similar to existing prompts, or unsuitable to retain as written.
+- The latest 28-card couple-dare batch was compared against the existing Sexy deck. Three distinct, consent-forward cards were added (now 67 Sexy Dares); the remaining submissions were duplicates, too explicit, coercive, privacy-invasive, or unsuitable for a group setting as written. Promotional links were removed.
 - Further deduplication against older, not-yet-resent source batches remains pending.
 
 ## Organized card library
@@ -380,6 +381,11 @@ Important content-handling notes:
 62. Give someone a playful nickname.
 63. Say “your turn” in your flirtiest voice.
 64. Pick one item you are wearing and explain why it makes you feel good.
+
+
+65. Pass a candy or grape to your partner using only your lips, if you both want to try.
+66. Try to turn your partner on with words, expressions, or dancing without touching them; keep it playful and respect their response.
+67. Offer to help your partner wash their hair or shoulders during a private shower, if you both feel comfortable; keep the floor safe and stop if either person wants to.
 
 #### Funny
 
