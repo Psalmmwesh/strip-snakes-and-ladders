@@ -788,7 +788,7 @@ begin
   if v_user_id is null then raise exception 'Sign in is required'; end if;
   if char_length(trim(p_display_name)) not between 2 and 20 then raise exception 'Display name must be 2–20 characters'; end if;
   if p_clothing_category is null or p_clothing_category not in ('male','female') then raise exception 'Choose your player category'; end if;
-  if p_deck_category not in ('flirty','sexy','funny','group') then raise exception 'Invalid deck category'; end if;
+  if p_deck_category is null or p_deck_category not in ('flirty','sexy','funny','group') then raise exception 'Choose a card deck'; end if;
 
   select * into v_room from public.game_rooms
   where code = upper(trim(p_code))
