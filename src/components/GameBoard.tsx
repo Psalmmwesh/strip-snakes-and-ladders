@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Dice5, Flag, RefreshCw, Sparkles } from 'lucide-react'
+import { Dice5, Flag, Sparkles } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import type { Player } from '../types/game'
 
 type MoveState = { turn_index: number; last_roll: number | null; last_player_id: string | null; winner_id: string | null; last_move: { from: number; to: number; roll: number; event: string } | null }
-type Props = { roomId: string | null; players: Player[]; isHost: boolean }
+type Props = { roomId: string | null; players: Player[] }
 const jumps: Record<number, number> = { 4: 14, 9: 31, 20: 38, 28: 84, 40: 59, 51: 67, 63: 81, 71: 91, 17: 7, 54: 34, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 99: 78 }
 const colors = ['#d86b9c', '#8b78e8', '#e4a45b', '#61b7a5', '#6d9ce8', '#d77d65']
 const initial: MoveState = { turn_index: 0, last_roll: null, last_player_id: null, winner_id: null, last_move: null }
 
-export default function GameBoard({ roomId, players, isHost }: Props) {
+export default function GameBoard({ roomId, players }: Props) {
   const [game, setGame] = useState<MoveState>(initial)
   const [rolling, setRolling] = useState(false)
   const [previewPositions, setPreviewPositions] = useState<Record<string, number>>({})
