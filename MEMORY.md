@@ -1,16 +1,12 @@
 
 
-## Proposed 3D presentation and physical dice direction (2026-12-27)
+### Confirmed 3D art and camera choices (2026-12-27)
 
-User wants to evolve the current flat board into a 3D game experience:
-- Dice should behave like a real physical die: tumble, bounce, collide with a surface, and settle visibly before the result is presented.
-- The board should be rendered in 3D, with player avatars/characters visibly jumping or hopping from block to block as they move.
-- Snakes and ladders must remain central gameplay elements and should be represented visibly in the 3D board; snakes should animate a slide down and ladders should animate a climb up when triggered.
-- Preserve all existing game rules, card mechanics, multiplayer synchronization, and the server-authoritative result/turn validation.
+User confirmed:
+- Art direction: realistic 3D (not cartoon/stylized).
+- Camera: third-person perspective.
 
-Technical direction discussed, not yet approved as final implementation:
-- Evaluate React Three Fiber / Three.js for rendering and Rapier (or another suitable 3D physics engine) for rigid-body dice simulation.
-- The server must remain authoritative for the dice result. The client-side physics animation should visually settle on the server-returned face; never trust a client-only physics result to decide an online move.
-- Character movement and snake/ladder transitions should animate along the board's actual square path, with clear movement states and turn feedback.
-- Need agree on visual style, camera angle, device performance targets, and how the physical dice animation reconciles with server-generated results before implementation.
-- This is an agreed product direction, while the specific libraries and detailed visual design remain open pending discussion.
+Design interpretation for further discussion (not yet final requirements):
+- Prefer a hybrid camera: follow the active character during movement and use a wider board view between turns / when players need board context.
+- Consider cinematic camera emphasis for dice rolls, ladder climbs, and snake slides.
+- Detailed character appearance, board environment, camera transitions, and performance budget still need user decisions.
