@@ -64,7 +64,7 @@ begin
   v_state := v_room.game_state;
   v_turn := coalesce((v_state->>'turn_index')::integer, 0);
   v_player_id := v_players[(v_turn % v_count) + 1];
-  if v_player_id <> (select auth.uid()) then raise exception 'It is not your turn'; end if;
+  if not exists (select 1 from public.game_players where id = v_player_id and room_id = p_room_id and user_id = (select auth.uid())) then raise exception 'It is not your turn'; end if;
 
   select position into v_from from public.game_players where id = v_player_id and room_id = p_room_id;
   v_roll := floor(random() * 6)::integer + 1;
