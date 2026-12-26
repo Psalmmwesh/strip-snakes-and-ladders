@@ -651,7 +651,7 @@ begin
     return jsonb_build_object('empty',true,'clothing_penalty',v_room.game_state->'pending_clothing');
   end if;
 
-  v_deck_key := v_deck_type || ':' || v_category;
+  v_deck_key := v_deck_type || ':' || v_category || ':' || coalesce(v_player_category,'any');
   v_used := coalesce(v_used_cards->v_deck_key,'[]'::jsonb);
   select count(*) into v_total from public.game_cards
   where card_type = v_deck_type and category = v_category and enabled = true
