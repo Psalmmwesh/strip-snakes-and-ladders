@@ -22,3 +22,11 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Implemented the Couples-mode six-consecutive-non-six clothing-penalty counter using the existing randomized clothing order. The existing Male/Female punishment-card decks are still empty, so the prototype clearly reports that rather than inventing punishment cards. Rolls of 1–5 while off-board do not draw a card; they still count toward the existing non-six streak behavior.
 - Current prototype remains an early two-player local slice. Group-mode setup, full card/punishment backend integration, 3D character models, true dice physics/audio, multiplayer synchronization, avatar/lobby systems, and performance verification remain outstanding.
 - No build, browser run, deployment, Supabase integration, or Tecno Spark 20 test has been claimed or verified for this prototype.
+
+
+### Additional 3D prototype progress (2026-12-27)
+
+- Added a 3D die cube with pip geometry and face-specific animated settling for the locally generated roll. This remains a visual animation, not real-time rigid-body physics; the game result is determined separately from the animation.
+- Added animated character traversal for snake slides and ladder climbs.
+- Confirmed the copied 3D prototype card library contains 318 entries: 176 Truths and 142 Dares, with no punishment cards. This matches the currently available original library; it does not mean the empty Male/Female punishment decks have been populated.
+- Updated `prototype-3d/README.md` to describe current scope and explicitly state the verification limitations.
