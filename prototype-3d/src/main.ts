@@ -402,7 +402,7 @@ function renderHud() {
   dareButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy || onlineTurnBlocked
   restartOnlineButton.hidden = !(onlineRoomId && finished && onlineIsHost)
   restartOnlineButton.disabled = onlineBusy
-  ;(document.querySelector('#onlineButton') as HTMLButtonElement).disabled = Boolean(onlineRoomId && onlineSnapshot?.room.status === 'playing')
+  ;(document.querySelector('#onlineButton') as HTMLButtonElement).disabled = Boolean(onlineRoomId && onlineSnapshot?.room.status !== 'waiting')
   doneCard.disabled = Boolean(onlineRoomId && players[activePlayer]?.userId !== onlineUserId)
   passCard.disabled = Boolean(onlineRoomId && players[activePlayer]?.userId !== onlineUserId)
 }
@@ -648,7 +648,7 @@ function renderOnlineLobby() {
   onlineRoomCodeLabel.textContent = room.code
   onlineRoomInfo.textContent = room.status === 'waiting'
     ? (room.mode === 'couples' ? `Couples room · ${members.length}/2 players joined` : `Group room · ${members.length} players joined`)
-    : 'Game in progress. Re-enter this code after refresh to reconnect.'
+    : room.status === 'finished' ? 'Game finished. The host can start another round.' : 'Game in progress. Re-enter this code after refresh to reconnect.'
   onlinePlayerList.replaceChildren()
   members.forEach((member, index) => {
     const row = document.createElement('div')
@@ -738,6 +738,7 @@ async function enterOnlineRoom(roomId: string, isHost: boolean) {
   await refreshOnlineRoom()
   onlineIsHost = isHost || onlineSnapshot?.room.host_id === onlineUserId
   if (onlineSnapshot?.room.status === 'waiting') renderOnlineLobby()
+  renderHud()
   onlineChannel = subscribeOnlineRoom(roomId, () => {
     if (!rolling && !onlineBusy) void refreshOnlineRoom().catch(error => {
       onlineError.textContent = error instanceof Error ? error.message : 'Could not refresh the room.'
