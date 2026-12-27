@@ -576,7 +576,7 @@ function createToken(p: Player, index: number) {
   const eyeWhite = new StandardMaterial(`player-eye-white-${index + 1}`, scene)
   eyeWhite.diffuseColor = new Color3(0.94, 0.88, 0.75)
 
-  const attach = <T extends ReturnType<typeof MeshBuilder.CreateSphere>>(mesh: T, position: Vector3, material: ReturnType<typeof PBRMaterial> | StandardMaterial) => {
+  const attach = <T extends ReturnType<typeof MeshBuilder.CreateSphere>>(mesh: T, position: Vector3, material: PBRMaterial | StandardMaterial) => {
     mesh.parent = token
     mesh.position = position
     mesh.material = material
@@ -611,7 +611,7 @@ function createToken(p: Player, index: number) {
   }
   const leftArm = makeLimb(`player-left-arm-${index + 1}`, 0.48, 0.085, -0.29, 0.02)
   const rightArm = makeLimb(`player-right-arm-${index + 1}`, 0.48, 0.085, 0.29, 0.02)
-  const leftLeg = makeLimb(`player-left-leg-${index + 1}`, 0.43, 0.105, -0.13, -0.48, dark ? mat : mat)
+  const leftLeg = makeLimb(`player-left-leg-${index + 1}`, 0.43, 0.105, -0.13, -0.48, mat)
   const rightLeg = makeLimb(`player-right-leg-${index + 1}`, 0.43, 0.105, 0.13, -0.48, mat)
 
   for (const side of [-1, 1]) {
