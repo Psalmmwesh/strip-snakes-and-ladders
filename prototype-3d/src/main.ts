@@ -724,7 +724,6 @@ async function refreshOnlineRoom() {
   } else {
     statusText.textContent = `ROOM · ${snapshot.room.code}`
     renderOnlineLobby()
-    if (snapshot.room.status === 'waiting') onlineOverlay.hidden = false
   }
   renderHud()
 }
@@ -790,6 +789,7 @@ async function restartOnline() {
   try {
     await resetOnlineGame(onlineRoomId)
     await refreshOnlineRoom()
+    onlineOverlay.hidden = false
     message.textContent = 'The room is ready for another round.'
   } catch (error) {
     message.textContent = error instanceof Error ? error.message : 'Could not restart the online game.'
@@ -830,20 +830,20 @@ async function rollOnlineDice() {
         }
       }
     }
-    if (result.clothing_penalty) {
-      message.textContent = `${result.event}. Clothing penalty: ${result.clothing_penalty}. Only proceed if everyone is comfortable.`
-    } else message.textContent = result.event
+    const movementMessage = result.clothing_penalty
+      ? `${result.event}. Clothing penalty: ${result.clothing_penalty}. Only proceed if everyone is comfortable.`
+      : result.event
     await refreshOnlineRoom()
     if (result.requires_card && onlineRoomId) {
       const card = await drawOnlineCard(onlineRoomId, 'punishment')
-      if (card.empty) {
-        message.textContent = card.message ?? 'The configured punishment deck is empty; the turn has advanced.'
-        await refreshOnlineRoom()
-      } else {
-        await refreshOnlineRoom()
-      }
+      await refreshOnlineRoom()
+      message.textContent = card.empty
+        ? `${movementMessage} ${card.message ?? 'The configured punishment deck is empty; the turn has advanced.'}`
+        : movementMessage
     } else if (result.extra_turn) {
-      message.textContent = `${result.event}. Six! Roll again.`
+      message.textContent = `${movementMessage}. Six! Roll again.`
+    } else {
+      message.textContent = movementMessage
     }
   } catch (error) {
     message.textContent = error instanceof Error ? error.message : 'Online roll failed.'
@@ -858,10 +858,8 @@ async function drawOnlinePrompt(type: 'truth' | 'dare' | 'punishment') {
   setOnlineBusy(true)
   try {
     const card = await drawOnlineCard(onlineRoomId, type)
-    if (card.empty) {
-      message.textContent = card.message ?? `The ${type} deck is empty.`
-    }
     await refreshOnlineRoom()
+    if (card.empty) message.textContent = card.message ?? `The ${type} deck is empty.`
   } catch (error) {
     message.textContent = error instanceof Error ? error.message : 'Could not draw a card.'
   } finally { setOnlineBusy(false) }
@@ -872,8 +870,8 @@ async function resolveOnlinePrompt(passed: boolean) {
   setOnlineBusy(true)
   try {
     await resolveOnlineCard(onlineRoomId, passed)
-    message.textContent = passed ? 'Card passed. No explanation needed.' : 'Card completed.'
     await refreshOnlineRoom()
+    message.textContent = passed ? 'Card passed. No explanation needed.' : 'Card completed.'
   } catch (error) {
     message.textContent = error instanceof Error ? error.message : 'Could not resolve the card.'
   } finally { setOnlineBusy(false) }
