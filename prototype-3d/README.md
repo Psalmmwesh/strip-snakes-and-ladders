@@ -42,3 +42,11 @@ This remains an early prototype. Detailed character/environment assets, avatar c
 ## Verification status
 
 The project has been committed to GitHub. The user reports that the Havok dependency issue is resolved; the character-rig update has not yet been build- or browser-tested. Cross-device multiplayer, reconnect, and Tecno Spark 20 performance still need verification. Do not treat the online milestone as verified until it has been tested on two separate devices. The user runs builds locally; do not run `npm run build` without being asked.
+
+
+### Arena environment polish
+
+- Added subtle exponential distance fog to give the arena more depth without adding particle systems.
+- Added four low-poly stone ruin pillars and four bronze braziers with lightweight procedural flame flicker.
+- The flames use emissive geometry and no extra dynamic lights or external textures to keep the effect inexpensive on mobile GPUs.
+- This is a first environment-art pass; it has not been build- or device-tested. User runs builds locally; do not run `npm run build`.
