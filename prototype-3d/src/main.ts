@@ -897,6 +897,7 @@ async function joinOnline() {
   if (name.length < 2) { onlineError.textContent = 'Enter a name with at least two characters.'; return }
   if (!/^[A-Z0-9]{6}$/.test(code)) { onlineError.textContent = 'Enter the six-character room code.'; return }
   setOnlineBusy(true)
+  getAudioContext()
   onlineError.textContent = ''
   try {
     onlineUserId = await ensureAnonymousSession()
