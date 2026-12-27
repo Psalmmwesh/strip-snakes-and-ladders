@@ -1,7 +1,10 @@
 import {
   ArcRotateCamera, Color3, Color4, DynamicTexture, Engine,
-  HemisphericLight, MeshBuilder, PBRMaterial, Scene, StandardMaterial, Vector3,
+  HemisphericLight, MeshBuilder, PBRMaterial, PhysicsAggregate, PhysicsShapeType,
+  Scene, StandardMaterial, Vector3,
 } from '@babylonjs/core'
+import HavokPhysics from '@babylonjs/havok'
+import { HavokPlugin } from '@babylonjs/core/Physics/v2/Plugins/havokPlugin.js'
 import { initialCards } from './data/cards'
 import { ensureAnonymousSession } from './lib/supabase'
 import {
@@ -280,10 +283,10 @@ for (const [fromText, to] of Object.entries(ladders)) {
   }
 }
 
-// A physical-looking 3D die. The displayed result remains the local game result;
-// the animation is presentation only and does not calculate the roll.
+// A 3D die with a Havok rigid body during each roll. Physics controls the
+// tumble and collisions; the game/server result controls the final upward face.
 const die = MeshBuilder.CreateBox('rolling-die', { size: 0.92 }, scene)
-die.position = new Vector3(8.1, 0.95, 0.2)
+die.position = new Vector3(8.1, 0.48, 0.2)
 const dieMat = new PBRMaterial('ivory-die-material', scene)
 dieMat.albedoColor = new Color3(0.91, 0.87, 0.75)
 dieMat.roughness = 0.34
@@ -292,12 +295,11 @@ const pipMat = new StandardMaterial('die-pip-material', scene)
 pipMat.diffuseColor = new Color3(0.12, 0.12, 0.1)
 const topPips: [number, number, number][] = [[0, 0.47, 0]]
 for (const [index, point] of topPips.entries()) {
-  const pip = MeshBuilder.CreateSphere(`die-top-pip-${index}`, { diameter: 0.12, segments: 10 }, scene)
+  const pip = MeshBuilder.CreateSphere('die-top-pip-' + index, { diameter: 0.12, segments: 10 }, scene)
   pip.parent = die
   pip.position = new Vector3(point[0], point[1], point[2])
   pip.material = pipMat
 }
-// Matching opposite-face values on the remaining five sides.
 const sidePips: [number, [number, number, number][]][] = [
   [6, [[-0.27,-0.47,-0.27],[0.27,-0.47,-0.27],[-0.27,-0.47,0],[0.27,-0.47,0],[-0.27,-0.47,0.27],[0.27,-0.47,0.27]]],
   [2, [[-0.27,-0.27,0.47],[0.27,0.27,0.47]]],
@@ -307,36 +309,111 @@ const sidePips: [number, [number, number, number][]][] = [
 ]
 for (const [face, points] of sidePips) {
   for (const [index, point] of points.entries()) {
-    const pip = MeshBuilder.CreateSphere(`die-side-pip-${face}-${index}`, { diameter: 0.12, segments: 10 }, scene)
+    const pip = MeshBuilder.CreateSphere('die-side-pip-' + face + '-' + index, { diameter: 0.12, segments: 10 }, scene)
     pip.parent = die
     pip.position = new Vector3(point[0], point[1], point[2])
     pip.material = pipMat
   }
 }
 
-async function animateDie(result: number) {
-  playDiceRollSound()
-  const targetRotations: Record<number, Vector3> = {
-    1: new Vector3(0, 0, 0),
-    2: new Vector3(-Math.PI / 2, 0, 0),
-    3: new Vector3(0, 0, Math.PI / 2),
-    4: new Vector3(0, 0, -Math.PI / 2),
-    5: new Vector3(Math.PI / 2, 0, 0),
-    6: new Vector3(Math.PI, 0, 0),
+const targetDieRotations: Record<number, Vector3> = {
+  1: new Vector3(0, 0, 0),
+  2: new Vector3(-Math.PI / 2, 0, 0),
+  3: new Vector3(0, 0, Math.PI / 2),
+  4: new Vector3(0, 0, -Math.PI / 2),
+  5: new Vector3(Math.PI / 2, 0, 0),
+  6: new Vector3(Math.PI, 0, 0),
+}
+let diePhysicsAggregate: PhysicsAggregate | null = null
+let dicePhysicsInit: Promise<boolean> = Promise.resolve(false)
+
+async function initializeDicePhysics(): Promise<boolean> {
+  try {
+    const havokInstance = await HavokPhysics()
+    const havokPlugin = new HavokPlugin(true, havokInstance)
+    scene.enablePhysics(new Vector3(0, -9.81, 0), havokPlugin)
+    new PhysicsAggregate(ground, PhysicsShapeType.BOX, {
+      mass: 0, friction: 0.82, restitution: 0.08,
+    }, scene)
+    return true
+  } catch (error) {
+    console.warn('Havok dice physics could not initialize; using the visual fallback.', error)
+    return false
   }
+}
+
+async function animateDieFallback(result: number) {
+  playDiceRollSound()
   const start = die.rotation.clone()
-  const end = targetRotations[result].add(new Vector3(Math.PI * 4, Math.PI * 4, Math.PI * 4))
+  const end = targetDieRotations[result].add(new Vector3(Math.PI * 4, Math.PI * 4, Math.PI * 4))
   const began = performance.now()
   await new Promise<void>(resolve => {
     const tick = () => {
       const t = Math.min(1, (performance.now() - began) / 760)
       const eased = 1 - Math.pow(1 - t, 3)
       die.rotation.copyFrom(Vector3.Lerp(start, end, eased))
-      die.position.y = 0.95 + Math.sin(t * Math.PI) * 0.6
+      die.position.y = 0.48 + Math.sin(t * Math.PI) * 0.6
       if (t < 1) requestAnimationFrame(tick)
       else {
-        die.rotation.copyFrom(targetRotations[result])
-        die.position.y = 0.95
+        die.rotation.copyFrom(targetDieRotations[result])
+        die.position.y = 0.48
+        playDiceLandSound()
+        resolve()
+      }
+    }
+    requestAnimationFrame(tick)
+  })
+}
+
+async function animateDie(result: number) {
+  const physicsAvailable = await dicePhysicsInit
+  if (!physicsAvailable) {
+    await animateDieFallback(result)
+    return
+  }
+
+  playDiceRollSound()
+  diePhysicsAggregate?.dispose()
+  diePhysicsAggregate = null
+  die.rotationQuaternion = null
+  die.rotation = new Vector3(
+    (Math.random() - 0.5) * 1.2,
+    (Math.random() - 0.5) * 1.2,
+    (Math.random() - 0.5) * 1.2,
+  )
+  die.position = new Vector3(8.1, 2.35, 0.2)
+
+  diePhysicsAggregate = new PhysicsAggregate(die, PhysicsShapeType.BOX, {
+    mass: 1,
+    friction: 0.58,
+    restitution: 0.28,
+  }, scene)
+
+  const tossSide = Math.random() > 0.5 ? 1 : -1
+  diePhysicsAggregate.body.applyImpulse(
+    new Vector3(-2.2 * tossSide, 4.6, 1.65 * tossSide),
+    die.getAbsolutePosition().add(new Vector3(0.38, 0.12, -0.3)),
+  )
+
+  await new Promise(resolve => window.setTimeout(resolve, 1420))
+  diePhysicsAggregate.dispose()
+  diePhysicsAggregate = null
+
+  const settleStart = die.rotation.clone()
+  die.rotationQuaternion = null
+  die.rotation.copyFrom(settleStart)
+  const settleEnd = targetDieRotations[result]
+  const settleBegan = performance.now()
+  await new Promise<void>(resolve => {
+    const tick = () => {
+      const t = Math.min(1, (performance.now() - settleBegan) / 210)
+      const eased = t * t * (3 - 2 * t)
+      die.rotation.copyFrom(Vector3.Lerp(settleStart, settleEnd, eased))
+      die.position.y = 0.48 + Math.sin(t * Math.PI) * 0.045
+      if (t < 1) requestAnimationFrame(tick)
+      else {
+        die.rotation.copyFrom(settleEnd)
+        die.position.y = 0.48
         playDiceLandSound()
         resolve()
       }
@@ -1042,6 +1119,8 @@ document.querySelector('#copyOnlineCode')!.addEventListener('click', async () =>
 })
 onlineCodeInput.addEventListener('input', () => { onlineCodeInput.value = onlineCodeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) })
 
+// Initialize Havok once; the first roll waits for this promise.
+dicePhysicsInit = initializeDicePhysics()
 openSetup()
 
 engine.runRenderLoop(() => scene.render())
