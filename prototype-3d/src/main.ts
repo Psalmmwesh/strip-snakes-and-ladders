@@ -189,6 +189,54 @@ const warm = new HemisphericLight('warm-fill', new Vector3(-0.5, 1, -0.3), scene
 warm.diffuse = new Color3(1, 0.78, 0.52)
 warm.intensity = 0.35
 
+// Light atmospheric depth and a small set of low-poly ruin details.
+scene.fogMode = Scene.FOGMODE_EXP2
+scene.fogColor = new Color3(0.035, 0.065, 0.055)
+scene.fogDensity = 0.006
+
+const ruinStone = new StandardMaterial('ruin-stone-material', scene)
+ruinStone.diffuseColor = new Color3(0.29, 0.31, 0.25)
+ruinStone.specularColor = new Color3(0.08, 0.08, 0.07)
+const torchMetal = new StandardMaterial('torch-bronze-material', scene)
+torchMetal.diffuseColor = new Color3(0.34, 0.23, 0.12)
+const emberMaterial = new StandardMaterial('torch-ember-material', scene)
+emberMaterial.diffuseColor = new Color3(1, 0.38, 0.08)
+emberMaterial.emissiveColor = new Color3(1, 0.2, 0.025)
+
+for (const x of [-8.4, 8.4]) {
+  for (const z of [-8.4, 8.4]) {
+    const pillar = MeshBuilder.CreateCylinder('ruin-pillar', { height: 3.2, diameterTop: 0.72, diameterBottom: 0.9, tessellation: 8 }, scene)
+    pillar.position = new Vector3(x, 1.6, z)
+    pillar.material = ruinStone
+    const capital = MeshBuilder.CreateBox('ruin-pillar-capital', { width: 1.12, height: 0.22, depth: 1.12 }, scene)
+    capital.position = new Vector3(x, 3.22, z)
+    capital.material = ruinStone
+  }
+}
+
+const torchFlames = [] as ReturnType<typeof MeshBuilder.CreateSphere>[]
+for (const [x, z] of [[-8.25, 0], [8.25, 0], [0, -8.25], [0, 8.25]]) {
+  const stem = MeshBuilder.CreateCylinder('torch-stem', { height: 1.35, diameterTop: 0.16, diameterBottom: 0.24, tessellation: 8 }, scene)
+  stem.position = new Vector3(x, 0.85, z)
+  stem.material = torchMetal
+  const cup = MeshBuilder.CreateCylinder('torch-brazier', { height: 0.22, diameterTop: 0.58, diameterBottom: 0.4, tessellation: 8 }, scene)
+  cup.position = new Vector3(x, 1.58, z)
+  cup.material = torchMetal
+  const flame = MeshBuilder.CreateSphere('torch-flame', { diameter: 0.38, segments: 6 }, scene)
+  flame.position = new Vector3(x, 1.88, z)
+  flame.scaling = new Vector3(0.72, 1.35, 0.72)
+  flame.material = emberMaterial
+  torchFlames.push(flame)
+}
+scene.onBeforeRenderObservable.add(() => {
+  const t = performance.now() * 0.006
+  torchFlames.forEach((flame, index) => {
+    const pulse = Math.sin(t + index * 1.7)
+    flame.scaling.y = 1.25 + pulse * 0.18
+    flame.scaling.x = flame.scaling.z = 0.68 + Math.cos(t * 1.3 + index) * 0.07
+  })
+})
+
 const ground = MeshBuilder.CreateGround('arena-ground', { width: 44, height: 44 }, scene)
 const groundMat = new PBRMaterial('moss-stone', scene)
 groundMat.albedoColor = new Color3(0.12, 0.19, 0.15)
