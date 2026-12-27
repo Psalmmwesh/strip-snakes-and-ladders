@@ -25,7 +25,7 @@ Enable Anonymous Sign-Ins in Supabase Authentication. Ensure these SQL scripts h
 - Initial 3D fantasy arena with a 100-square numbered board and stone ruin framing.
 - Player-controlled orbit camera and zoom.
 - Local Couples (2-player) and Group (3+ player) setup, with step-by-step hopping movement plus animated snake slides and ladder climbs.
-- Animated 3D die model with visible pips and face-specific settling. The animation is visual only; this is not yet a real physics simulation.
+- 3D die with visible pips and Havok rigid-body rolls: gravity, floor collision, bounce, friction and off-centre spin. Local or online game logic still determines the final face; a short final settle aligns the die to that authoritative result. A visual fallback is retained if WebAssembly physics cannot initialize.
 - Procedural sound effects for dice rolling/landing, player steps, snake slides, ladder climbs, card reveals and game start. A Sound On/Off control remembers the player's choice in the browser; audio begins only after a user gesture.
 - Snakes and ladders use the existing 2D board's jump mapping.
 - Local rules include off-board start requiring a six, six grants another roll, exact-roll finish, and the six-consecutive-non-six Couples clothing penalty.
@@ -37,8 +37,8 @@ Enable Anonymous Sign-Ins in Supabase Authentication. Ensure these SQL scripts h
 
 ## Not yet implemented
 
-This remains an early prototype. True dice physics, detailed character/environment assets, avatar customization, PWA packaging, and a dedicated 3D admin card manager remain outstanding. The online client is committed but is not yet build-tested or verified against the live Supabase project.
+This remains an early prototype. Detailed character/environment assets, avatar customization, PWA packaging, and a dedicated 3D admin card manager remain outstanding. Dice physics has been added but still needs local browser and mobile-device verification. The online client is committed but is not yet build-tested or verified against the live Supabase project.
 
 ## Verification status
 
-The project has been committed to GitHub. No build, browser, deployment, cross-device multiplayer, reconnect, or Tecno Spark 20 test has been run for this online integration. Do not treat the online milestone as verified until it has been tested on two separate devices. The user runs builds locally; do not run `npm run build` without being asked.
+The project has been committed to GitHub. No build or browser test has been run for the Havok dice update. Cross-device multiplayer, reconnect, and Tecno Spark 20 performance still need verification. Do not treat the online milestone as verified until it has been tested on two separate devices. The user runs builds locally; do not run `npm run build` without being asked.
