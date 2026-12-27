@@ -23,7 +23,7 @@ if (!root) throw new Error('App root not found')
 root.innerHTML = `
   <header class="topbar">
     <div><span class="eyebrow">AFTER HOURS</span><h1>THE ANCIENT ARENA</h1></div>
-    <div class="status"><span class="status-dot"></span><span id="statusText">LOCAL PROTOTYPE</span></div><button id="onlineButton" class="secondary">ONLINE PLAY</button><button id="setupButton" class="secondary">NEW GAME</button>
+    <div class="status"><span class="status-dot"></span><span id="statusText">LOCAL PROTOTYPE</span></div><button id="soundToggle" class="secondary sound-toggle" type="button" aria-pressed="true">SOUND ON</button><button id="onlineButton" class="secondary">ONLINE PLAY</button><button id="setupButton" class="secondary">NEW GAME</button>
   </header>
   <main class="stage">
     <canvas id="renderCanvas" aria-label="Interactive 3D Snakes and Ladders arena"></canvas>
@@ -62,6 +62,109 @@ root.innerHTML = `
   </section></div>
   <footer><span>100 SQUARES · SNAKES & LADDERS</span><span>TRUTH & DARE · LOCAL & ONLINE PLAY</span></footer>
 `
+
+
+let soundEnabled = localStorage.getItem('after-hours-sound') !== 'off'
+let audioContext: AudioContext | null = null
+
+function getAudioContext(): AudioContext | null {
+  if (!soundEnabled || !('AudioContext' in window)) return null
+  audioContext ??= new AudioContext()
+  if (audioContext.state === 'suspended') void audioContext.resume()
+  return audioContext
+}
+
+function playTone(startFrequency: number, duration: number, volume = 0.045, endFrequency = startFrequency, type: OscillatorType = 'sine', delay = 0) {
+  const context = getAudioContext()
+  if (!context) return
+  const oscillator = context.createOscillator()
+  const gain = context.createGain()
+  const startAt = context.currentTime + delay
+  oscillator.type = type
+  oscillator.frequency.setValueAtTime(startFrequency, startAt)
+  oscillator.frequency.exponentialRampToValueAtTime(Math.max(30, endFrequency), startAt + duration)
+  gain.gain.setValueAtTime(0.0001, startAt)
+  gain.gain.linearRampToValueAtTime(volume, startAt + Math.min(0.012, duration * 0.2))
+  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration)
+  oscillator.connect(gain)
+  gain.connect(context.destination)
+  oscillator.start(startAt)
+  oscillator.stop(startAt + duration + 0.015)
+}
+
+function playNoise(duration: number, volume: number, cutoff: number, delay = 0) {
+  const context = getAudioContext()
+  if (!context) return
+  const length = Math.max(1, Math.floor(context.sampleRate * duration))
+  const buffer = context.createBuffer(1, length, context.sampleRate)
+  const channel = buffer.getChannelData(0)
+  for (let i = 0; i < length; i++) channel[i] = Math.random() * 2 - 1
+  const source = context.createBufferSource()
+  const filter = context.createBiquadFilter()
+  const gain = context.createGain()
+  const startAt = context.currentTime + delay
+  source.buffer = buffer
+  filter.type = 'lowpass'
+  filter.frequency.setValueAtTime(cutoff, startAt)
+  gain.gain.setValueAtTime(0.0001, startAt)
+  gain.gain.linearRampToValueAtTime(volume, startAt + 0.025)
+  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration)
+  source.connect(filter)
+  filter.connect(gain)
+  gain.connect(context.destination)
+  source.start(startAt)
+  source.stop(startAt + duration + 0.02)
+}
+
+function playDiceRollSound() {
+  playNoise(0.42, 0.075, 1800)
+  ;[220, 310, 185, 275, 205].forEach((frequency, i) => {
+    playTone(frequency, 0.055, 0.035, frequency * 0.72, 'triangle', i * 0.075)
+  })
+}
+
+function playDiceLandSound() {
+  playTone(145, 0.22, 0.13, 48, 'sine')
+  playTone(720, 0.045, 0.035, 260, 'triangle', 0.025)
+}
+
+function playStepSound() {
+  playTone(125, 0.075, 0.018, 78, 'triangle')
+}
+
+function playTraversalSound(kind: 'snake' | 'ladder') {
+  if (kind === 'snake') {
+    playNoise(0.72, 0.055, 720)
+    playTone(390, 0.68, 0.045, 105, 'sine')
+  } else {
+    playTone(245, 0.2, 0.045, 330, 'triangle')
+    playTone(330, 0.22, 0.04, 440, 'triangle', 0.17)
+    playTone(440, 0.25, 0.035, 590, 'sine', 0.34)
+  }
+}
+
+function playCardSound() {
+  playTone(520, 0.12, 0.045, 690, 'triangle')
+  playTone(780, 0.18, 0.035, 980, 'sine', 0.1)
+}
+
+function playStartSound() {
+  playTone(260, 0.2, 0.045, 330, 'triangle')
+  playTone(390, 0.24, 0.04, 520, 'sine', 0.13)
+}
+
+const soundToggle = document.querySelector<HTMLButtonElement>('#soundToggle')!
+function updateSoundToggle() {
+  soundToggle.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF'
+  soundToggle.setAttribute('aria-pressed', String(soundEnabled))
+}
+updateSoundToggle()
+soundToggle.addEventListener('click', () => {
+  soundEnabled = !soundEnabled
+  localStorage.setItem('after-hours-sound', soundEnabled ? 'on' : 'off')
+  updateSoundToggle()
+  if (soundEnabled) playCardSound()
+})
 
 const canvas = document.querySelector<HTMLCanvasElement>('#renderCanvas')!
 const engine = new Engine(canvas, true, { antialias: true, adaptToDeviceRatio: true })
@@ -212,6 +315,7 @@ for (const [face, points] of sidePips) {
 }
 
 async function animateDie(result: number) {
+  playDiceRollSound()
   const targetRotations: Record<number, Vector3> = {
     1: new Vector3(0, 0, 0),
     2: new Vector3(-Math.PI / 2, 0, 0),
@@ -233,6 +337,7 @@ async function animateDie(result: number) {
       else {
         die.rotation.copyFrom(targetRotations[result])
         die.position.y = 0.95
+        playDiceLandSound()
         resolve()
       }
     }
@@ -328,6 +433,7 @@ document.querySelector('#startGame')!.addEventListener('click', () => {
   mode = modeSelect.value as Mode
   players = setupDraft.map(p => ({ name: p.name, category: p.category, position: 0, mesh: null, streak: 0, clothingRemoved: 0, clothingOrder: shuffle(clothingOptions[p.clothing] || clothingOptions[0]) }))
   players.forEach(createToken)
+  playStartSound()
   activePlayer = 0; rolling = false; finished = false; activeCard = null; usedCards = {}; cardAdvancesTurn = false
   cardModal.hidden = true; setupOverlay.hidden = true
   message.textContent = 'Welcome to the arena. Roll a six to begin.'
@@ -419,6 +525,7 @@ function moveToken(index: number) {
 }
 
 async function animateTraversal(index: number, fromSquare: number, toSquare: number, kind: 'snake' | 'ladder') {
+  playTraversalSound(kind)
   const mesh = players[index].mesh
   if (!mesh) return
   const offset = index === 0 ? -0.2 : 0.2
@@ -469,6 +576,7 @@ function showCard(type: CardType, category: DeckCategory, advancesTurn = false):
     return false
   }
   const card = pool[Math.floor(Math.random() * pool.length)]
+  playCardSound()
   usedCards = { ...usedCards, [key]: available.length ? [...used, card.id] : [card.id] }
   activeCard = card
   cardAdvancesTurn = advancesTurn
@@ -502,6 +610,7 @@ async function animateTo(index: number, destination: number) {
     return
   }
   for (let square = start + 1; square <= destination; square++) {
+    playStepSound()
     const target = squarePosition(square)
     const landing = new Vector3(target.x + ((index % 5) - 2) * 0.11, 1.25, target.z)
     const from = player.mesh.position.clone()
