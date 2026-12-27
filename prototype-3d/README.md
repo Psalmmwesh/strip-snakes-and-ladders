@@ -11,11 +11,20 @@ npm install
 npm run dev
 ```
 
+For online play, copy `.env.example` to `.env.local` inside `prototype-3d/` and set:
+
+```env
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
+```
+
+Enable Anonymous Sign-Ins in Supabase Authentication. Ensure these SQL scripts have been applied in order: `supabase/online_rooms.sql`, `supabase/gameplay_engine.sql`, `supabase/card_game_system.sql`, and `supabase/3d_online_support.sql`. The last script fixes the off-board rule so a player at Start who rolls 1–5 loses the turn without drawing a card. Never put a service-role key in the browser.
+
 ## Current prototype slice
 
 - Initial 3D fantasy arena with a 100-square numbered board and stone ruin framing.
 - Player-controlled orbit camera and zoom.
-- Two local players with step-by-step hopping movement plus animated snake slides and ladder climbs.
+- Local Couples (2-player) and Group (3+ player) setup, with step-by-step hopping movement plus animated snake slides and ladder climbs.
 - Animated 3D die model with visible pips and face-specific settling. The animation is visual only; this is not yet a real physics simulation.
 - Snakes and ladders use the existing 2D board's jump mapping.
 - Local rules include off-board start requiring a six, six grants another roll, exact-roll finish, and the six-consecutive-non-six Couples clothing penalty.
