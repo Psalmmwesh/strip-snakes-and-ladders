@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm --prefix prototype-3d run dev",
-    "build": "npm --prefix prototype-3d run build",
+    "build": "npm --prefix prototype-3d install --include=dev && npm --prefix prototype-3d run build",
     "preview": "npm --prefix prototype-3d run preview"
   },
   "dependencies": {
