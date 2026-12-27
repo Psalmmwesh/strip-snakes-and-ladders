@@ -383,20 +383,21 @@ async function animateDie(result: number) {
   )
   die.position = new Vector3(8.1, 2.35, 0.2)
 
-  diePhysicsAggregate = new PhysicsAggregate(die, PhysicsShapeType.BOX, {
+  const physicsAggregate = new PhysicsAggregate(die, PhysicsShapeType.BOX, {
     mass: 1,
     friction: 0.58,
     restitution: 0.28,
   }, scene)
+  diePhysicsAggregate = physicsAggregate
 
   const tossSide = Math.random() > 0.5 ? 1 : -1
-  diePhysicsAggregate.body.applyImpulse(
+  physicsAggregate.body.applyImpulse(
     new Vector3(-2.2 * tossSide, 4.6, 1.65 * tossSide),
     die.getAbsolutePosition().add(new Vector3(0.38, 0.12, -0.3)),
   )
 
   await new Promise(resolve => window.setTimeout(resolve, 1420))
-  diePhysicsAggregate.dispose()
+  physicsAggregate.dispose()
   diePhysicsAggregate = null
 
   const settleStart = die.rotation.clone()
