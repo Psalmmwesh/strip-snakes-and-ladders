@@ -496,18 +496,60 @@ addPlayer.addEventListener('click', () => {
   setupDraft.push({ name: `Player ${setupDraft.length + 1}`, category: 'flirty', clothing: 0 })
   renderSetup()
 })
+type AvatarRig = { head: ReturnType<typeof MeshBuilder.CreateSphere>; leftArm: ReturnType<typeof MeshBuilder.CreateCapsule>; rightArm: ReturnType<typeof MeshBuilder.CreateCapsule>; leftLeg: ReturnType<typeof MeshBuilder.CreateCapsule>; rightLeg: ReturnType<typeof MeshBuilder.CreateCapsule> }
+const avatarRigs = new Map<number, AvatarRig>()
+
 function createToken(p: Player, index: number) {
-  const token = MeshBuilder.CreateCapsule(`player-token-${index + 1}`, { height: 0.9, radius: 0.28 }, scene)
+  const token = MeshBuilder.CreateCapsule(`player-token-${index + 1}`, { height: 0.82, radius: 0.25 }, scene)
   token.position = new Vector3(-5.5 + (index % 10) * 0.45, 1.35, 6.1 + Math.floor(index / 10) * 0.5)
   const mat = new PBRMaterial(`player-material-${index + 1}`, scene)
   mat.albedoColor = Color3.FromHexString(playerColors[index % playerColors.length])
-  mat.metallic = 0.08; mat.roughness = 0.42
-  token.material = mat; p.mesh = token
+  mat.metallic = 0.08
+  mat.roughness = 0.42
+  token.material = mat
+  p.mesh = token
+
+  const headMat = new PBRMaterial(`player-head-material-${index + 1}`, scene)
+  headMat.albedoColor = new Color3(0.72, 0.55, 0.4)
+  headMat.roughness = 0.72
+  const head = MeshBuilder.CreateSphere(`player-head-${index + 1}`, { diameter: 0.38, segments: 12 }, scene)
+  head.parent = token
+  head.position = new Vector3(0, 0.55, 0)
+  head.material = headMat
+
+  const makeLimb = (name: string, height: number, radius: number, x: number, y: number) => {
+    const limb = MeshBuilder.CreateCapsule(name, { height, radius, tessellation: 8 }, scene)
+    limb.parent = token
+    limb.position = new Vector3(x, y, 0)
+    limb.material = mat
+    return limb
+  }
+  const leftArm = makeLimb(`player-left-arm-${index + 1}`, 0.54, 0.105, -0.3, 0.02)
+  const rightArm = makeLimb(`player-right-arm-${index + 1}`, 0.54, 0.105, 0.3, 0.02)
+  const leftLeg = makeLimb(`player-left-leg-${index + 1}`, 0.48, 0.12, -0.14, -0.48)
+  const rightLeg = makeLimb(`player-right-leg-${index + 1}`, 0.48, 0.12, 0.14, -0.48)
+  avatarRigs.set(index, { head, leftArm, rightArm, leftLeg, rightLeg })
+}
+
+function poseAvatar(index: number, phase = 0, moving = false) {
+  const rig = avatarRigs.get(index)
+  const body = players[index]?.mesh
+  if (!rig || !body) return
+  const swing = moving ? Math.sin(phase) * 0.62 : 0
+  rig.leftArm.rotation.x = swing
+  rig.rightArm.rotation.x = -swing
+  rig.leftLeg.rotation.x = -swing * 0.72
+  rig.rightLeg.rotation.x = swing * 0.72
+  rig.head.rotation.z = moving ? Math.sin(phase * 0.5) * 0.035 : 0
 }
 document.querySelector('#startGame')!.addEventListener('click', () => {
   readDraft()
   if (setupDraft.length < (modeSelect.value === 'group' ? 3 : 2)) return
-  players.forEach(p => { p.mesh?.material?.dispose(); p.mesh?.dispose() })
+  players.forEach((p, index) => {
+    p.mesh?.material?.dispose()
+    p.mesh?.dispose()
+    avatarRigs.delete(index)
+  })
   mode = modeSelect.value as Mode
   players = setupDraft.map(p => ({ name: p.name, category: p.category, position: 0, mesh: null, streak: 0, clothingRemoved: 0, clothingOrder: shuffle(clothingOptions[p.clothing] || clothingOptions[0]) }))
   players.forEach(createToken)
@@ -566,6 +608,16 @@ const onlineCreateButton = document.querySelector<HTMLButtonElement>('#createOnl
 const onlineJoinButton = document.querySelector<HTMLButtonElement>('#joinOnline')!
 const onlineStartButton = document.querySelector<HTMLButtonElement>('#startOnline')!
 const statusText = document.querySelector<HTMLElement>('#statusText')!
+
+scene.onBeforeRenderObservable.add(() => {
+  const time = performance.now() * 0.001
+  players.forEach((player, index) => {
+    if (!player.mesh || (rolling && index === activePlayer)) return
+    player.mesh.scaling.y = 1 + Math.sin(time * 2.1 + index * 0.8) * 0.018
+    const rig = avatarRigs.get(index)
+    if (rig) rig.head.rotation.y = Math.sin(time * 0.7 + index) * 0.08
+  })
+})
 
 function renderHud() {
   const player = players[activePlayer]
@@ -627,10 +679,12 @@ async function animateTraversal(index: number, fromSquare: number, toSquare: num
         mesh.rotation.z = Math.sin(t * Math.PI * 5) * 0.14
       }
       mesh.position.copyFrom(point)
+      poseAvatar(index, t * Math.PI * 10, true)
       if (t < 1) requestAnimationFrame(tick)
       else {
         mesh.position.copyFrom(finish)
         mesh.rotation.z = 0
+        poseAvatar(index)
         resolve()
       }
     }
@@ -684,7 +738,9 @@ async function animateTo(index: number, destination: number) {
   if (start === 0 && destination === 1) {
     const target = squarePosition(1)
     player.mesh.position = new Vector3(target.x + ((index % 5) - 2) * 0.11, 1.25, target.z)
-    await new Promise(resolve => setTimeout(resolve, 220))
+    player.mesh.scaling.y = 0.88
+    await new Promise(resolve => setTimeout(resolve, 90))
+    player.mesh.scaling.y = 1
     return
   }
   for (let square = start + 1; square <= destination; square++) {
@@ -692,14 +748,24 @@ async function animateTo(index: number, destination: number) {
     const target = squarePosition(square)
     const landing = new Vector3(target.x + ((index % 5) - 2) * 0.11, 1.25, target.z)
     const from = player.mesh.position.clone()
+    const direction = landing.subtract(from)
+    player.mesh.rotation.y = Math.atan2(direction.x, direction.z)
     const began = performance.now()
     await new Promise<void>(resolve => {
       const tick = () => {
-        const t = Math.min(1, (performance.now() - began) / 115)
-        player.mesh!.position = Vector3.Lerp(from, landing, t)
+        const t = Math.min(1, (performance.now() - began) / 145)
+        const eased = t * t * (3 - 2 * t)
+        player.mesh!.position = Vector3.Lerp(from, landing, eased)
         player.mesh!.position.y += Math.sin(t * Math.PI) * 0.34
+        player.mesh!.scaling.y = 1 - Math.sin(t * Math.PI) * 0.09
+        poseAvatar(index, t * Math.PI * 2.4, true)
         if (t < 1) requestAnimationFrame(tick)
-        else resolve()
+        else {
+          player.mesh!.position.copyFrom(landing)
+          player.mesh!.scaling.y = 1
+          poseAvatar(index)
+          resolve()
+        }
       }
       requestAnimationFrame(tick)
     })
