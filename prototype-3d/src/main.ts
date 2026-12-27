@@ -544,38 +544,86 @@ addPlayer.addEventListener('click', () => {
   setupDraft.push({ name: `Player ${setupDraft.length + 1}`, category: 'flirty', clothing: 0 })
   renderSetup()
 })
-type AvatarRig = { head: ReturnType<typeof MeshBuilder.CreateSphere>; leftArm: ReturnType<typeof MeshBuilder.CreateCapsule>; rightArm: ReturnType<typeof MeshBuilder.CreateCapsule>; leftLeg: ReturnType<typeof MeshBuilder.CreateCapsule>; rightLeg: ReturnType<typeof MeshBuilder.CreateCapsule> }
+type AvatarRig = {
+  head: ReturnType<typeof MeshBuilder.CreateSphere>
+  leftArm: ReturnType<typeof MeshBuilder.CreateCapsule>
+  rightArm: ReturnType<typeof MeshBuilder.CreateCapsule>
+  leftLeg: ReturnType<typeof MeshBuilder.CreateCapsule>
+  rightLeg: ReturnType<typeof MeshBuilder.CreateCapsule>
+}
 const avatarRigs = new Map<number, AvatarRig>()
 
 function createToken(p: Player, index: number) {
-  const token = MeshBuilder.CreateCapsule(`player-token-${index + 1}`, { height: 0.82, radius: 0.25 }, scene)
+  // The root remains a lightweight movable body; the attached details give it
+  // a clearer stylized adventurer silhouette without external model assets.
+  const token = MeshBuilder.CreateCapsule(`player-token-${index + 1}`, { height: 0.9, radius: 0.235, tessellation: 12 }, scene)
   token.position = new Vector3(-5.5 + (index % 10) * 0.45, 1.35, 6.1 + Math.floor(index / 10) * 0.5)
   const mat = new PBRMaterial(`player-material-${index + 1}`, scene)
   mat.albedoColor = Color3.FromHexString(playerColors[index % playerColors.length])
-  mat.metallic = 0.08
-  mat.roughness = 0.42
+  mat.metallic = 0.04
+  mat.roughness = 0.68
   token.material = mat
   p.mesh = token
 
-  const headMat = new PBRMaterial(`player-head-material-${index + 1}`, scene)
-  headMat.albedoColor = new Color3(0.72, 0.55, 0.4)
-  headMat.roughness = 0.72
-  const head = MeshBuilder.CreateSphere(`player-head-${index + 1}`, { diameter: 0.38, segments: 12 }, scene)
-  head.parent = token
-  head.position = new Vector3(0, 0.55, 0)
-  head.material = headMat
+  const skin = new PBRMaterial(`player-skin-material-${index + 1}`, scene)
+  skin.albedoColor = index % 2 === 0 ? new Color3(0.55, 0.34, 0.23) : new Color3(0.78, 0.57, 0.42)
+  skin.roughness = 0.82
+  const hair = new PBRMaterial(`player-hair-material-${index + 1}`, scene)
+  hair.albedoColor = index % 2 === 0 ? new Color3(0.075, 0.045, 0.028) : new Color3(0.19, 0.105, 0.055)
+  hair.roughness = 0.9
+  const dark = new StandardMaterial(`player-detail-dark-${index + 1}`, scene)
+  dark.diffuseColor = new Color3(0.055, 0.045, 0.035)
+  const eyeWhite = new StandardMaterial(`player-eye-white-${index + 1}`, scene)
+  eyeWhite.diffuseColor = new Color3(0.94, 0.88, 0.75)
 
-  const makeLimb = (name: string, height: number, radius: number, x: number, y: number) => {
-    const limb = MeshBuilder.CreateCapsule(name, { height, radius, tessellation: 8 }, scene)
+  const attach = <T extends ReturnType<typeof MeshBuilder.CreateSphere>>(mesh: T, position: Vector3, material: ReturnType<typeof PBRMaterial> | StandardMaterial) => {
+    mesh.parent = token
+    mesh.position = position
+    mesh.material = material
+    return mesh
+  }
+  const head = attach(MeshBuilder.CreateSphere(`player-head-${index + 1}`, { diameter: 0.37, segments: 16 }, scene), new Vector3(0, 0.57, 0), skin)
+  const neck = MeshBuilder.CreateCylinder(`player-neck-${index + 1}`, { height: 0.14, diameter: 0.15, tessellation: 10 }, scene)
+  neck.parent = token; neck.position = new Vector3(0, 0.36, 0); neck.material = skin
+
+  // Hair cap and rear hair mass, plus ears, eyes and a small nose.
+  const hairCap = attach(MeshBuilder.CreateSphere(`player-hair-cap-${index + 1}`, { diameter: 0.39, segments: 12 }, scene), new Vector3(0, 0.68, 0), hair)
+  hairCap.scaling = new Vector3(1.02, 0.52, 1.02)
+  const hairBack = attach(MeshBuilder.CreateSphere(`player-hair-back-${index + 1}`, { diameter: 0.31, segments: 10 }, scene), new Vector3(0.045, 0.55, 0), hair)
+  hairBack.scaling = new Vector3(0.75, 0.9, 1)
+  for (const side of [-1, 1]) {
+    const ear = attach(MeshBuilder.CreateSphere(`player-ear-${index + 1}-${side}`, { diameter: 0.095, segments: 8 }, scene), new Vector3(0, 0.56, side * 0.19), skin)
+    ear.scaling = new Vector3(0.72, 1, 0.8)
+    const eye = attach(MeshBuilder.CreateSphere(`player-eye-${index + 1}-${side}`, { diameter: 0.055, segments: 8 }, scene), new Vector3(-0.165, 0.59, side * 0.073), eyeWhite)
+    eye.scaling = new Vector3(0.65, 1, 0.8)
+    const pupil = attach(MeshBuilder.CreateSphere(`player-pupil-${index + 1}-${side}`, { diameter: 0.026, segments: 6 }, scene), new Vector3(-0.19, 0.59, side * 0.073), dark)
+    pupil.scaling = new Vector3(0.55, 1, 0.8)
+  }
+  const nose = attach(MeshBuilder.CreateSphere(`player-nose-${index + 1}`, { diameter: 0.07, segments: 8 }, scene), new Vector3(-0.19, 0.53, 0), skin)
+  nose.scaling = new Vector3(0.75, 0.8, 0.8)
+
+  const makeLimb = (name: string, height: number, radius: number, x: number, y: number, material: PBRMaterial = mat) => {
+    const limb = MeshBuilder.CreateCapsule(name, { height, radius, tessellation: 10 }, scene)
     limb.parent = token
     limb.position = new Vector3(x, y, 0)
-    limb.material = mat
+    limb.material = material
     return limb
   }
-  const leftArm = makeLimb(`player-left-arm-${index + 1}`, 0.54, 0.105, -0.3, 0.02)
-  const rightArm = makeLimb(`player-right-arm-${index + 1}`, 0.54, 0.105, 0.3, 0.02)
-  const leftLeg = makeLimb(`player-left-leg-${index + 1}`, 0.48, 0.12, -0.14, -0.48)
-  const rightLeg = makeLimb(`player-right-leg-${index + 1}`, 0.48, 0.12, 0.14, -0.48)
+  const leftArm = makeLimb(`player-left-arm-${index + 1}`, 0.48, 0.085, -0.29, 0.02)
+  const rightArm = makeLimb(`player-right-arm-${index + 1}`, 0.48, 0.085, 0.29, 0.02)
+  const leftLeg = makeLimb(`player-left-leg-${index + 1}`, 0.43, 0.105, -0.13, -0.48, dark ? mat : mat)
+  const rightLeg = makeLimb(`player-right-leg-${index + 1}`, 0.43, 0.105, 0.13, -0.48, mat)
+
+  for (const side of [-1, 1]) {
+    const hand = attach(MeshBuilder.CreateSphere(`player-hand-${index + 1}-${side}`, { diameter: 0.15, segments: 8 }, scene), new Vector3(-side * 0.29, -0.25, 0), skin)
+    hand.scaling = new Vector3(0.9, 1, 0.9)
+    const shoe = attach(MeshBuilder.CreateBox(`player-shoe-${index + 1}-${side}`, { width: 0.19, height: 0.12, depth: 0.25 }, scene), new Vector3(side * 0.13 - 0.035, -0.69, -0.045), dark)
+    shoe.rotation.y = -0.12
+  }
+  const belt = MeshBuilder.CreateCylinder(`player-belt-${index + 1}`, { height: 0.12, diameter: 0.43, tessellation: 12 }, scene)
+  belt.parent = token; belt.position = new Vector3(0, -0.19, 0); belt.scaling.z = 0.78
+  belt.material = dark
+
   avatarRigs.set(index, { head, leftArm, rightArm, leftLeg, rightLeg })
 }
 
