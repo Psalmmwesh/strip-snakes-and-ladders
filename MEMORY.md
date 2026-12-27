@@ -66,3 +66,5 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Added a Sound On/Off header control; preference is stored locally in the browser. AudioContext is created/resumed only after a user gesture, and all sounds are generated locally without external audio assets or extra dependencies.
 - Responsive header styling added for mobile. Changes committed to main. User confirmed the local build works before this milestone; this audio change has not yet been build-tested or device-tested. User runs builds locally; do not run npm build.
 - Next gameplay polish: real dice physics (not just keyframed rotation), improved player/character animations and environmental assets, followed by two-device online multiplayer verification.
+
+- Follow-up: online clients now play synchronized audio cues when another player rolls or a new card appears. Audio is initialized from create/join gestures so browser autoplay restrictions are respected. This remains untested across devices.
