@@ -26,6 +26,7 @@ Enable Anonymous Sign-Ins in Supabase Authentication. Ensure these SQL scripts h
 - Player-controlled orbit camera and zoom.
 - Local Couples (2-player) and Group (3+ player) setup, with step-by-step hopping movement plus animated snake slides and ladder climbs.
 - Animated 3D die model with visible pips and face-specific settling. The animation is visual only; this is not yet a real physics simulation.
+- Procedural sound effects for dice rolling/landing, player steps, snake slides, ladder climbs, card reveals and game start. A Sound On/Off control remembers the player's choice in the browser; audio begins only after a user gesture.
 - Snakes and ladders use the existing 2D board's jump mapping.
 - Local rules include off-board start requiring a six, six grants another roll, exact-roll finish, and the six-consecutive-non-six Couples clothing penalty.
 - Existing Truth and Dare prompts are reused from the original card library. Flirty, Sexy, Funny and Group decks are selectable; cards cycle without repeats until a deck is exhausted; players can mark Done or Pass.
@@ -36,7 +37,7 @@ Enable Anonymous Sign-Ins in Supabase Authentication. Ensure these SQL scripts h
 
 ## Not yet implemented
 
-This remains an early prototype. True dice physics and sound, detailed character/environment assets, avatar customization, PWA packaging, and a dedicated 3D admin card manager remain outstanding. The online client is committed but is not yet build-tested or verified against the live Supabase project.
+This remains an early prototype. True dice physics, detailed character/environment assets, avatar customization, PWA packaging, and a dedicated 3D admin card manager remain outstanding. The online client is committed but is not yet build-tested or verified against the live Supabase project.
 
 ## Verification status
 
