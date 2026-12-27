@@ -1,6 +1,6 @@
 # After Hours 3D Prototype
 
-This is an isolated Babylon.js prototype. It is deliberately separate from the existing 2D application so the current game remains intact while the 3D experience is developed.
+This is an isolated Babylon.js prototype. It is deliberately separate from the existing 2D application so the current game remains intact while the 3D experience is developed. The 3D app now includes an online-room client that uses the same Supabase room and gameplay RPCs as the 2D app.
 
 ## Run locally
 
@@ -20,7 +20,7 @@ npm run dev
 - Snakes and ladders use the existing 2D board's jump mapping.
 - Local rules include off-board start requiring a six, six grants another roll, exact-roll finish, and the six-consecutive-non-six Couples clothing penalty.
 - Existing Truth and Dare prompts are reused from the original card library. Flirty, Sexy, Funny and Group decks are selectable; cards cycle without repeats until a deck is exhausted; players can mark Done or Pass.
-- The Male/Female punishment decks are still empty in the original project. The prototype does not invent replacement punishment prompts.
+- The Male/Female punishment decks are still empty in the original project. The prototype does not invent replacement punishment prompts.\n- Online room creation/joining uses six-character codes and Supabase anonymous sessions. Realtime room/player updates keep each client synchronized.\n- Online dice results, movement, card draws, card resolution, and turn ownership are delegated to the existing Supabase RPC functions; the browser does not generate authoritative online rolls.\n- Existing players can reconnect by re-entering their room code with the same browser session.
 
 ## Not yet implemented
 
@@ -28,4 +28,4 @@ This is an early local two-player slice, not the complete first milestone. Group
 
 ## Verification status
 
-The project has been committed to GitHub but has not yet been build-tested, browser-tested, deployed, or tested on a Tecno Spark 20. Please run the commands above locally and report any errors before treating it as verified.
+The project has been committed to GitHub. No build, browser, deployment, cross-device multiplayer, reconnect, or Tecno Spark 20 test has been run for this online integration. The user runs builds locally; do not claim this milestone is verified until the user tests it.
