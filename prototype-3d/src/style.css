@@ -75,3 +75,9 @@ button.secondary{background:#26372c;color:#e7d9ba;border:1px solid #7d896b}
 #onlineError{font-size:11px;line-height:1.4;color:#e5b48d;min-height:14px;margin:0}
 .online-note{font-size:9px;color:#aeb8a8}
 @media(max-width:700px){.online-panel{padding:14px;gap:9px}.online-join{grid-template-columns:1fr}.online-join button{width:100%}.online-player{font-size:10px}.online-player small{font-size:8px}.room-code-line strong{font-size:16px}}
+
+.topbar{flex-wrap:wrap}
+.topbar button{width:auto;white-space:nowrap;padding:9px 11px;font-size:9px}
+.topbar .status{flex:1;min-width:105px}
+.sound-toggle[aria-pressed="false"]{opacity:.72;background:#1b2921}
+@media(max-width:700px){.topbar{gap:7px}.topbar button{padding:8px 9px;font-size:8px}.topbar .status{order:3;flex-basis:100%}}
