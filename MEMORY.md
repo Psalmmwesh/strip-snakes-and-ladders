@@ -109,3 +109,12 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - The former React 2D app in root `src/` is intentionally retained, not deleted. It contains valuable work including the admin card manager, card library/data and Supabase UI/helpers; review and migrate useful systems into 3D before considering removal.
 - Root README updated with main-game run instructions. No code or data from the former app was deleted. Do not run `npm run build`; user runs builds locally.
 - New requested rules to implement: after every player has completed one turn in a round (extra six rolls remain part of the same turn), player(s) in last place receive an automatic random Truth or Dare; when a player wins, every non-winning player receives a Dare. These rules need consistent local and online implementation and must preserve the existing pass controls/card deck exhaustion behavior.
+
+
+## Netlify deployment repair (2026-12-27)
+
+- Netlify log showed root `npm run build` delegated to nested `prototype-3d` without installing nested dependencies; `@babylonjs/core`, `@babylonjs/havok` and Havok plugin import failed. Confirmed both packages already exist in `prototype-3d/package.json`.
+- Updated root `package.json` build script to run `npm --prefix prototype-3d install --include=dev && npm --prefix prototype-3d run build`.
+- Added `netlify.toml` with root build command `npm run build`, publish directory `prototype-3d/dist`, Node 22.
+- Fixed TypeScript control-flow narrowing of `onlineSnapshot` in `enterOnlineRoom` using a typed getter and local snapshot after awaiting refresh.
+- User should keep Netlify Base directory at repository root and retain `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` environment variables. No build was run by assistant.
