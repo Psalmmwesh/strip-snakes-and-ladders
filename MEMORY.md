@@ -101,3 +101,11 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - User reviewed the screenshot and said the game works but the characters look blunt. Updated procedural avatars with a more human silhouette and extra low-cost details: skin-tone head/neck/hands, hair cap and rear hair, visible eyes/pupils, ears, nose, belt and shoes; slightly refined body and limb proportions.
 - Existing movement animation rig is retained. Avatars remain procedural primitive-based stylized placeholders, not realistic imported skeletal models. No external model assets added.
 - Committed to GitHub `main`. Not build/browser tested; user runs builds locally, do not run `npm run build`. User needs to review the look in browser and on Tecno Spark 20.
+
+
+## 3D game promoted to primary app (2026-12-27)
+
+- The Babylon.js project in `prototype-3d/` is now the primary After Hours game. Root `package.json` scripts delegate `dev`, `build`, and `preview` to that project.
+- The former React 2D app in root `src/` is intentionally retained, not deleted. It contains valuable work including the admin card manager, card library/data and Supabase UI/helpers; review and migrate useful systems into 3D before considering removal.
+- Root README updated with main-game run instructions. No code or data from the former app was deleted. Do not run `npm run build`; user runs builds locally.
+- New requested rules to implement: after every player has completed one turn in a round (extra six rolls remain part of the same turn), player(s) in last place receive an automatic random Truth or Dare; when a player wins, every non-winning player receives a Dare. These rules need consistent local and online implementation and must preserve the existing pass controls/card deck exhaustion behavior.
