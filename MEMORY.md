@@ -42,3 +42,15 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 
 ## Online integration prerequisite
 - User confirmed running the latest `supabase/card_game_system.sql` in the Supabase SQL Editor. This is user-reported, not independently verified. The earlier `supabase/gameplay_engine.sql` prerequisite remains unconfirmed. 3D online integration has not yet been implemented.
+
+
+## 3D online multiplayer integration progress (2026-12-27)
+
+- Added the Supabase JavaScript client to the isolated `prototype-3d/` project, including Vite environment typing, `.env.example`, persistent anonymous sessions, and a room/gameplay service module.
+- Added an Online Play lobby to the 3D prototype: create or join a six-character room, select Couples/Group mode, player category and card deck, view the live player list, and let the host start once the player count is valid.
+- Connected the 3D game loop to the existing server-authoritative RPCs: `start_game`, `roll_game_turn`, `draw_game_card`, and `resolve_game_card`. Online dice results come from Supabase; clients animate the server result and synchronize room/player changes through Realtime.
+- Online turn ownership is enforced by the server; non-active clients see the current state but cannot roll, draw, or resolve cards. Existing browser sessions can rejoin by entering the same room code, subject to the installed SQL reconnect function.
+- Online on-board non-six rolls request the configured punishment flow; Couples uses the existing punishment deck (currently empty) and Group mode maps punishment to the player's configured Dare category. Off-board non-sixes depend on the `3d_online_support.sql` correction so they end the turn without drawing a card.
+- Required environment: `prototype-3d/.env.local` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`; enable Anonymous Sign-Ins. Never use a service-role key in the client.
+- The SQL support file `3d_online_support.sql` was supplied earlier, but there is no confirmed user report that it has been applied. Apply it after `online_rooms.sql`, `gameplay_engine.sql`, and `card_game_system.sql` if it has not already been run.
+- Code committed to GitHub `main`; no build, browser test, cross-device multiplayer test, reconnect test, or Tecno Spark 20 performance test has been run. User preference remains: do not run `npm run build`; user runs builds locally.
