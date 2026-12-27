@@ -34,3 +34,11 @@ See [Supabase setup](./supabase/README.md). The SQL scripts and existing card li
 ## Safety
 
 After Hours is intended for consenting adults. Any participant can pass a prompt without pressure. Do not share private or intimate content without explicit consent.
+
+
+## Netlify deployment
+
+- Root `npm run build` now installs the nested `prototype-3d/` dependencies (including Babylon.js and Havok) before running its TypeScript/Vite build.
+- Root `netlify.toml` sets the build command to `npm run build` and publishes `prototype-3d/dist`, not the unused root `dist` directory.
+- Set Netlify Base directory to the repository root (blank or `.`) so the root config and scripts are used. Ensure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are configured in Netlify.
+- No lockfile currently exists in the repository; nested npm install resolves and installs dependencies during each deploy. A generated package-lock should be committed in a later dependency-locking pass if the user can provide it.
