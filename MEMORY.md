@@ -87,3 +87,10 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Added subtle idle body breathing and head movement, arm/leg swing during square-to-square movement, a small landing squash/bounce, and animated poses during snake slides and ladder climbs.
 - This is an inexpensive placeholder rig made from primitives, not a realistic imported character model or skeletal animation asset. Detailed realistic character assets, customization, and environmental polish remain future work.
 - Code committed to GitHub `main` as `d411a747124df0ff4d8bd5eb97675920bd934f18`; README updated in a separate commit. No build or browser test has been run for this character update. User runs builds locally; do not run `npm run build`.
+
+
+## 3D arena environment polish (2026-12-27)
+
+- Added subtle exponential distance fog for atmospheric depth.
+- Added four low-poly stone ruin pillars around the board and four bronze braziers with emissive procedural flame flicker. The flame effect uses a small number of primitive meshes and no additional dynamic lights or external assets to limit mobile GPU cost.
+- Committed to GitHub `main`. User confirmed the procedural humanoid character update works; the arena environment polish has not yet been build- or browser-tested. Do not run `npm run build`; user runs builds locally. Tecno Spark 20 performance remains to be checked.
