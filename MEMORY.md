@@ -59,3 +59,10 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Added host-only replay for finished online rooms and restored host status when reconnecting with the same anonymous browser session.
 
 - Follow-up online UI refinements: active-turn-only roll/card controls, remote player token synchronization, card/pass feedback, room-code lobby visibility, host reconnect handling, and host-only replay after a finished round. These changes remain unverified by a build or live multi-device test.
+
+## 3D gameplay audio milestone (2026-12-27)
+
+- Added lightweight procedural Web Audio sound effects to the isolated 3D prototype: dice rattle and landing thump, movement footsteps, snake slide, ladder climb, card reveal, and game-start cue.
+- Added a Sound On/Off header control; preference is stored locally in the browser. AudioContext is created/resumed only after a user gesture, and all sounds are generated locally without external audio assets or extra dependencies.
+- Responsive header styling added for mobile. Changes committed to main. User confirmed the local build works before this milestone; this audio change has not yet been build-tested or device-tested. User runs builds locally; do not run npm build.
+- Next gameplay polish: real dice physics (not just keyframed rotation), improved player/character animations and environmental assets, followed by two-device online multiplayer verification.
