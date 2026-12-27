@@ -54,3 +54,24 @@ button.secondary{background:#26372c;color:#e7d9ba;border:1px solid #7d896b}
 #setupPlayers{margin-top:12px}
 .setup-panel button{margin:5px 4px 0 0}
 #setupError{font-size:12px}
+
+.setup-overlay[hidden],#onlineLobby[hidden],#startOnline[hidden]{display:none}
+.online-panel{display:grid;gap:11px}
+.online-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.online-heading h2{margin:3px 0 0}
+.online-close{width:auto;padding:8px 12px}
+.online-panel label{display:grid;gap:5px}
+.online-panel input,.online-panel select{width:100%;background:#101a15;color:#eee5d1;border:1px solid #65715d;border-radius:6px;padding:10px;font:600 12px Manrope,sans-serif}
+.online-join{display:grid;grid-template-columns:1fr auto;align-items:end;gap:9px;border-top:1px solid #65715d;padding-top:12px}
+.online-join button{width:auto;min-width:110px}
+.room-code-line{display:flex;align-items:center;gap:10px;background:#101a15;border:1px solid #65715d;border-radius:8px;padding:10px;font-size:10px;letter-spacing:.12em}
+.room-code-line strong{font-size:19px;letter-spacing:.18em;color:#e6d2a5}
+.room-code-line button{width:auto;margin-left:auto;padding:8px 12px}
+#onlinePlayerList{display:grid;gap:7px}
+.online-player{display:flex;align-items:center;gap:9px;background:#101a15;border-radius:7px;padding:9px;font-size:12px}
+.online-player strong{font-size:12px}
+.online-player small{margin-left:auto;color:#b8c2b4;font-size:9px;letter-spacing:.08em}
+#onlineRoomInfo{font-size:11px;color:#c4cbbb;margin:0}
+#onlineError{font-size:11px;line-height:1.4;color:#e5b48d;min-height:14px;margin:0}
+.online-note{font-size:9px;color:#aeb8a8}
+@media(max-width:700px){.online-panel{padding:14px;gap:9px}.online-join{grid-template-columns:1fr}.online-join button{width:100%}.online-player{font-size:10px}.online-player small{font-size:8px}.room-code-line strong{font-size:16px}}
