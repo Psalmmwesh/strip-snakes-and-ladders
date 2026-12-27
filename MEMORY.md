@@ -94,3 +94,10 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Added subtle exponential distance fog for atmospheric depth.
 - Added four low-poly stone ruin pillars around the board and four bronze braziers with emissive procedural flame flicker. The flame effect uses a small number of primitive meshes and no additional dynamic lights or external assets to limit mobile GPU cost.
 - Committed to GitHub `main`. User confirmed the procedural humanoid character update works; the arena environment polish has not yet been build- or browser-tested. Do not run `npm run build`; user runs builds locally. Tecno Spark 20 performance remains to be checked.
+
+
+## Stylized player avatar detail pass (2026-12-27)
+
+- User reviewed the screenshot and said the game works but the characters look blunt. Updated procedural avatars with a more human silhouette and extra low-cost details: skin-tone head/neck/hands, hair cap and rear hair, visible eyes/pupils, ears, nose, belt and shoes; slightly refined body and limb proportions.
+- Existing movement animation rig is retained. Avatars remain procedural primitive-based stylized placeholders, not realistic imported skeletal models. No external model assets added.
+- Committed to GitHub `main`. Not build/browser tested; user runs builds locally, do not run `npm run build`. User needs to review the look in browser and on Tecno Spark 20.
