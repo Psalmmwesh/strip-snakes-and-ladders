@@ -68,3 +68,13 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Next gameplay polish: real dice physics (not just keyframed rotation), improved player/character animations and environmental assets, followed by two-device online multiplayer verification.
 
 - Follow-up: online clients now play synchronized audio cues when another player rolls or a new card appears. Audio is initialized from create/join gestures so browser autoplay restrictions are respected. This remains untested across devices.
+
+
+## 3D Havok dice physics milestone (2026-12-27)
+
+- Replaced the preset dice spin animation with Babylon Physics V2 using the Havok WebAssembly runtime (`@babylonjs/havok`).
+- The arena floor is a static collision surface; the die receives gravity, an off-centre impulse, angular motion, floor impact, bounce, and friction. The die physics body is created only for a roll and disposed afterward to keep the active physics workload minimal.
+- The local game result or Supabase server result remains authoritative. After the physical tumble, the die receives a short final settle to display the correct face, so clients cannot change the online result by rolling locally.
+- A visual animation fallback remains if Havok/WASM initialization fails. The first roll waits for the one-time physics initialization.
+- Added `@babylonjs/havok` dependency and updated the 3D README. Code committed to main. This update has not been build-tested or browser/device-tested; user runs builds locally and does not want `npm run build` run by the assistant.
+- Next: user should install the new dependency with `npm install` in `prototype-3d`, run their local build/browser check, then test die settling and frame rate on the Tecno Spark 20. Follow with character animation/environment polish and two-device online verification.
