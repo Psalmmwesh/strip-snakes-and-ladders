@@ -57,3 +57,5 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 
 - Added the exact off-board turn correction as `supabase/3d_online_support.sql` so it is versioned in the repository. It must be applied after the three existing online/gameplay/card SQL scripts if not already applied. There is still no user confirmation that this correction has been run in Supabase.
 - Added host-only replay for finished online rooms and restored host status when reconnecting with the same anonymous browser session.
+
+- Follow-up online UI refinements: active-turn-only roll/card controls, remote player token synchronization, card/pass feedback, room-code lobby visibility, host reconnect handling, and host-only replay after a finished round. These changes remain unverified by a build or live multi-device test.
