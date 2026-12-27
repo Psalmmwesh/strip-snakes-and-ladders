@@ -7,7 +7,7 @@ import { ensureAnonymousSession } from './lib/supabase'
 import {
   createOnlineRoom, joinOnlineRoom, loadOnlineRoom, subscribeOnlineRoom,
   startOnlineGame, rollOnlineTurn, drawOnlineCard, resolveOnlineCard,
-  resetOnlineGame, removeOnlineChannel,
+  removeOnlineChannel,
   type OnlineMode, type OnlineCategory, type OnlineSnapshot,
 } from './lib/online'
 import './style.css'
@@ -49,7 +49,7 @@ root.innerHTML = `
     </section>
     <div class="camera-hint">DRAG TO ORBIT · SCROLL TO ZOOM</div>
   </main>
-  <div class="setup-overlay" id="setupOverlay"><section class="setup-panel"><h2>Set up local game</h2><label>Mode <select id="modeSelect"><option value="couples">Couples · 2 players</option><option value="group">Group · 3+ players</option></select></label><div id="setupPlayers"></div><button id="addPlayer" class="secondary">ADD PLAYER</button><button id="startGame">START LOCAL GAME</button><p id="setupError" aria-live="polite"></p></section></div>
+  <div class="setup-overlay" id="setupOverlay"><section class="setup-panel"><h2>Set up local game</h2><label>Mode <select id="modeSelect"><option value="couples">Couples · 2 players</option><option value="group">Group · 3+ players</option></select></label><div id="setupPlayers"></div><button id="addPlayer" class="secondary">ADD PLAYER</button><button id="onlineFromSetup" class="secondary">PLAY ONLINE WITH FRIENDS</button><button id="startGame">START LOCAL GAME</button><p id="setupError" aria-live="polite"></p></section></div>
   <div class="setup-overlay" id="onlineOverlay" hidden><section class="setup-panel online-panel"><div class="online-heading"><div><span class="eyebrow">PLAY TOGETHER, ANYWHERE</span><h2>Online multiplayer</h2></div><button id="closeOnline" class="secondary online-close">CLOSE</button></div>
     <label>Your display name <input id="onlineName" maxlength="20" value="Player 1"></label>
     <label>Game mode <select id="onlineMode"><option value="couples">Couples · 2 players</option><option value="group">Group · 3+ players</option></select></label>
@@ -395,9 +395,12 @@ function renderHud() {
     row.append(swatch, name, score); playersPanel.appendChild(row)
   })
   ;(document.querySelector('#setupButton') as HTMLButtonElement).disabled = rolling || Boolean(activeCard)
-  rollButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy
-  truthButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy
-  dareButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy
+  const onlineTurnBlocked = Boolean(onlineRoomId && players[activePlayer]?.userId !== onlineUserId)
+  rollButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy || onlineTurnBlocked
+  truthButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy || onlineTurnBlocked
+  dareButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy || onlineTurnBlocked
+  doneCard.disabled = Boolean(onlineRoomId && players[activePlayer]?.userId !== onlineUserId)
+  passCard.disabled = Boolean(onlineRoomId && players[activePlayer]?.userId !== onlineUserId)
 }
 
 function moveToken(index: number) {
@@ -666,7 +669,14 @@ async function refreshOnlineRoom() {
   if (!onlineRoomId) return
   const snapshot = await loadOnlineRoom(onlineRoomId)
   onlineSnapshot = snapshot
-  const oldPlayers = new Map(players.filter(p => p.id).map(p => [p.id!, p]))
+  const memberIds = new Set(snapshot.players.map(member => member.id))
+  players.filter(player => !player.id || !memberIds.has(player.id)).forEach(player => {
+    player.mesh?.dispose()
+    player.mesh = null
+  })
+  const oldPlayers = new Map<string, Player & { category: DeckCategory }>(
+    players.filter((p): p is Player & { category: DeckCategory } => Boolean(p.id)).map(p => [p.id!, p] as const),
+  )
   players = snapshot.players.map((member, index) => {
     const existing = oldPlayers.get(member.id)
     const player: Player & { category: DeckCategory } = existing ?? {
@@ -709,6 +719,7 @@ async function refreshOnlineRoom() {
   } else {
     statusText.textContent = `ROOM · ${snapshot.room.code}`
     renderOnlineLobby()
+    if (snapshot.room.status === 'waiting') onlineOverlay.hidden = false
   }
   renderHud()
 }
@@ -865,6 +876,11 @@ async function leaveOnlineRoom() {
   finished = false
 }
 
+document.querySelector('#onlineFromSetup')!.addEventListener('click', () => {
+  setupOverlay.hidden = true
+  onlineOverlay.hidden = false
+  onlineError.textContent = ''
+})
 document.querySelector('#onlineButton')!.addEventListener('click', () => {
   onlineOverlay.hidden = false
   onlineError.textContent = ''
