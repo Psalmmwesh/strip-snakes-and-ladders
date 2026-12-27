@@ -6,7 +6,7 @@ import { initialCards } from './data/cards'
 import { ensureAnonymousSession } from './lib/supabase'
 import {
   createOnlineRoom, joinOnlineRoom, loadOnlineRoom, subscribeOnlineRoom,
-  startOnlineGame, rollOnlineTurn, drawOnlineCard, resolveOnlineCard,
+  startOnlineGame, rollOnlineTurn, drawOnlineCard, resolveOnlineCard, resetOnlineGame,
   removeOnlineChannel,
   type OnlineMode, type OnlineCategory, type OnlineSnapshot,
 } from './lib/online'
@@ -32,7 +32,7 @@ root.innerHTML = `
       <div class="players" id="players"></div>
       <div class="action-card">
         <div class="dice-face" id="diceFace">⚄</div>
-        <button id="rollButton">ROLL DICE</button>
+        <button id="rollButton">ROLL DICE</button><button id="restartOnline" class="secondary" hidden>PLAY ANOTHER ROUND</button>
         <p id="message" aria-live="polite">Welcome to the arena. Roll a six to begin.</p>
       </div>
       <div class="card-tools">
@@ -60,7 +60,7 @@ root.innerHTML = `
     <div id="onlineLobby" hidden><div class="room-code-line">ROOM CODE <strong id="onlineRoomCode"></strong><button id="copyOnlineCode" class="secondary">COPY</button></div><p id="onlineRoomInfo"></p><div id="onlinePlayerList"></div><button id="startOnline" disabled>START ONLINE GAME</button></div>
     <p id="onlineError" aria-live="polite"></p><small class="online-note">18+ only · Private invite code · Any card can be passed · Consent first</small>
   </section></div>
-  <footer><span>100 SQUARES · SNAKES & LADDERS</span><span>TRUTH & DARE · LOCAL PLAY</span></footer>
+  <footer><span>100 SQUARES · SNAKES & LADDERS</span><span>TRUTH & DARE · LOCAL & ONLINE PLAY</span></footer>
 `
 
 const canvas = document.querySelector<HTMLCanvasElement>('#renderCanvas')!
@@ -342,6 +342,7 @@ const message = document.querySelector<HTMLElement>('#message')!
 const diceFace = document.querySelector<HTMLElement>('#diceFace')!
 const playersPanel = document.querySelector<HTMLElement>('#players')!
 const rollButton = document.querySelector<HTMLButtonElement>('#rollButton')!
+const restartOnlineButton = document.querySelector<HTMLButtonElement>('#restartOnline')!
 const truthButton = document.querySelector<HTMLButtonElement>('#truthButton')!
 const dareButton = document.querySelector<HTMLButtonElement>('#dareButton')!
 const deckCategory = document.querySelector<HTMLSelectElement>('#deckCategory')!
@@ -399,6 +400,9 @@ function renderHud() {
   rollButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy || onlineTurnBlocked
   truthButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy || onlineTurnBlocked
   dareButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy || onlineTurnBlocked
+  restartOnlineButton.hidden = !(onlineRoomId && finished && onlineIsHost)
+  restartOnlineButton.disabled = onlineBusy
+  ;(document.querySelector('#onlineButton') as HTMLButtonElement).disabled = Boolean(onlineRoomId && onlineSnapshot?.room.status === 'playing')
   doneCard.disabled = Boolean(onlineRoomId && players[activePlayer]?.userId !== onlineUserId)
   passCard.disabled = Boolean(onlineRoomId && players[activePlayer]?.userId !== onlineUserId)
 }
@@ -779,6 +783,18 @@ async function joinOnline() {
   } finally { setOnlineBusy(false) }
 }
 
+async function restartOnline() {
+  if (!onlineRoomId || !onlineIsHost || !finished || onlineBusy) return
+  setOnlineBusy(true)
+  try {
+    await resetOnlineGame(onlineRoomId)
+    await refreshOnlineRoom()
+    message.textContent = 'The room is ready for another round.'
+  } catch (error) {
+    message.textContent = error instanceof Error ? error.message : 'Could not restart the online game.'
+  } finally { setOnlineBusy(false) }
+}
+
 async function startOnline() {
   if (!onlineRoomId || !onlineIsHost || onlineBusy) return
   setOnlineBusy(true)
@@ -893,6 +909,7 @@ document.querySelector('#setupButton')!.addEventListener('click', () => {
 onlineCreateButton.addEventListener('click', () => void createOnline())
 onlineJoinButton.addEventListener('click', () => void joinOnline())
 onlineStartButton.addEventListener('click', () => void startOnline())
+restartOnlineButton.addEventListener('click', () => void restartOnline())
 document.querySelector('#copyOnlineCode')!.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(onlineRoomCode); onlineError.textContent = 'Room code copied.' }
   catch { onlineError.textContent = `Share this code: ${onlineRoomCode}` }
