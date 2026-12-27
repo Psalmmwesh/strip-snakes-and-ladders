@@ -39,3 +39,6 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 
 ## User gameplay feedback
 - User reports the game is playing nicely. This is positive user feedback on the current local 3D prototype; specific modes, devices and individual features were not separately confirmed. No independent build, online multiplayer, deployment or device performance verification is implied.
+
+## Online integration prerequisite
+- User confirmed running the latest `supabase/card_game_system.sql` in the Supabase SQL Editor. This is user-reported, not independently verified. The earlier `supabase/gameplay_engine.sql` prerequisite remains unconfirmed. 3D online integration has not yet been implemented.
