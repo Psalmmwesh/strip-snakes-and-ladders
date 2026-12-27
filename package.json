@@ -1,12 +1,12 @@
 {
-  "name": "strip-snakes-and-ladders",
+  "name": "after-hours",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "dev": "npm --prefix prototype-3d run dev",
+    "build": "npm --prefix prototype-3d run build",
+    "preview": "npm --prefix prototype-3d run preview"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.89.0",
