@@ -30,3 +30,9 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Added animated character traversal for snake slides and ladder climbs.
 - Confirmed the copied 3D prototype card library contains 318 entries: 176 Truths and 142 Dares, with no punishment cards. This matches the currently available original library; it does not mean the empty Male/Female punishment decks have been populated.
 - Updated `prototype-3d/README.md` to describe current scope and explicitly state the verification limitations.
+
+## Local setup prototype update
+- Added local Couples (2 players) and Group (3+ players) setup, player names and per-player Group Dare category selection.
+- Group non-six rolls after entering the board draw a Dare from the selected category; resolving or passing it advances the turn. Manual draws do not advance turns. Empty decks are reported rather than invented.
+- Group mode has no clothing penalties; Couples clothing decks remain unpopulated. Off-board non-sixes do not draw cards.
+- This is local prototype work only. No build, browser test, online integration or device performance test has been run or confirmed.
