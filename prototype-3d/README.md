@@ -50,3 +50,10 @@ The project has been committed to GitHub. The user reports that the Havok depend
 - Added four low-poly stone ruin pillars and four bronze braziers with lightweight procedural flame flicker.
 - The flames use emissive geometry and no extra dynamic lights or external textures to keep the effect inexpensive on mobile GPUs.
 - This is a first environment-art pass; it has not been build- or device-tested. User runs builds locally; do not run `npm run build`.
+
+
+### Stylized avatar detail pass
+
+- Improved procedural player tokens with a clearer humanoid silhouette: slightly refined proportions, skin-tone neck/head/hands, hair cap and rear hair mass, visible eyes/pupils, ears, nose, belt and shoes.
+- Kept the avatars built from low-cost Babylon primitive meshes; no external model downloads or texture packs. Existing movement rig and animation hooks remain in place.
+- This is a stylized placeholder pass, not a realistic rigged character asset. It has not been build- or browser-tested; user runs builds locally and no `npm run build` should be run by the assistant.
