@@ -54,3 +54,6 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Required environment: `prototype-3d/.env.local` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`; enable Anonymous Sign-Ins. Never use a service-role key in the client.
 - The SQL support file `3d_online_support.sql` was supplied earlier, but there is no confirmed user report that it has been applied. Apply it after `online_rooms.sql`, `gameplay_engine.sql`, and `card_game_system.sql` if it has not already been run.
 - Code committed to GitHub `main`; no build, browser test, cross-device multiplayer test, reconnect test, or Tecno Spark 20 performance test has been run. User preference remains: do not run `npm run build`; user runs builds locally.
+
+- Added the exact off-board turn correction as `supabase/3d_online_support.sql` so it is versioned in the repository. It must be applied after the three existing online/gameplay/card SQL scripts if not already applied. There is still no user confirmation that this correction has been run in Supabase.
+- Added host-only replay for finished online rooms and restored host status when reconnecting with the same anonymous browser session.
