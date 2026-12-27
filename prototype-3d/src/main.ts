@@ -394,7 +394,7 @@ function renderHud() {
     const score = document.createElement('b'); score.textContent = p.position === 0 ? 'START' : p.position + '/100'
     row.append(swatch, name, score); playersPanel.appendChild(row)
   })
-  ;(document.querySelector('#setupButton') as HTMLButtonElement).disabled = rolling || Boolean(activeCard)
+  ;(document.querySelector('#setupButton') as HTMLButtonElement).disabled = rolling || onlineBusy || Boolean(activeCard) || Boolean(onlineActiveCard)
   const onlineTurnBlocked = Boolean(onlineRoomId && players[activePlayer]?.userId !== onlineUserId)
   rollButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy || onlineTurnBlocked
   truthButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy || onlineTurnBlocked
@@ -671,6 +671,7 @@ async function refreshOnlineRoom() {
   onlineSnapshot = snapshot
   const memberIds = new Set(snapshot.players.map(member => member.id))
   players.filter(player => !player.id || !memberIds.has(player.id)).forEach(player => {
+    player.mesh?.material?.dispose()
     player.mesh?.dispose()
     player.mesh = null
   })
@@ -693,9 +694,9 @@ async function refreshOnlineRoom() {
     player.category = member.deck_category
     player.clothingCategory = member.clothing_category
     if (!player.mesh && snapshot.room.status === 'playing') createToken(player, index)
-    moveToken(index)
     return player
   })
+  players.forEach((_player, index) => moveToken(index))
   mode = snapshot.room.mode
   onlineActiveCard = snapshot.room.game_state?.active_card &&
     snapshot.room.game_state.active_card !== null ? snapshot.room.game_state.active_card : null
@@ -870,7 +871,7 @@ async function leaveOnlineRoom() {
   onlineSnapshot = null
   onlineActiveCard = null
   onlineIsHost = false
-  players.forEach(player => { player.mesh?.dispose(); player.mesh = null })
+  players.forEach(player => { player.mesh?.material?.dispose(); player.mesh?.dispose(); player.mesh = null })
   players = []
   statusText.textContent = 'LOCAL PROTOTYPE'
   finished = false
@@ -885,7 +886,7 @@ document.querySelector('#onlineButton')!.addEventListener('click', () => {
   onlineOverlay.hidden = false
   onlineError.textContent = ''
 })
-document.querySelector('#closeOnline')!.addEventListener('click', () => { onlineOverlay.hidden = true })
+document.querySelector('#closeOnline')!.addEventListener('click', () => { onlineOverlay.hidden = true; if (!onlineRoomId && !players.length) setupOverlay.hidden = false })
 document.querySelector('#setupButton')!.addEventListener('click', () => {
   if (onlineRoomId) void leaveOnlineRoom()
 })
