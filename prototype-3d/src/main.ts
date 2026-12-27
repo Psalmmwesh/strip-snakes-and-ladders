@@ -1093,6 +1093,12 @@ async function refreshOnlineRoom() {
   renderHud()
 }
 
+
+function getOnlineSnapshot(): OnlineSnapshot | null {
+  // TypeScript cannot infer assignments made inside refreshOnlineRoom().
+  return onlineSnapshot as OnlineSnapshot | null
+}
+
 async function enterOnlineRoom(roomId: string, isHost: boolean) {
   onlineRoomId = roomId
   onlineIsHost = isHost
@@ -1100,15 +1106,16 @@ async function enterOnlineRoom(roomId: string, isHost: boolean) {
   onlineError.textContent = ''
   if (onlineChannel) await removeOnlineChannel(onlineChannel)
   await refreshOnlineRoom()
-  onlineIsHost = isHost || onlineSnapshot?.room.host_id === onlineUserId
-  if (onlineSnapshot?.room.status === 'waiting') renderOnlineLobby()
+  const currentSnapshot = getOnlineSnapshot()
+  onlineIsHost = isHost || currentSnapshot?.room.host_id === onlineUserId
+  if (currentSnapshot?.room.status === 'waiting') renderOnlineLobby()
   renderHud()
   onlineChannel = subscribeOnlineRoom(roomId, () => {
     if (!rolling && !onlineBusy) void refreshOnlineRoom().catch(error => {
       onlineError.textContent = error instanceof Error ? error.message : 'Could not refresh the room.'
     })
   })
-  if (onlineSnapshot?.room.status === 'waiting') onlineOverlay.hidden = false
+  if (getOnlineSnapshot()?.room.status === 'waiting') onlineOverlay.hidden = false
 }
 
 async function createOnline() {
