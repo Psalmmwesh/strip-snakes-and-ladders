@@ -78,3 +78,12 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - A visual animation fallback remains if Havok/WASM initialization fails. The first roll waits for the one-time physics initialization.
 - Added `@babylonjs/havok` dependency and updated the 3D README. Code committed to main. This update has not been build-tested or browser/device-tested; user runs builds locally and does not want `npm run build` run by the assistant.
 - Next: user should install the new dependency with `npm install` in `prototype-3d`, run their local build/browser check, then test die settling and frame rate on the Tecno Spark 20. Follow with character animation/environment polish and two-device online verification.
+
+
+## Procedural character animation milestone (2026-12-27)
+
+- After the user resolved the local `@babylonjs/havok` dependency installation issue, added the first procedural humanoid character pass to `prototype-3d/src/main.ts`.
+- Each player token now has a head, torso, arms and legs built from lightweight Babylon primitive meshes, using the existing player color palette.
+- Added subtle idle body breathing and head movement, arm/leg swing during square-to-square movement, a small landing squash/bounce, and animated poses during snake slides and ladder climbs.
+- This is an inexpensive placeholder rig made from primitives, not a realistic imported character model or skeletal animation asset. Detailed realistic character assets, customization, and environmental polish remain future work.
+- Code committed to GitHub `main` as `d411a747124df0ff4d8bd5eb97675920bd934f18`; README updated in a separate commit. No build or browser test has been run for this character update. User runs builds locally; do not run `npm run build`.
