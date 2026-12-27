@@ -631,7 +631,7 @@ function setOnlineBusy(busy: boolean) {
   onlineJoinButton.disabled = busy
   onlineStartButton.disabled = busy || !onlineIsHost || !onlineSnapshot ||
     onlineSnapshot.players.length < (onlineSnapshot.room.mode === 'couples' ? 2 : 3)
-  renderHud()
+  if (players.length) renderHud()
 }
 
 function renderOnlineLobby() {
@@ -720,6 +720,8 @@ async function enterOnlineRoom(roomId: string, isHost: boolean) {
   onlineError.textContent = ''
   if (onlineChannel) await removeOnlineChannel(onlineChannel)
   await refreshOnlineRoom()
+  onlineIsHost = isHost || onlineSnapshot?.room.host_id === onlineUserId
+  if (onlineSnapshot?.room.status === 'waiting') renderOnlineLobby()
   onlineChannel = subscribeOnlineRoom(roomId, () => {
     if (!rolling && !onlineBusy) void refreshOnlineRoom().catch(error => {
       onlineError.textContent = error instanceof Error ? error.message : 'Could not refresh the room.'
