@@ -118,3 +118,10 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Added `netlify.toml` with root build command `npm run build`, publish directory `prototype-3d/dist`, Node 22.
 - Fixed TypeScript control-flow narrowing of `onlineSnapshot` in `enterOnlineRoom` using a typed getter and local snapshot after awaiting refresh.
 - User should keep Netlify Base directory at repository root and retain `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` environment variables. No build was run by assistant.
+
+
+## Netlify canvas context typing fix (2026-12-27)
+
+- Latest Netlify build successfully installed the nested Babylon.js dependencies, but TypeScript then rejected `textAlign` and `textBaseline` on Babylon's `ICanvasRenderingContext` returned by `DynamicTexture.getContext()`.
+- Updated the two text alignment assignments in `prototype-3d/src/main.ts` to cast the context through `unknown` to the browser's `CanvasRenderingContext2D` at those property accesses. Rendering behavior is unchanged; this only supplies the correct DOM canvas type to TypeScript.
+- Committed the targeted fix to GitHub `main`. No build or deployment was run by the assistant; user should trigger a fresh Netlify deploy and share any remaining errors.
