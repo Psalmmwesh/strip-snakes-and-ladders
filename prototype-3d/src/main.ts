@@ -780,7 +780,18 @@ function renderOnlineLobby() {
 
 async function refreshOnlineRoom() {
   if (!onlineRoomId) return
+  const previousMove = onlineSnapshot?.room.game_state?.last_move
+  const previousMoveKey = previousMove
+    ? `${onlineSnapshot?.room.game_state?.last_player_id}:${previousMove.roll}:${previousMove.from}:${previousMove.to}`
+    : null
+  const previousCardId = onlineActiveCard?.id ?? null
   const snapshot = await loadOnlineRoom(onlineRoomId)
+  const nextMove = snapshot.room.game_state?.last_move
+  const nextMoveKey = nextMove
+    ? `${snapshot.room.game_state?.last_player_id}:${nextMove.roll}:${nextMove.from}:${nextMove.to}`
+    : null
+  const remoteMove = Boolean(previousMoveKey && nextMoveKey && previousMoveKey !== nextMoveKey &&
+    snapshot.room.game_state?.last_player_id !== onlineUserId)
   onlineSnapshot = snapshot
   const memberIds = new Set(snapshot.players.map(member => member.id))
   players.filter(player => !player.id || !memberIds.has(player.id)).forEach(player => {
@@ -813,6 +824,11 @@ async function refreshOnlineRoom() {
   mode = snapshot.room.mode
   onlineActiveCard = snapshot.room.game_state?.active_card &&
     snapshot.room.game_state.active_card !== null ? snapshot.room.game_state.active_card : null
+  if (remoteMove) {
+    playDiceRollSound()
+    window.setTimeout(playDiceLandSound, 430)
+  }
+  if (onlineActiveCard?.id && onlineActiveCard.id !== previousCardId) playCardSound()
   const turnIndex = Number(snapshot.room.game_state?.turn_index ?? 0)
   activePlayer = players.length ? turnIndex % players.length : 0
   finished = snapshot.room.status === 'finished'
@@ -860,6 +876,7 @@ async function createOnline() {
   const name = onlineNameInput.value.trim()
   if (name.length < 2) { onlineError.textContent = 'Enter a name with at least two characters.'; return }
   setOnlineBusy(true)
+  getAudioContext()
   onlineError.textContent = ''
   try {
     onlineUserId = await ensureAnonymousSession()
