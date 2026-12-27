@@ -281,8 +281,8 @@ for (let n = 1; n <= 100; n++) {
   context.clearRect(0, 0, 128, 80)
   context.fillStyle = '#211e16'
   context.font = 'bold 46px Georgia'
-  context.textAlign = 'center'
-  context.textBaseline = 'middle'
+  ;(context as unknown as CanvasRenderingContext2D).textAlign = 'center'
+  ;(context as unknown as CanvasRenderingContext2D).textBaseline = 'middle'
   context.fillText(String(n), 64, 40)
   texture.update()
   const plaque = new StandardMaterial(`plaque-${n}`, scene)
