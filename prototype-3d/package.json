@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "@babylonjs/core": "^8.0.0",
-    "@supabase/supabase-js": "^2.90.0"
+    "@supabase/supabase-js": "^2.90.0",
+    "@babylonjs/havok": "^1.3.14"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
