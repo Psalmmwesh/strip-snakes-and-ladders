@@ -3,12 +3,19 @@ import {
   HemisphericLight, MeshBuilder, PBRMaterial, Scene, StandardMaterial, Vector3,
 } from '@babylonjs/core'
 import { initialCards } from './data/cards'
+import { ensureAnonymousSession } from './lib/supabase'
+import {
+  createOnlineRoom, joinOnlineRoom, loadOnlineRoom, subscribeOnlineRoom,
+  startOnlineGame, rollOnlineTurn, drawOnlineCard, resolveOnlineCard,
+  resetOnlineGame, removeOnlineChannel,
+  type OnlineMode, type OnlineCategory, type OnlineSnapshot,
+} from './lib/online'
 import './style.css'
 
 type CardType = 'truth' | 'dare' | 'punishment'
 type DeckCategory = 'flirty' | 'sexy' | 'funny' | 'group'
 type Card = typeof initialCards[number]
-type Player = { name: string; position: number; mesh: ReturnType<typeof MeshBuilder.CreateCapsule> | null; streak: number; clothingRemoved: number; clothingOrder: string[] }
+type Player = { id?: string; userId?: string; isHost?: boolean; clothingCategory?: 'male' | 'female'; name: string; position: number; mesh: ReturnType<typeof MeshBuilder.CreateCapsule> | null; streak: number; clothingRemoved: number; clothingOrder: string[] }
 
 const root = document.querySelector<HTMLDivElement>('#app')
 if (!root) throw new Error('App root not found')
@@ -16,7 +23,7 @@ if (!root) throw new Error('App root not found')
 root.innerHTML = `
   <header class="topbar">
     <div><span class="eyebrow">AFTER HOURS</span><h1>THE ANCIENT ARENA</h1></div>
-    <div class="status"><span class="status-dot"></span> LOCAL PROTOTYPE</div><button id="setupButton" class="secondary">NEW GAME</button>
+    <div class="status"><span class="status-dot"></span><span id="statusText">LOCAL PROTOTYPE</span></div><button id="onlineButton" class="secondary">ONLINE PLAY</button><button id="setupButton" class="secondary">NEW GAME</button>
   </header>
   <main class="stage">
     <canvas id="renderCanvas" aria-label="Interactive 3D Snakes and Ladders arena"></canvas>
@@ -42,7 +49,17 @@ root.innerHTML = `
     </section>
     <div class="camera-hint">DRAG TO ORBIT · SCROLL TO ZOOM</div>
   </main>
-  <div class="setup-overlay" id="setupOverlay"><section class="setup-panel"><h2>Set up local game</h2><label>Mode <select id="modeSelect"><option value="couples">Couples · 2 players</option><option value="group">Group · 3+ players</option></select></label><div id="setupPlayers"></div><button id="addPlayer" class="secondary">ADD PLAYER</button><button id="startGame">START GAME</button><p id="setupError" aria-live="polite"></p></section></div>
+  <div class="setup-overlay" id="setupOverlay"><section class="setup-panel"><h2>Set up local game</h2><label>Mode <select id="modeSelect"><option value="couples">Couples · 2 players</option><option value="group">Group · 3+ players</option></select></label><div id="setupPlayers"></div><button id="addPlayer" class="secondary">ADD PLAYER</button><button id="startGame">START LOCAL GAME</button><p id="setupError" aria-live="polite"></p></section></div>
+  <div class="setup-overlay" id="onlineOverlay" hidden><section class="setup-panel online-panel"><div class="online-heading"><div><span class="eyebrow">PLAY TOGETHER, ANYWHERE</span><h2>Online multiplayer</h2></div><button id="closeOnline" class="secondary online-close">CLOSE</button></div>
+    <label>Your display name <input id="onlineName" maxlength="20" value="Player 1"></label>
+    <label>Game mode <select id="onlineMode"><option value="couples">Couples · 2 players</option><option value="group">Group · 3+ players</option></select></label>
+    <label>Player category <select id="onlineClothing"><option value="male">Male</option><option value="female">Female</option></select></label>
+    <label>Your card deck <select id="onlineCategory"><option value="flirty">Flirty</option><option value="sexy">Sexy</option><option value="funny">Funny</option><option value="group">Group</option></select></label>
+    <div class="card-buttons"><button id="createOnline">CREATE ROOM</button></div>
+    <div class="online-join"><label>Join with six-character code <input id="onlineCode" maxlength="6" placeholder="ABC123" autocapitalize="characters"></label><button id="joinOnline" class="secondary">JOIN ROOM</button></div>
+    <div id="onlineLobby" hidden><div class="room-code-line">ROOM CODE <strong id="onlineRoomCode"></strong><button id="copyOnlineCode" class="secondary">COPY</button></div><p id="onlineRoomInfo"></p><div id="onlinePlayerList"></div><button id="startOnline" disabled>START ONLINE GAME</button></div>
+    <p id="onlineError" aria-live="polite"></p><small class="online-note">18+ only · Private invite code · Any card can be passed · Consent first</small>
+  </section></div>
   <footer><span>100 SQUARES · SNAKES & LADDERS</span><span>TRUTH & DARE · LOCAL PLAY</span></footer>
 `
 
@@ -341,6 +358,30 @@ let activeCard: Card | null = null
 let cardAdvancesTurn = false
 let usedCards: Record<string, string[]> = {}
 
+let onlineRoomId: string | null = null
+let onlineUserId: string | null = null
+let onlineIsHost = false
+let onlineSnapshot: OnlineSnapshot | null = null
+let onlineChannel: ReturnType<typeof subscribeOnlineRoom> | null = null
+let onlineActiveCard: Record<string, any> | null = null
+let onlineBusy = false
+let onlineRoomCode = ''
+const onlineOverlay = document.querySelector<HTMLElement>('#onlineOverlay')!
+const onlineNameInput = document.querySelector<HTMLInputElement>('#onlineName')!
+const onlineModeInput = document.querySelector<HTMLSelectElement>('#onlineMode')!
+const onlineClothingInput = document.querySelector<HTMLSelectElement>('#onlineClothing')!
+const onlineCategoryInput = document.querySelector<HTMLSelectElement>('#onlineCategory')!
+const onlineCodeInput = document.querySelector<HTMLInputElement>('#onlineCode')!
+const onlineError = document.querySelector<HTMLElement>('#onlineError')!
+const onlineLobby = document.querySelector<HTMLElement>('#onlineLobby')!
+const onlinePlayerList = document.querySelector<HTMLElement>('#onlinePlayerList')!
+const onlineRoomInfo = document.querySelector<HTMLElement>('#onlineRoomInfo')!
+const onlineRoomCodeLabel = document.querySelector<HTMLElement>('#onlineRoomCode')!
+const onlineCreateButton = document.querySelector<HTMLButtonElement>('#createOnline')!
+const onlineJoinButton = document.querySelector<HTMLButtonElement>('#joinOnline')!
+const onlineStartButton = document.querySelector<HTMLButtonElement>('#startOnline')!
+const statusText = document.querySelector<HTMLElement>('#statusText')!
+
 function renderHud() {
   const player = players[activePlayer]
   turnName.textContent = player.name
@@ -354,9 +395,9 @@ function renderHud() {
     row.append(swatch, name, score); playersPanel.appendChild(row)
   })
   ;(document.querySelector('#setupButton') as HTMLButtonElement).disabled = rolling || Boolean(activeCard)
-  rollButton.disabled = rolling || finished || Boolean(activeCard)
-  truthButton.disabled = rolling || finished || Boolean(activeCard)
-  dareButton.disabled = rolling || finished || Boolean(activeCard)
+  rollButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy
+  truthButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy
+  dareButton.disabled = rolling || finished || Boolean(activeCard) || Boolean(onlineActiveCard) || onlineBusy
 }
 
 function moveToken(index: number) {
@@ -472,6 +513,7 @@ async function animateTo(index: number, destination: number) {
 }
 
 async function rollDice() {
+  if (onlineRoomId) { await rollOnlineDice(); return }
   if (rolling || finished || activeCard) return
   rolling = true
   renderHud()
@@ -565,10 +607,279 @@ async function rollDice() {
 }
 
 rollButton.addEventListener('click', () => void rollDice())
-truthButton.addEventListener('click', () => { if (!rolling && !activeCard && !finished) showCard('truth', deckCategory.value as DeckCategory) })
-dareButton.addEventListener('click', () => { if (!rolling && !activeCard && !finished) showCard('dare', deckCategory.value as DeckCategory) })
-doneCard.addEventListener('click', () => resolveCard(false))
-passCard.addEventListener('click', () => resolveCard(true))
+truthButton.addEventListener('click', () => {
+  if (onlineRoomId) void drawOnlinePrompt('truth')
+  else if (!rolling && !activeCard && !finished) showCard('truth', deckCategory.value as DeckCategory)
+})
+dareButton.addEventListener('click', () => {
+  if (onlineRoomId) void drawOnlinePrompt('dare')
+  else if (!rolling && !activeCard && !finished) showCard('dare', deckCategory.value as DeckCategory)
+})
+doneCard.addEventListener('click', () => { if (onlineRoomId) void resolveOnlinePrompt(false); else resolveCard(false) })
+passCard.addEventListener('click', () => { if (onlineRoomId) void resolveOnlinePrompt(true); else resolveCard(true) })
+
+function makeOnlineCode() {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  const bytes = new Uint8Array(6)
+  crypto.getRandomValues(bytes)
+  return Array.from(bytes, byte => alphabet[byte % alphabet.length]).join('')
+}
+
+function setOnlineBusy(busy: boolean) {
+  onlineBusy = busy
+  onlineCreateButton.disabled = busy
+  onlineJoinButton.disabled = busy
+  onlineStartButton.disabled = busy || !onlineIsHost || !onlineSnapshot ||
+    onlineSnapshot.players.length < (onlineSnapshot.room.mode === 'couples' ? 2 : 3)
+  renderHud()
+}
+
+function renderOnlineLobby() {
+  if (!onlineSnapshot) return
+  const { room, players: members } = onlineSnapshot
+  onlineLobby.hidden = false
+  onlineRoomCodeLabel.textContent = room.code
+  onlineRoomInfo.textContent = room.status === 'waiting'
+    ? (room.mode === 'couples' ? `Couples room · ${members.length}/2 players joined` : `Group room · ${members.length} players joined`)
+    : 'Game in progress. Re-enter this code after refresh to reconnect.'
+  onlinePlayerList.replaceChildren()
+  members.forEach((member, index) => {
+    const row = document.createElement('div')
+    row.className = 'online-player'
+    const dot = document.createElement('span')
+    dot.className = 'swatch'
+    dot.style.background = playerColors[index % playerColors.length]
+    const name = document.createElement('strong')
+    name.textContent = member.display_name
+    const meta = document.createElement('small')
+    meta.textContent = `${member.is_host ? 'HOST' : 'PLAYER'} · ${member.clothing_category.toUpperCase()} · ${member.deck_category.toUpperCase()}`
+    row.append(dot, name, meta)
+    onlinePlayerList.appendChild(row)
+  })
+  onlineStartButton.hidden = room.status !== 'waiting'
+  onlineStartButton.disabled = onlineBusy || !onlineIsHost ||
+    members.length < (room.mode === 'couples' ? 2 : 3)
+  if (!onlineIsHost && room.status === 'waiting') onlineRoomInfo.textContent += ' · Waiting for host to start.'
+}
+
+async function refreshOnlineRoom() {
+  if (!onlineRoomId) return
+  const snapshot = await loadOnlineRoom(onlineRoomId)
+  onlineSnapshot = snapshot
+  const oldPlayers = new Map(players.filter(p => p.id).map(p => [p.id!, p]))
+  players = snapshot.players.map((member, index) => {
+    const existing = oldPlayers.get(member.id)
+    const player: Player & { category: DeckCategory } = existing ?? {
+      id: member.id, userId: member.user_id, isHost: member.is_host,
+      name: member.display_name, position: 0, mesh: null, streak: 0,
+      clothingRemoved: 0, clothingOrder: [], category: member.deck_category,
+    }
+    player.id = member.id
+    player.userId = member.user_id
+    player.isHost = member.is_host
+    player.name = member.display_name
+    player.position = member.position
+    player.streak = member.consecutive_non_six
+    player.category = member.deck_category
+    player.clothingCategory = member.clothing_category
+    if (!player.mesh && snapshot.room.status === 'playing') createToken(player, index)
+    moveToken(index)
+    return player
+  })
+  mode = snapshot.room.mode
+  onlineActiveCard = snapshot.room.game_state?.active_card &&
+    snapshot.room.game_state.active_card !== null ? snapshot.room.game_state.active_card : null
+  const turnIndex = Number(snapshot.room.game_state?.turn_index ?? 0)
+  activePlayer = players.length ? turnIndex % players.length : 0
+  finished = snapshot.room.status === 'finished'
+  if (snapshot.room.status === 'playing') {
+    setupOverlay.hidden = true
+    onlineOverlay.hidden = true
+    statusText.textContent = `ONLINE · ${snapshot.room.code}`
+    const lastMove = snapshot.room.game_state?.last_move
+    if (lastMove?.event) message.textContent = lastMove.event
+    if (onlineActiveCard) {
+      cardType.textContent = `${String(onlineActiveCard.type ?? 'CARD').toUpperCase()} · ${String(onlineActiveCard.category ?? '').toUpperCase()}`
+      cardPrompt.textContent = String(onlineActiveCard.prompt ?? '')
+      cardModal.hidden = false
+    } else {
+      cardModal.hidden = true
+    }
+    if (snapshot.room.game_state?.last_roll) diceFace.textContent = String(snapshot.room.game_state.last_roll)
+  } else {
+    statusText.textContent = `ROOM · ${snapshot.room.code}`
+    renderOnlineLobby()
+  }
+  renderHud()
+}
+
+async function enterOnlineRoom(roomId: string, isHost: boolean) {
+  onlineRoomId = roomId
+  onlineIsHost = isHost
+  onlineSnapshot = null
+  onlineError.textContent = ''
+  if (onlineChannel) await removeOnlineChannel(onlineChannel)
+  await refreshOnlineRoom()
+  onlineChannel = subscribeOnlineRoom(roomId, () => {
+    if (!rolling && !onlineBusy) void refreshOnlineRoom().catch(error => {
+      onlineError.textContent = error instanceof Error ? error.message : 'Could not refresh the room.'
+    })
+  })
+  if (onlineSnapshot?.room.status === 'waiting') onlineOverlay.hidden = false
+}
+
+async function createOnline() {
+  if (onlineBusy) return
+  const name = onlineNameInput.value.trim()
+  if (name.length < 2) { onlineError.textContent = 'Enter a name with at least two characters.'; return }
+  setOnlineBusy(true)
+  onlineError.textContent = ''
+  try {
+    onlineUserId = await ensureAnonymousSession()
+    const code = makeOnlineCode()
+    const roomId = await createOnlineRoom(code, onlineModeInput.value as OnlineMode, name,
+      onlineClothingInput.value as 'male' | 'female', onlineCategoryInput.value as OnlineCategory)
+    onlineRoomCode = code
+    await enterOnlineRoom(roomId, true)
+  } catch (error) {
+    onlineError.textContent = error instanceof Error ? error.message : 'Could not create the room.'
+  } finally { setOnlineBusy(false) }
+}
+
+async function joinOnline() {
+  if (onlineBusy) return
+  const name = onlineNameInput.value.trim()
+  const code = onlineCodeInput.value.trim().toUpperCase()
+  if (name.length < 2) { onlineError.textContent = 'Enter a name with at least two characters.'; return }
+  if (!/^[A-Z0-9]{6}$/.test(code)) { onlineError.textContent = 'Enter the six-character room code.'; return }
+  setOnlineBusy(true)
+  onlineError.textContent = ''
+  try {
+    onlineUserId = await ensureAnonymousSession()
+    const roomId = await joinOnlineRoom(code, name, onlineClothingInput.value as 'male' | 'female',
+      onlineCategoryInput.value as OnlineCategory)
+    onlineRoomCode = code
+    await enterOnlineRoom(roomId, false)
+  } catch (error) {
+    onlineError.textContent = error instanceof Error ? error.message : 'Could not join the room.'
+  } finally { setOnlineBusy(false) }
+}
+
+async function startOnline() {
+  if (!onlineRoomId || !onlineIsHost || onlineBusy) return
+  setOnlineBusy(true)
+  onlineError.textContent = ''
+  try {
+    await startOnlineGame(onlineRoomId)
+    await refreshOnlineRoom()
+  } catch (error) {
+    onlineError.textContent = error instanceof Error ? error.message : 'Could not start the online game.'
+  } finally { setOnlineBusy(false) }
+}
+
+async function rollOnlineDice() {
+  if (!onlineRoomId || rolling || onlineBusy || finished || onlineActiveCard) return
+  rolling = true
+  renderHud()
+  try {
+    const moverIndex = activePlayer
+    const from = players[moverIndex]?.position ?? 0
+    const result = await rollOnlineTurn(onlineRoomId)
+    await animateDie(result.roll)
+    diceFace.textContent = String(result.roll)
+    if (result.to_position !== from) {
+      if (from === 0 && result.to_position === 1) {
+        await animateTo(moverIndex, 1)
+      } else if (from > 0) {
+        const rawLanding = from + result.roll
+        if (rawLanding <= 100) {
+          await animateTo(moverIndex, rawLanding)
+          if (snakes[rawLanding]) await animateTraversal(moverIndex, rawLanding, result.to_position, 'snake')
+          else if (ladders[rawLanding]) await animateTraversal(moverIndex, rawLanding, result.to_position, 'ladder')
+        }
+      }
+    }
+    if (result.clothing_penalty) {
+      message.textContent = `${result.event}. Clothing penalty: ${result.clothing_penalty}. Only proceed if everyone is comfortable.`
+    } else message.textContent = result.event
+    await refreshOnlineRoom()
+    if (result.requires_card && onlineRoomId) {
+      const card = await drawOnlineCard(onlineRoomId, 'punishment')
+      if (card.empty) {
+        message.textContent = card.message ?? 'The configured punishment deck is empty; the turn has advanced.'
+        await refreshOnlineRoom()
+      } else {
+        await refreshOnlineRoom()
+      }
+    } else if (result.extra_turn) {
+      message.textContent = `${result.event}. Six! Roll again.`
+    }
+  } catch (error) {
+    message.textContent = error instanceof Error ? error.message : 'Online roll failed.'
+  } finally {
+    rolling = false
+    renderHud()
+  }
+}
+
+async function drawOnlinePrompt(type: 'truth' | 'dare' | 'punishment') {
+  if (!onlineRoomId || onlineBusy || rolling || finished || onlineActiveCard) return
+  setOnlineBusy(true)
+  try {
+    const card = await drawOnlineCard(onlineRoomId, type)
+    if (card.empty) {
+      message.textContent = card.message ?? `The ${type} deck is empty.`
+    }
+    await refreshOnlineRoom()
+  } catch (error) {
+    message.textContent = error instanceof Error ? error.message : 'Could not draw a card.'
+  } finally { setOnlineBusy(false) }
+}
+
+async function resolveOnlinePrompt(passed: boolean) {
+  if (!onlineRoomId || !onlineActiveCard || onlineBusy) return
+  setOnlineBusy(true)
+  try {
+    await resolveOnlineCard(onlineRoomId, passed)
+    message.textContent = passed ? 'Card passed. No explanation needed.' : 'Card completed.'
+    await refreshOnlineRoom()
+  } catch (error) {
+    message.textContent = error instanceof Error ? error.message : 'Could not resolve the card.'
+  } finally { setOnlineBusy(false) }
+}
+
+async function leaveOnlineRoom() {
+  if (onlineChannel) {
+    await removeOnlineChannel(onlineChannel)
+    onlineChannel = null
+  }
+  onlineRoomId = null
+  onlineSnapshot = null
+  onlineActiveCard = null
+  onlineIsHost = false
+  players.forEach(player => { player.mesh?.dispose(); player.mesh = null })
+  players = []
+  statusText.textContent = 'LOCAL PROTOTYPE'
+  finished = false
+}
+
+document.querySelector('#onlineButton')!.addEventListener('click', () => {
+  onlineOverlay.hidden = false
+  onlineError.textContent = ''
+})
+document.querySelector('#closeOnline')!.addEventListener('click', () => { onlineOverlay.hidden = true })
+document.querySelector('#setupButton')!.addEventListener('click', () => {
+  if (onlineRoomId) void leaveOnlineRoom()
+})
+onlineCreateButton.addEventListener('click', () => void createOnline())
+onlineJoinButton.addEventListener('click', () => void joinOnline())
+onlineStartButton.addEventListener('click', () => void startOnline())
+document.querySelector('#copyOnlineCode')!.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(onlineRoomCode); onlineError.textContent = 'Room code copied.' }
+  catch { onlineError.textContent = `Share this code: ${onlineRoomCode}` }
+})
+onlineCodeInput.addEventListener('input', () => { onlineCodeInput.value = onlineCodeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) })
+
 openSetup()
 
 engine.runRenderLoop(() => scene.render())
