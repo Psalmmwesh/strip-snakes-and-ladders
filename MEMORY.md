@@ -36,3 +36,6 @@ The isolated `prototype-3d/` Babylon.js project has begun in the existing reposi
 - Group non-six rolls after entering the board draw a Dare from the selected category; resolving or passing it advances the turn. Manual draws do not advance turns. Empty decks are reported rather than invented.
 - Group mode has no clothing penalties; Couples clothing decks remain unpopulated. Off-board non-sixes do not draw cards.
 - This is local prototype work only. No build, browser test, online integration or device performance test has been run or confirmed.
+
+## User gameplay feedback
+- User reports the game is playing nicely. This is positive user feedback on the current local 3D prototype; specific modes, devices and individual features were not separately confirmed. No independent build, online multiplayer, deployment or device performance verification is implied.
